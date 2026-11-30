@@ -6,7 +6,7 @@ import pathlib
 
 root = pathlib.Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser()
-ap.add_argument("--mode", choices=["smoke", "full"], default="smoke")
+ap.add_argument("--mode", choices=["smoke", "full", "trainfree", "ablation"], default="smoke")
 ap.add_argument("--user", default=os.environ.get("KAGGLE_USERNAME"))
 args = ap.parse_args()
 if not args.user:

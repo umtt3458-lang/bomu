@@ -11,4 +11,5 @@ Bu depo eski koddan kopyalanmadı, plana göre yeniden yazıldı. Eski sonuçlar
 - [ ] smoke koşusu
 - [ ] full koşusu, anlama katmanı doğruluğunu ölç
 - [ ] üretilen görsellerin kavram doğruluğunu ölç
-- [ ] diffusion maliyet deneyleri (karşılaştırmalı)
+- [ ] `trainfree` koşusu
+- [ ] `ablation` koşusu (diffusion maliyeti)

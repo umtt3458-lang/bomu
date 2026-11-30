@@ -165,7 +165,10 @@ def train(x, tokens, steps=30000, batch=128, lr=2e-4, minutes=150, gamma=5.0):
             pred = model(xt, t, c, drop)
             per_image = (pred - target).pow(2).mean((1, 2, 3))
             snr = abar[t] / (1 - abar[t])
-            loss = (per_image * snr.clamp(max=gamma) / (snr + 1)).mean()
+            if gamma is None:  # baseline: unweighted v-prediction loss
+                loss = per_image.mean()
+            else:
+                loss = (per_image * snr.clamp(max=gamma) / (snr + 1)).mean()
         for group in opt.param_groups:
             group["lr"] = lr * min(1.0, step / 1000)
         opt.zero_grad(set_to_none=True)
