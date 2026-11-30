@@ -1,0 +1,65 @@
+name: Kaggle
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "smoke = kisa deneme, full = tam egitim"
+        type: choice
+        options: [smoke, full]
+        default: smoke
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-gpu
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 }}
+      TOKEN: ${{ secrets.KAAGLE_API_1 }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade kaggle
+      - name: Kaggle kimlik bilgisi
+        run: |
+          # Yeni tip token (KGAT_...) veya eski tip API key
+          if [[ "$TOKEN" == KGAT_* ]]; then
+            echo "KAGGLE_API_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+          else
+            echo "KAGGLE_KEY=$TOKEN" >> "$GITHUB_ENV"
+          fi
+      - name: Scripti hazirla ve gonder
+        run: |
+          python kaggle/build.py --mode "$MODE"
+          kaggle kernels push -p build --accelerator NvidiaTeslaT4 | tee push.log
+          if grep -qi "error" push.log; then exit 1; fi
+      - name: Sonucu bekle
+        run: |
+          sleep 60
+          while true; do
+            s=$(kaggle kernels status "$KAGGLE_USERNAME/bomu-$MODE") || s="status okunamadi"
+            echo "$s"
+            case "${s,,}" in
+              *complete*) break ;;
+              *error*|*cancel*) failed=1; break ;;
+            esac
+            sleep 120
+          done
+          kaggle kernels output "$KAGGLE_USERNAME/bomu-$MODE" -p out || true
+          cat out/results.json || true
+          [ -z "$failed" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bomu-${{ inputs.mode }}
+          path: out/
+          if-no-files-found: ignore

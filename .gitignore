@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+data/
+build/
+out/
+kaggle.json
+.env
