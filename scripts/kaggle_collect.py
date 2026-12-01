@@ -24,16 +24,17 @@ def main():
     if not user or not (os.environ.get("KAGGLE_KEY") or os.environ.get("KAGGLE_API_TOKEN")):
         print("Kaggle anahtarı yok")
         return 1
-    ref = f"{user}/{os.environ.get('KERNEL_SLUG', 'agent-run-batch')}"
+    slug = os.environ.get("KERNEL_SLUG") or "agent-run-batch"
+    ref = f"{user}/{slug}"
     code, out = kaggle("kernels", "status", ref, timeout=120)
-    print(ref, "->", out.strip()[:160])
+    print(slug, "->", out.strip().replace(user, "***")[:160])
     m = re.search(r'"?(\w+)"?\s*$', out.strip().rstrip('."'))
     low = out.lower()
     if code != 0 or "complete" not in low:
         print("henüz tamamlanmamış (ya da erişilemedi); çıktı alınmadı")
         return 0
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    d = ROOT / "results" / f"{stamp}-collect-{user}"
+    d = ROOT / "results" / f"{stamp}-collect-{slug}"
     d.mkdir(parents=True, exist_ok=True)
     code, out = kaggle("kernels", "output", ref, "-p", str(d))
     print("indirme:", code, out.strip()[-200:])

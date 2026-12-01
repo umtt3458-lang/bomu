@@ -66,7 +66,7 @@ def load_request():
             raise SystemExit(f"extra_files geçersiz veya yok: {e!r}")
         extras.append(n2)
     return {"script": norm, "args": [str(a) for a in req.get("args", [])], "gpu": bool(req.get("gpu", True)),
-            "internet": bool(req.get("internet", False)), "extra_files": extras,
+            "internet": bool(req.get("internet", False)), "extra_files": extras, "slug": req.get("slug"),
             "timeout_min": min(int(req.get("timeout_minutes", MAX_TIMEOUT_MIN)), MAX_TIMEOUT_MIN)}
 
 
@@ -99,7 +99,7 @@ def main():
     kernel_ref = f"{user}/{slug}"
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + "-" + slug
     out_dir = ROOT / "results" / run_id
-    result = {"run_id": run_id, "kernel": kernel_ref, "script": req["script"], "gpu": req["gpu"],
+    result = {"run_id": run_id, "kernel": slug, "script": req["script"], "gpu": req["gpu"],
               "status": "push_failed", "output_dir": f"results/{run_id}", "note": ""}
     start = time.time()
 
