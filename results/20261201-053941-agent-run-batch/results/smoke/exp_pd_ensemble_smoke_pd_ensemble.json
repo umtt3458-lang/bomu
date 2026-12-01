@@ -1,0 +1,30 @@
+{
+ "plugin": "pd_ensemble",
+ "params": {},
+ "tag": "smoke_pd_ensemble",
+ "device": "Tesla T4",
+ "n_train": 2000,
+ "n_val": 500,
+ "n_test": 1000,
+ "seed": 0,
+ "synthetic": false,
+ "dim": 9600,
+ "best_lam": 1000.0,
+ "val_acc": 0.614,
+ "test_acc": 0.611,
+ "val_acc_by_lam": {
+  "0.01": 0.51,
+  "0.1": 0.512,
+  "1.0": 0.516,
+  "10.0": 0.528,
+  "100.0": 0.58,
+  "1000.0": 0.614,
+  "10000.0": 0.59
+ },
+ "times": {
+  "fit_s": 15.599852561950684,
+  "transform_s": 1.7050890922546387,
+  "ms_per_img": 0.4871683120727539,
+  "probe_s": 20.840474367141724
+ }
+}
