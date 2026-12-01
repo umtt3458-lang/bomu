@@ -124,7 +124,7 @@ Bağlam: experiments/plugins/pd_softthresh.py, src/understand/patch_dict.py
 Dosyalar: experiments/plugins/pd_soft_flip.py
 Kabul: pytest geçer
 
-## T-016 | review | Yumuşak eşik + uzamsal piramit havuzlama (şerit: nvidia)
+## T-016 | done | Yumuşak eşik + uzamsal piramit havuzlama (şerit: nvidia)
 experiments/plugins/pd_soft_pyramid.py yaz. Eklenti sözleşmesi: `build(params)` fit(x_train) (etiketsiz, self döndür) ve transform(x)->(N,D) float32 CPU tensör olan nesne döndürsün; x float32 (N,3,32,32) [0,1]; D<=16384; modül düzeyinde küçük CPU'da hızlı `SMOKE_PARAMS`; cihazdan bağımsız; torchvision YOK; tüm cihaz/dtype uyumunu kendin sağla (tensörleri aynı cihaza taşı). Şu an LİDER yöntem bağlamdaki pd_softthresh.py (%73.6): onu içe aktarıp/uzatıp aşağıdaki değişikliği yap. Yalnız bu dosyayı yaz. YÖNTEM: yumuşak eşik kodlarını (pos ve neg kanal, (B,2k,H,W)) hem 2x2 hem 4x4 adaptive_avg_pool2d ile havuzla ve cat et (boyut 2k*(4+16); k=500 ise 10000). params: k=500, alpha, n_patches, seed. D<=16384 kuralına dikkat.
 Sağlayıcı: nvidia
 Bağlam: experiments/plugins/pd_softthresh.py, src/understand/patch_dict.py
@@ -159,7 +159,7 @@ Bağlam: experiments/plugins/pd_softthresh.py, src/understand/patch_dict.py
 Dosyalar: experiments/plugins/pd_maxmean.py
 Kabul: pytest geçer
 
-## T-021 | review | Çok tohumlu/ölçekli sözlük topluluğu (şerit: nvidia-nemotron-nano)
+## T-021 | done | Çok tohumlu/ölçekli sözlük topluluğu (şerit: nvidia-nemotron-nano)
 experiments/plugins/pd_ensemble.py yaz. Eklenti sözleşmesi: `build(params)` fit(x_train) (etiketsiz, self döndür) ve transform(x)->(N,D) float32 CPU tensör olan nesne döndürsün; x float32 (N,3,32,32) [0,1]; D<=16384; modül düzeyinde küçük CPU'da hızlı `SMOKE_PARAMS`; cihazdan bağımsız; torchvision YOK; cihaz/dtype uyumunu kendin sağla. Eğitim YOK (sinir ağı eğitme, gradyan yok): yalnız sabit matematik + etiketsiz k-means sözlüğü. Mevcut lider yöntem bağlamdaki pd_softthresh.py (%73.6, pos/neg yumuşak eşik, 2x2 havuz); onu yeniden kullan/uzat. Yalnız bu dosyayı yaz. YÖNTEM: 3 bağımsız SoftThreshFeatures (farklı seed ve patch=5,6,7; her biri k=400, pool=2) kur, fit'te her birini x_train'de fit et, transform çıktılarını cat et (3*2*400*4=9600). params: k, alpha, n_patches, seed.
 Sağlayıcı: nvidia-nemotron-nano
 Bağlam: experiments/plugins/pd_softthresh.py, src/understand/patch_dict.py
@@ -215,7 +215,7 @@ Bağlam: docs/DIFFUSION_SPEC.md
 Dosyalar: docs/IDEAS_DIFFUSION.md
 Kabul: pytest geçer
 
-## T-029 | review | Lider pd_soft_flip + uzamsal piramit + çok ölçek birleşimi (şerit: gemini)
+## T-029 | done | Lider pd_soft_flip + uzamsal piramit + çok ölçek birleşimi (şerit: gemini)
 experiments/plugins/pd_flip_pyramid.py yaz. Eklenti sözleşmesi: `build(params)` fit(x_train) (etiketsiz, self döndür) ve transform(x)->(N,D) float32 CPU tensör olan nesne döndürsün; x float32 (N,3,32,32) [0,1]; D<=16384; modül düzeyinde küçük CPU'da hızlı `SMOKE_PARAMS`; cihazdan bağımsız; torchvision YOK; cihaz/dtype uyumunu kendin sağla. Eğitim YOK (sinir ağı eğitme, gradyan yok). Şu an LİDER yöntem bağlamdaki pd_soft_flip.py (test %77.06). Onu içe aktar/uzat. Yalnız bu dosyayı yaz. YÖNTEM: pd_soft_flip özellik haritasını (pos/neg kodlar, havuzlamadan önce) hem 2x2 hem 3x3 adaptive_avg_pool2d ile havuzla ve cat et; D<=16384 olacak şekilde k'yı ayarla (örn. k=600, 2*k*(4+9)=15600). params: k, alpha, n_patches, seed.
 Sağlayıcı: gemini
 Bağlam: experiments/plugins/pd_soft_flip.py, experiments/plugins/pd_softthresh.py, src/understand/patch_dict.py
@@ -278,14 +278,14 @@ Bağlam: experiments/plugins/pd_soft_flip.py, experiments/plugins/pd_softthresh.
 Dosyalar: experiments/plugins/pd_flip_tta.py
 Kabul: pytest geçer
 
-## T-038 | review | Lider + artırılmış veriyle sözlük öğrenme (şerit: gemini)
+## T-038 | done | Lider + artırılmış veriyle sözlük öğrenme (şerit: gemini)
 experiments/plugins/pd_flip_augfit.py yaz. Eklenti sözleşmesi: `build(params)` fit(x_train) (etiketsiz, self döndür) ve transform(x)->(N,D) float32 CPU tensör olan nesne döndürsün; x float32 (N,3,32,32) [0,1]; D<=10000 (daha büyüğü GPU'da probe belleğini aşar); modül düzeyinde `_DEFAULTS` sözlüğü (parametre adları ve varsayılanlar) ve küçük CPU'da hızlı `SMOKE_PARAMS`; cihazdan bağımsız; torchvision YOK; tüm tensörleri aynı cihaza taşı. Eğitim YOK (gradyan/sinir ağı yok): sabit matematik + etiketsiz k-means. LİDER yöntem bağlamdaki pd_soft_flip.py (%77.06; yumuşak eşik + yatay çevirme). Onu içe aktarıp/uzatıp aşağıdaki değişikliği yap; yalnız bu dosyayı yaz. YÖNTEM: sözlüğü yalnız x_train yerine x_train, x_train.flip(3) ve rastgele (seed'li) ±2 piksel kaydırılmış kopyası üzerinde öğren (n_patches aynı, örnekler üç gruptan eşit çekilir). transform lider ile aynı (çevirme ortalaması). params: k, alpha, pool, n_patches, seed, shift (varsayılan 2).
 Sağlayıcı: gemini
 Bağlam: experiments/plugins/pd_soft_flip.py, experiments/plugins/pd_softthresh.py, src/understand/patch_dict.py
 Dosyalar: experiments/plugins/pd_flip_augfit.py
 Kabul: pytest geçer
 
-## T-039 | review | Lider + ek gri-ton/zıt-renk sözlüğü (şerit: cohere)
+## T-039 | done | Lider + ek gri-ton/zıt-renk sözlüğü (şerit: cohere)
 experiments/plugins/pd_flip_color.py yaz. Eklenti sözleşmesi: `build(params)` fit(x_train) (etiketsiz, self döndür) ve transform(x)->(N,D) float32 CPU tensör olan nesne döndürsün; x float32 (N,3,32,32) [0,1]; D<=10000 (daha büyüğü GPU'da probe belleğini aşar); modül düzeyinde `_DEFAULTS` sözlüğü (parametre adları ve varsayılanlar) ve küçük CPU'da hızlı `SMOKE_PARAMS`; cihazdan bağımsız; torchvision YOK; tüm tensörleri aynı cihaza taşı. Eğitim YOK (gradyan/sinir ağı yok): sabit matematik + etiketsiz k-means. LİDER yöntem bağlamdaki pd_soft_flip.py (%77.06; yumuşak eşik + yatay çevirme). Onu içe aktarıp/uzatıp aşağıdaki değişikliği yap; yalnız bu dosyayı yaz. YÖNTEM: lider sözlüğüne ek olarak, görüntüyü zıt renk kanallarına çevir (o1=(R-G)/2, o2=(R+G-2B)/4, gri=(R+G+B)/3; her kanal ayrı ölçeklenir) ve bu 3 kanallı görüntüde ikinci, daha küçük bir sözlük (k2=300) kur; iki özelliği cat et. Toplam boyut <=10000 olmalı (ör. k=800 ve k2=300 ile pool 2). params: k, k2, alpha, pool, n_patches, seed.
 Sağlayıcı: cohere
 Bağlam: experiments/plugins/pd_soft_flip.py, experiments/plugins/pd_softthresh.py, src/understand/patch_dict.py
@@ -334,14 +334,14 @@ Bağlam: experiments/diffusion_concept.py, experiments/diffusion_cond.py, src/di
 Dosyalar: experiments/diffusion_hq.py, tests/test_diffusion_hq.py
 Kabul: pytest geçer
 
-## T-046 | review | Konsey: Çoklu Genişletilmiş Yama Sözlüğü (şerit: openrouter-nemotron)
+## T-046 | done | Konsey: Çoklu Genişletilmiş Yama Sözlüğü (şerit: openrouter-nemotron)
 experiments/plugins/c_pd_multi_dilation.py yaz. Eklenti sözleşmesi: `build(params)` fit(x_train) (etiketsiz, self döndür) ve transform(x)->(N,D) float32 CPU tensör olan nesne döndürsün; x float32 (N,3,32,32) [0,1]; D<=10000; modül düzeyinde `_DEFAULTS` ve hızlı `SMOKE_PARAMS`; cihazdan bağımsız, tüm tensörleri aynı cihaza taşı; torchvision YOK; eğitim/gradyan YOK. LİDER pd_soft_flip.py (bağlam) ile uyumlu. Yalnız bu dosyayı yaz. YÖNTEM (konsey kararı): build(params) → `k` (toplam küme sayısı, vars. 1200), `patch` (6), `stride` (1), `dilation_rates` (liste, vars. [1,2,4]), `alpha` (0.4). _DEFAULTS = {"k":1200,"patch":6,"stride":1,"dilation_rates":[1,2,4],"alpha":0.4}. SMOKE_PARAMS = {"k":300,"patch":4,"stride":2,"dilation_rates":[1,2]}. fit(x): her görüntüde `dilation_rates`‑daki boşluklu pencerelerle `patch`‑boyutlu yamalar çıkar, tüm yamaları vektörleştir ve tek bir MiniBatchKMeans(`k`) ile kümele, merkezleri sakla. transform(x): aynı çoklu‑dilasyon yamalarını çıkar, her yama için merkeze Euclidean mesafesi hesapla, soft‑assign (`softmax(-α·dist)`) uygula ve her dilasyon seviyesinden gelen kodlamaları yatay birleştirerek `(N, k·len(dilation_rates))` (örn. 3600) float32 matrisini üret. D≤10000, gradyan yok, pd_soft_flip üzerine eklenebilir.
 Sağlayıcı: openrouter-nemotron
 Bağlam: experiments/plugins/pd_soft_flip.py, src/understand/patch_dict.py
 Dosyalar: experiments/plugins/c_pd_multi_dilation.py
 Kabul: pytest geçer
 
-## T-047 | review | Konsey: DCT Tabanlı Yama Sözlüğü (şerit: groq-gpt)
+## T-047 | done | Konsey: DCT Tabanlı Yama Sözlüğü (şerit: groq-gpt)
 experiments/plugins/c_pd_dct_patch_dict.py yaz. Eklenti sözleşmesi: `build(params)` fit(x_train) (etiketsiz, self döndür) ve transform(x)->(N,D) float32 CPU tensör olan nesne döndürsün; x float32 (N,3,32,32) [0,1]; D<=10000; modül düzeyinde `_DEFAULTS` ve hızlı `SMOKE_PARAMS`; cihazdan bağımsız, tüm tensörleri aynı cihaza taşı; torchvision YOK; eğitim/gradyan YOK. LİDER pd_soft_flip.py (bağlam) ile uyumlu. Yalnız bu dosyayı yaz. YÖNTEM (konsey kararı): build(params) → `k` (k‑means küme sayısı, vars. 1500), `patch` (6), `stride` (1), `use_dct` (True), `freq_mask` ("low_mid"). _DEFAULTS = {"k":1500,"patch":6,"stride":1,"use_dct":true,"freq_mask":"low_mid"}. SMOKE_PARAMS = {"k":200,"patch":4,"stride":2}. fit(x): tüm eğitim görüntülerinden `patch`‑boyutlu yamalar çıkar, her 8×8 yama üzerine 2D‑DCT uygula, `freq_mask` ile düşük‑orta frekans katsayılarını seç, bu vektörlerle MiniBatchKMeans(`k`) çalıştır ve merkezleri sakla. transform(x): aynı DCT ve frekans seçimini yap, her yama için merkeze Euclidean mesafesiyle soft‑assign (`softmax(-α·dist)`) ve tüm yamalar üzerinden ortalama alarak `(N, k)` matrisini döndür; gerekirse sabit rastgele projeksiyonla D≤10000’e indirir. Bu sınıf pd_soft_flip'in renk‑piksel temelli kodlamasını frekans‑uzayı temelli bir temsil ile zenginleştirir.
 Sağlayıcı: groq-gpt
 Bağlam: experiments/plugins/pd_soft_flip.py, src/understand/patch_dict.py
@@ -369,7 +369,7 @@ Bağlam: experiments/plugins/c_pd_dct_patch_dict.py, experiments/plugins/pd_soft
 Dosyalar: experiments/plugins/c_pd_dct_patch_dict.py
 Kabul: pytest geçer
 
-## T-051 | review | Öğrenme katmanı 1: dondurulmuş lider özellikler üstünde küçük eğitilen baş
+## T-051 | done | Öğrenme katmanı 1: dondurulmuş lider özellikler üstünde küçük eğitilen baş
 experiments/learned_head.py yaz. Lider pd_soft_flip özelliklerini (experiments/plugins/pd_soft_flip.py, build({'k':1000,'alpha':0.4}), fit(x_train), transform) bir kez çıkar, sonra bu SABİT özellikler üstünde küçük bir baş eğit: (a) doğrusal (Adam, weight decay, 30 epoch), (b) 1 gizli katmanlı MLP (D->1024->10, dropout 0.3, BatchNorm, AdamW, cosine lr, 40 epoch), özellikleri fp16 GPU'da tut, batch 512. Argümanlar: --n-train 45000 --epochs 40 --out --data-root --smoke (CPU, küçük). Çıktı: metrics.json (ridge probe, doğrusal baş, MLP baş: val ve test doğruluğu, eğitim saniyesi). Kaggle'da T4'te <10 dk olmalı. src/understand/common.py load_cifar10 kullan. tests/test_learned_head.py: --smoke geçsin (CPU <120 sn). Yalnız bu iki dosyayı yaz.
 Sağlayıcı: groq-gpt
 Bağlam: experiments/plugins/pd_soft_flip.py, src/understand/common.py, src/understand/probe.py, experiments/diffusion_concept.py
@@ -383,35 +383,35 @@ Bağlam: src/understand/patch_dict.py, src/understand/common.py, experiments/dif
 Dosyalar: experiments/fast_convnet.py, tests/test_fast_convnet.py
 Kabul: pytest geçer
 
-## T-053 | review | Difüzyon: çapraz dikkatli (cross-attention) U-Net, çok parçalı koşul
+## T-053 | done | Difüzyon: çapraz dikkatli (cross-attention) U-Net, çok parçalı koşul
 src/diffusion/model_xattn.py yaz (src/diffusion/model.py'ye DOKUNMA, onu bozma). Sınıf XAttnUNet(base=64, tok_dim=64, n_tok=8): forward(x, t, tokens=None) -> hız tahmini, x:(B,3,32,32), t:(B,), tokens:(B,N,tok_dim) veya None. TinyUNet ile aynı yapı (zaman gömmesi, kalıntı bloklar, skip) ama 16x16 ve 8x8 çözünürlüklerde her blokta: GroupNorm -> kendine dikkat (self-attn) -> çapraz dikkat (sorgu görüntü pikselleri, anahtar/değer tokenlar, 4 kafa) -> MLP; tokens None veya sıfır ise çapraz dikkat çıktısı 0 olsun (CFG'nin koşulsuz kolu: öğrenilebilir null token kullan, tokens=None => null token). Ayrıca yardımcı: token_dropout(tokens, p) (örnek başına tüm tokenı null'a çevir) ve count_params. fp16 autocast uyumlu, channels_last denesin. tests/test_model_xattn.py: çıktı şekli, tokens=None çalışır, geri yayılım NaN değil, <60 sn CPU. Yalnız bu iki dosyayı yaz.
 Sağlayıcı: gemini-flash
 Bağlam: src/diffusion/model.py, src/diffusion/flow.py, src/diffusion/memory.py
 Dosyalar: src/diffusion/model_xattn.py, tests/test_model_xattn.py
 Kabul: pytest geçer
 
-## T-054 | review | Difüzyon: anlama katmanından çok tokenlı koşulla üretim deneyi
+## T-054 | done | Difüzyon: anlama katmanından çok tokenlı koşulla üretim deneyi
 experiments/diffusion_tokens.py yaz (T-053 sonrası; src/diffusion/model_xattn.py XAttnUNet kullan). experiments/diffusion_attr.py'yi örnek al (ResNet9 eğitimi, özellik çıkarma, held-out kombinasyonlar, ızgara, metrics.json). Fark: koşul TEK vektör değil, token dizisi: (1) nesne tokenı (PCA16 -> Linear -> tok_dim), (2) renk tokenı (ortalama RGB + 2x2 bölge ortalama RGB -> Linear), (3) ResNet9 l3 özellik haritasından 4x4=16 uzamsal token (1x1 Linear). Her token türü bağımsız dropout (0.15) + hepsi 0.1; örneklemede kavram başına ayrı kılavuz (nesne, renk, uzamsal) ağırlıkları --w-obj 2.5 --w-col 1.5 --w-spatial 1.0. Aynı held-out kombinasyonlar (HELD listesi) ile sınıf/renk/ikisi doğruluğu seen ve held_out için ayrı raporla, ızgara grid_tokens.png. Argümanlar: --net-epochs --diff-min --base --out --data-root --smoke (CPU küçük). tests/test_diffusion_tokens.py: --smoke geçsin (<150 sn). Yalnız bu iki dosyayı yaz.
 Sağlayıcı: groq-gpt
 Bağlam: experiments/diffusion_attr.py, experiments/fast_convnet.py, src/diffusion/model_xattn.py, src/diffusion/flow.py, src/diffusion/memory.py
 Dosyalar: experiments/diffusion_tokens.py, tests/test_diffusion_tokens.py
 Kabul: pytest geçer
 
-## T-055 | review | Difüzyon kalitesi: eğitim yardımcıları (keskinlik, hız)
+## T-055 | done | Difüzyon kalitesi: eğitim yardımcıları (keskinlik, hız)
 src/diffusion/train_utils.py yaz (flow.py ve model.py'ye DOKUNMA). İçerik: (a) sample_t_logit_normal(b, device, mean=0.0, std=1.0) -> t in (0,1) (orta gürültü seviyelerine ağırlık), (b) flow_matching_loss_weighted(model, x1, cond, t_sampler) aynı loss ama verilen t örnekleyiciyle, (c) cosine_warmup_lr(opt, step, total, warmup) , (d) tek fonksiyonda train_loop(model, data_fn, minutes, lr, ema_decay=0.9995, use_logit_normal=True, grad_clip=1.0, fp16=True) süre bütçeli eğitim; EMA için src.diffusion.memory.EMA kullan; (e) edge_loss(pred_x1, x1) küçük Sobel kenar kaybı (bulanıklığa karşı, ağırlık 0.1, opsiyonel). tests/test_train_utils.py: küçük TinyUNet ile 20 adım CPU <60 sn, loss sonlu. Yalnız bu iki dosyayı yaz.
 Sağlayıcı: nvidia-nemotron
 Bağlam: src/diffusion/flow.py, src/diffusion/memory.py, src/diffusion/model.py, experiments/diffusion_hq.py
 Dosyalar: src/diffusion/train_utils.py, tests/test_train_utils.py
 Kabul: pytest geçer
 
-## T-056 | review | Düzelt: c_pd_dct_patch_dict gerçek DCT kullansın
+## T-056 | done | Düzelt: c_pd_dct_patch_dict gerçek DCT kullansın
 experiments/plugins/c_pd_dct_patch_dict.py şu an torch.fft.fft2(...).real kullanıyor, bu gerçek DCT değil. Yama başına 2B DCT-II'yi matris çarpımı ile uygula (ortonormal DCT matrisi D: D @ yama @ D.T, kanal başına), yama/chunk boyutlarını ve OOM korumalarını (chunk ~2000, en fazla 50000 yama k-means) KORU. Parametre adları, _DEFAULTS ve SMOKE_PARAMS aynı kalsın. tests: DCT matrisi ortonormal (D@D.T ~ I) ve DC bileşeni sabit yamada tek sıfırdan farklı olduğunu doğrulayan küçük bir test ekle (tests/test_dct_exact.py). Yalnız bu iki dosyayı yaz.
 Sağlayıcı: groq-gpt
 Bağlam: experiments/plugins/c_pd_dct_patch_dict.py, experiments/plugins/pd_soft_flip.py
 Dosyalar: experiments/plugins/c_pd_dct_patch_dict.py, tests/test_dct_exact.py
 Kabul: pytest geçer
 
-## T-057 | review | Düzelt: c_pd_multi_dilation k-means Python döngüsünü vektörleştir
+## T-057 | done | Düzelt: c_pd_multi_dilation k-means Python döngüsünü vektörleştir
 experiments/plugins/c_pd_multi_dilation.py içindeki _mini_batch_kmeans'te `for j in range(k)` Python döngüsü var (yavaş). Küme merkezi güncellemesini torch.index_add_ / scatter ile vektörleştir (toplam ve sayaç tensörleri), boş kümeleri rastgele örnekle yeniden başlat. Davranış, parametre adları, _DEFAULTS ve SMOKE_PARAMS aynı kalsın; OOM korumaları (chunk, 50000 yama sınırı) korunsun. Yalnız bu dosyayı yaz.
 Sağlayıcı: nvidia-nemotron
 Bağlam: experiments/plugins/c_pd_multi_dilation.py
