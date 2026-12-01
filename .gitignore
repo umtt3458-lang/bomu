@@ -10,3 +10,4 @@ data/
 results/**/grid_people*.png
 results/**/gen_people*.pt
 results/**/people*.npy
+results/**/ckpt_*.pt
