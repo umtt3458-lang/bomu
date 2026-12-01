@@ -109,7 +109,7 @@ def main():
         push_cmd += ["--accelerator", os.environ["KAGGLE_ACCELERATOR"]]
     code, out = kaggle(*push_cmd)
     print(out)
-    if code != 0:
+    if code != 0 or "push error" in out.lower():
         result["note"] = out.strip().splitlines()[-1] if out.strip() else "push başarısız"
         finalize(result, start)
         return 1

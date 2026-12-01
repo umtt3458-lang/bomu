@@ -11,8 +11,9 @@ on:
 permissions:
   contents: write
 
+# Aynı istek sırayla; farklı istekler paralel (Kaggle hesap başına 2 GPU oturumu).
 concurrency:
-  group: kaggle
+  group: kaggle-${{ github.event.inputs.request }}
   cancel-in-progress: false
 
 jobs:
@@ -31,8 +32,8 @@ jobs:
         id: submit
         continue-on-error: true
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 }}
-          TOKEN: ${{ secrets.KAAGLE_API_1 }}
+          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 || secrets.KAGGLE_USERNAME_1 }}
+          TOKEN: ${{ secrets.KAAGLE_API_1 || secrets.KAGGLE_API_1 }}
           RUN_REQUEST_FILE: ${{ github.event.inputs.request }}
           KAGGLE_ACCELERATOR: NvidiaTeslaT4
         run: |

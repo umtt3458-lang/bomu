@@ -27,8 +27,8 @@ jobs:
       - name: Çıktıyı topla
         env:
           KERNEL_SLUG: ${{ github.event.inputs.slug }}
-          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 }}
-          TOKEN: ${{ secrets.KAAGLE_API_1 }}
+          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 || secrets.KAGGLE_USERNAME_1 }}
+          TOKEN: ${{ secrets.KAAGLE_API_1 || secrets.KAGGLE_API_1 }}
         run: |
           if [[ "$TOKEN" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$TOKEN"; else export KAGGLE_KEY="$TOKEN"; fi
           python scripts/kaggle_collect.py
