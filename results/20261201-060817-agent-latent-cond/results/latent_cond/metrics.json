@@ -1,0 +1,106 @@
+{
+ "data_source": "stl10",
+ "n_train_imgs": 50000,
+ "config": {
+  "n_img": 50000,
+  "ae_min": 28.0,
+  "ae_w": 64,
+  "base": 160,
+  "train_min": 152.0,
+  "evals": 4,
+  "batch": 128,
+  "lr": 0.0004,
+  "lam": 1.0,
+  "cfg": 2.5,
+  "net_epochs": 15,
+  "n_eval": 1000,
+  "sample_steps": 25,
+  "out": "/kaggle/working/results/latent_cond",
+  "data_root": "/tmp/cifar",
+  "smoke": false
+ },
+ "curve": [
+  {
+   "fd_r9": 40.48560858831593,
+   "fd_ruler": 0.5591556691427542,
+   "sharpness_ratio": 0.9898951431558097,
+   "class_acc_teacher": 0.8410000205039978,
+   "class_acc_ruler": 0.8379999995231628,
+   "step": 17166,
+   "train_minutes": 38.00187593301137,
+   "flow_loss": 1.0038574934005737,
+   "align": 0.2897522449493408
+  },
+  {
+   "fd_r9": 41.355945111354,
+   "fd_ruler": 0.5638107508618653,
+   "sharpness_ratio": 0.9826133953230201,
+   "class_acc_teacher": 0.878000020980835,
+   "class_acc_ruler": 0.8629999756813049,
+   "step": 34342,
+   "train_minutes": 76.00007524092992,
+   "flow_loss": 0.997555136680603,
+   "align": 0.2886655330657959
+  },
+  {
+   "fd_r9": 41.00491388503565,
+   "fd_ruler": 0.5260747008513444,
+   "sharpness_ratio": 0.9820015207598559,
+   "class_acc_teacher": 0.8820000290870667,
+   "class_acc_ruler": 0.8690000176429749,
+   "step": 51515,
+   "train_minutes": 114.0000650882721,
+   "flow_loss": 0.9897388219833374,
+   "align": 0.2867242097854614
+  },
+  {
+   "fd_r9": 42.05657360949374,
+   "fd_ruler": 0.5157408760292999,
+   "sharpness_ratio": 0.9718159191954603,
+   "class_acc_teacher": 0.8880000114440918,
+   "class_acc_ruler": 0.8759999871253967,
+   "step": 68682,
+   "train_minutes": 152.0015468875567,
+   "flow_loss": 0.9603242874145508,
+   "align": 0.28931713104248047
+  }
+ ],
+ "real_sharpness": 0.5141467452049255,
+ "autoencoder": {
+  "gan_weight": 0.05,
+  "steps": 6824,
+  "loss": 0.05909828841686249,
+  "psnr_db": 26.607845306396484,
+  "sharpness_ratio": 0.9935273223787151,
+  "fd_r9_recon_vs_real": 17.609697577818338,
+  "fd_ruler_recon_vs_real": 0.1575205164646718,
+  "d_loss": 1.7909212112426758,
+  "g_adv": 0.23196421563625336
+ },
+ "pseudo_label_hist": [
+  5649,
+  4000,
+  6881,
+  5603,
+  5255,
+  4846,
+  3867,
+  4103,
+  5030,
+  4766
+ ],
+ "params": 25026563,
+ "peak_mem_mb": 3500.44873046875,
+ "total_seconds": 14180.846546411514,
+ "summary": {
+  "fd_r9": 42.05657360949374,
+  "fd_ruler": 0.5157408760292999,
+  "sharpness_ratio": 0.9718159191954603,
+  "class_acc_teacher": 0.8880000114440918,
+  "class_acc_ruler": 0.8759999871253967,
+  "step": 68682,
+  "train_minutes": 152.0015468875567,
+  "flow_loss": 0.9603242874145508,
+  "align": 0.28931713104248047
+ }
+}

@@ -1,10 +1,10 @@
 {
-  "run_id": "20261201-060811-agent-ideas-night",
-  "kernel": "agent-ideas-night",
-  "script": "experiments/ideas_night.py",
+  "run_id": "20261201-060817-agent-latent-cond",
+  "kernel": "agent-latent-cond",
+  "script": "experiments/latent_cond.py",
   "gpu": true,
   "status": "complete",
-  "output_dir": "results/20261201-060811-agent-ideas-night",
+  "output_dir": "results/20261201-060817-agent-latent-cond",
   "note": "",
-  "duration_min": 189.5
+  "duration_min": 255.8
 }
