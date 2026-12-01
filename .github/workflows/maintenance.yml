@@ -1,0 +1,52 @@
+name: maintenance
+# Günlük sağlık kontrolü. Kaggle'a ve gizli anahtarlara dokunmaz. Elle çalıştırılırsa apply=true ile eski checkpoint'leri siler.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Eski checkpoint ve büyük dosyaları sil ve commit et (true/false)"
+        required: false
+        default: "false"
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Gizli anahtar taraması
+        run: python scripts/secret_scan.py scan
+      - name: Son CI sonucu
+        id: ci
+        run: |
+          R=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" --method GET -F per_page=1 --jq '.workflow_runs[0].conclusion')
+          echo "ci=$R" >> "$GITHUB_OUTPUT"
+          echo "son CI: $R"
+      - name: Disk boyutu ve temizlik adayları
+        run: |
+          du -sh results .git | cat
+          python scripts/prune.py
+      - name: Temizliği uygula
+        if: ${{ github.event.inputs.apply == 'true' }}
+        run: |
+          python scripts/prune.py --apply
+          git config user.name "agent-bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add -A results
+          git diff --cached --quiet || { git commit -q -m "bakım: eski checkpoint ve büyük dosyalar silindi"; git pull -q --rebase origin "${{ github.ref_name }}"; git push -q origin "HEAD:${{ github.ref_name }}"; }
+      - name: CI kırmızıysa bildir
+        if: ${{ steps.ci.outputs.ci == 'failure' }}
+        run: |
+          gh issue create -R "$GITHUB_REPOSITORY" --title "BOMU - son CI başarısız" --body "ci.yml son çalışması failure. Actions sekmesine bak."

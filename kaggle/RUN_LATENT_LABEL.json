@@ -17,6 +17,7 @@
   "experiments/diffusion_cond.py",
   "experiments/diffusion_repa.py",
   "experiments/fast_convnet.py",
+  "experiments/health.py",
   "experiments/ideas_night.py",
   "experiments/latent64.py",
   "experiments/latent_cond.py",

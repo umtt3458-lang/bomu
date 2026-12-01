@@ -10,6 +10,10 @@ on:
         description: "Düzeltme sonrası yeniden gönderilecek istek dosyası (boşsa gönderilmez)"
         required: false
         default: ""
+      queue:
+        description: "Kuyruktan geldi (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: read
@@ -97,4 +101,38 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REQUEST: ${{ github.event.inputs.request }}
           BRANCH: ${{ github.ref_name }}
-        run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQUEST" -f "autofix=false"
+          QUEUE: ${{ github.event.inputs.queue }}
+        run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQUEST" -f "autofix=false" -f "queue=$QUEUE"
+
+  giveup:
+    # Yama yok, test geçmedi veya commit başarısız: kuyruk işini 'failed' yap ve sıradakine geç.
+    needs: [propose, verify, commit]
+    if: ${{ always() && github.event.inputs.queue == 'true' && (needs.propose.outputs.has_patch != 'true' || needs.verify.result == 'failure' || needs.commit.result == 'failure' || needs.propose.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          REQUEST: ${{ github.event.inputs.request }}
+        run: |
+          git config user.name "agent-bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH"
+            python scripts/jobqueue.py finish --request "$REQUEST" --label code_error
+            git add kaggle/QUEUE.json
+            git diff --cached --quiet && break
+            git commit -q -m "kuyruk: $REQUEST -> code_error (otomatik düzeltme olmadı)"
+            git push -q origin "HEAD:$BRANCH" && break
+          done
+          gh workflow run kaggle-queue.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH"

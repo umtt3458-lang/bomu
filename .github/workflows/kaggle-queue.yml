@@ -1,0 +1,57 @@
+name: kaggle-queue
+# kaggle/QUEUE.json içindeki bekleyen işleri, boş GPU yuvası ve kota yettiği kadar başlatır.
+# Elle tetiklenir; her kuyruk işi bitince kaggle-run bu iş akışını yeniden başlatır.
+on:
+  workflow_dispatch:
+    inputs:
+      resume:
+        description: "Kota yüzünden duraklayan kuyruğu yeniden aç (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: kaggle-queue
+  cancel-in-progress: false
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Yuvaları say ve işleri seç
+        id: pick
+        run: |
+          git config user.name "agent-bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          [[ "${{ github.event.inputs.resume }}" == "true" ]] && python scripts/jobqueue.py resume
+          # Çalışan kaggle-run sayısı (bu iş akışı kaggle-run değildir). Bitmek üzere olan çağıran iş de sayılmasın diye kısa bekleme.
+          sleep 20
+          RUNNING=$(gh run list -R "$GITHUB_REPOSITORY" --workflow kaggle-run.yml --status in_progress --json databaseId --jq length)
+          QUEUED=$(gh run list -R "$GITHUB_REPOSITORY" --workflow kaggle-run.yml --status queued --json databaseId --jq length)
+          python scripts/jobqueue.py start --running $((RUNNING + QUEUED)) > "$RUNNER_TEMP/picked.txt"
+          cat "$RUNNER_TEMP/picked.txt"
+          git add kaggle/QUEUE.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "kuyruk: işler başlatıldı"
+            git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH"
+          fi
+      - name: Seçilen işleri gönder
+        run: |
+          while read -r REQ; do
+            [[ -z "$REQ" ]] && continue
+            gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQ" -f "queue=true"
+            echo "başlatıldı: $REQ"
+          done < "$RUNNER_TEMP/picked.txt"

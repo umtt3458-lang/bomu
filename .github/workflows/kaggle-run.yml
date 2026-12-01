@@ -1,5 +1,6 @@
 name: kaggle-run
-# Yalnız elle başlatılır. kaggle/ altındaki istek dosyasını Kaggle'a gönderir, bekler, sonucu commit eder.
+# Yalnız elle (veya kuyruk/otomatik düzeltme zinciriyle) başlar. İsteği Kaggle'a gönderir, bekler,
+# sonucu sınıflandırır, raporlar, commit eder ve gerekirse kuyruktaki sıradaki işi başlatır.
 on:
   workflow_dispatch:
     inputs:
@@ -15,10 +16,15 @@ on:
         description: "Kod hatasında Groq otomatik düzeltme (true/false)"
         required: false
         default: "true"
+      queue:
+        description: "Kuyruktan geldi (true/false): bitince kuyruk durumu güncellenir, sıradaki iş başlar"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
   actions: write
+  issues: write
 
 # Aynı istek sırayla; farklı istekler paralel (Kaggle hesap başına 2 GPU oturumu).
 concurrency:
@@ -29,6 +35,11 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    env:
+      BRANCH: ${{ github.ref_name }}
+      REQUEST: ${{ github.event.inputs.request }}
+      QUEUE: ${{ github.event.inputs.queue }}
+      AUTOFIX: ${{ github.event.inputs.autofix }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,18 +60,26 @@ jobs:
           # Yeni tip token (KGAT_...) veya eski tip API key
           if [[ "$TOKEN" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$TOKEN"; else export KAGGLE_KEY="$TOKEN"; fi
           python scripts/kaggle_submit.py
-      - name: Koşu adını sakla
-        id: info
-        run: python -c "import json;print('run_id='+json.load(open('results/last_run.json'))['run_id'])" >> "$GITHUB_OUTPUT"
-      - name: Liderlik tablosu
-        run: python scripts/leaderboard.py
-      - name: Sonucu commit et
+      - name: Sonucu sınıflandır
+        id: cls
+        run: python scripts/failure.py
+      - name: Kullanıcı adını temizle ve sır taraması yap
+        id: scan
         env:
-          BRANCH: ${{ github.ref_name }}
+          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 || secrets.KAGGLE_USERNAME_1 }}
+        run: |
+          python scripts/secret_scan.py scrub results
+          python scripts/secret_scan.py scan results
+      - name: Liderlik tablosu ve rapor
+        run: |
+          python scripts/leaderboard.py
+          python scripts/report.py all --run-id "${{ steps.cls.outputs.run_id }}"
+      - name: Sonucu commit et
+        if: ${{ steps.scan.outcome == 'success' }}
         run: |
           git config user.name "agent-bot"
           git config user.email "agent-bot@users.noreply.github.com"
-          git add results
+          git add results docs/report.html
           if git diff --cached --quiet; then
             echo "commit edilecek değişiklik yok"
           else
@@ -68,23 +87,57 @@ jobs:
             git pull --rebase -X theirs origin "$BRANCH"
             git push origin "HEAD:$BRANCH"
           fi
-      - name: Sıradaki isteği başlat
+      - name: Kota defteri ve kuyruk durumu
+        if: ${{ always() }}
+        env:
+          LABEL: ${{ steps.cls.outputs.label }}
+          RUN_ID: ${{ steps.cls.outputs.run_id }}
+          MINUTES: ${{ steps.cls.outputs.minutes }}
+        run: |
+          git config user.name "agent-bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          # Kod hatası + otomatik düzeltme açık + kuyrukta: iş 'fixing' kalır, düzeltici devralır.
+          L="${LABEL:-other}"
+          if [[ "$L" == "code_error" && "$AUTOFIX" != "false" && "$QUEUE" == "true" ]]; then L=retry; fi
+          python scripts/report.py last --run-id "$RUN_ID" > "$RUNNER_TEMP/final.json" || echo '{}' > "$RUNNER_TEMP/final.json"
+          for i in 1 2 3; do
+            git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH"
+            [[ -n "$RUN_ID" && "${MINUTES:-0}" != "0" ]] && python scripts/jobqueue.py record --run-id "$RUN_ID" --minutes "$MINUTES"
+            [[ "$QUEUE" == "true" ]] && python scripts/jobqueue.py finish --request "$REQUEST" --label "$L" --metrics "$RUNNER_TEMP/final.json"
+            git add kaggle/QUEUE.json logs/gpu_ledger.json 2>/dev/null || true
+            if git diff --cached --quiet; then break; fi
+            git commit -q -m "kuyruk: $REQUEST -> $L"
+            git push -q origin "HEAD:$BRANCH" && break
+          done
+      - name: Bildirim (GitHub Issue)
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABEL: ${{ steps.cls.outputs.label }}
+          RUN_ID: ${{ steps.cls.outputs.run_id }}
+        run: |
+          [[ -f results/REPORT_last.md ]] || echo "Rapor yok" > results/REPORT_last.md
+          gh issue create -R "$GITHUB_REPOSITORY" --title "BOMU: ${RUN_ID:-$REQUEST} - ${LABEL:-?}" --body-file results/REPORT_last.md
+      - name: Groq ile otomatik düzeltmeyi başlat
+        if: ${{ steps.cls.outputs.label == 'code_error' && github.event.inputs.autofix != 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.cls.outputs.run_id }}
+        run: gh workflow run auto-fix.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "result=$RESULT" -f "request=$REQUEST" -f "queue=$QUEUE"
+      - name: Sıradaki isteği başlat (then)
         if: ${{ always() && github.event.inputs.then != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           NEXT: ${{ github.event.inputs.then }}
-          BRANCH: ${{ github.ref_name }}
         run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$NEXT"
-      - name: Groq ile otomatik düzeltmeyi başlat
-        if: ${{ steps.submit.outcome == 'failure' && github.event.inputs.autofix != 'false' }}
+      - name: Kuyruktaki sıradaki işleri başlat
+        if: ${{ always() && github.event.inputs.queue == 'true' && !(steps.cls.outputs.label == 'code_error' && github.event.inputs.autofix != 'false') }}
         env:
           GH_TOKEN: ${{ github.token }}
-          RESULT: ${{ steps.info.outputs.run_id }}
-          REQUEST: ${{ github.event.inputs.request }}
-          BRANCH: ${{ github.ref_name }}
-        run: gh workflow run auto-fix.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "result=$RESULT" -f "request=$REQUEST"
+        run: gh workflow run kaggle-queue.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH"
       - name: Kaggle çalışması başarısızsa işi kırmızı yap
         if: steps.submit.outcome == 'failure'
         run: |
-          echo "Kaggle çalışması başarısız; ayrıntı: results/last_run.json"
+          echo "Kaggle çalışması başarısız (${{ steps.cls.outputs.label }}); ayrıntı: results/last_run.json"
           exit 1

@@ -4,7 +4,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths-ignore: ["TASKS.md", "STATUS.md", "logs/**", "results/**", "usage.json", "docs/**"]
+    paths-ignore: ["TASKS.md", "STATUS.md", "logs/**", "results/**", "usage.json", "docs/**", "kaggle/QUEUE.json"]
   pull_request:
 
 permissions:
@@ -23,6 +23,8 @@ jobs:
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install numpy pytest pyyaml requests pillow
+      - name: Gizli anahtar taraması
+        run: python scripts/secret_scan.py scan
       - name: Testler
         run: python -m pytest -q
       - name: Harness ve toplu koşturucu (sentetik duman testi)
