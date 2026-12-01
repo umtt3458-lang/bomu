@@ -20,7 +20,7 @@ Saf numpy ile 2B Haar dalgacık dönüşümü yaz: `haar2d(img)` tek seviye (LL,
 Dosyalar: src/haar.py, tests/test_haar.py
 Kabul: pytest geçer
 
-## T-002 | review | Ortak yardımcılar: veri yükleme, cihaz, süre ölçümü
+## T-002 | done | Ortak yardımcılar: veri yükleme, cihaz, süre ölçümü
 Anlama katmanı (CIFAR-10 görüntü sınıflandırma için eğitimsiz özellik çıkarımı) paketinin temelini yaz. torch kullan, cihazdan bağımsız olsun.
 Gerekenler (src/understand/common.py):
 - `get_device()`: cuda varsa cuda, yoksa cpu döndürür.
@@ -32,7 +32,7 @@ Testler (tests/test_understand_common.py): şekiller/dtype/aralık, boyutların 
 Dosyalar: src/understand/__init__.py, src/understand/common.py, tests/test_understand_common.py
 Kabul: pytest geçer
 
-## T-003 | failed | Hızlı matematik özellikleri (wavelet + kenar + renk), torch ve toplu işlem
+## T-003 | done | Hızlı matematik özellikleri (wavelet + kenar + renk), torch ve toplu işlem
 src/understand/features_math.py yaz. `extract_math_features(x, batch_size=512)`: x float32 (N,3,32,32) [0,1]; çıktı (N,D) float32 CPU tensör (içte cihazı `get_device()` ile seç, `from src.understand.common import get_device`). Parçalar:
 1) Renk: her kanalın 4x4 ızgara hücre ortalaması (48), her kanal için global std (3), ve opponent renk (R-G, (R+G)/2-B) global ortalama/std (4).
 2) Haar dalgacık: gri görüntü (0.299R+0.587G+0.114B) üzerinde 3 seviye tek-seviyeli 2B Haar (LL, LH, HL, HH; ortonormal, 1/sqrt2 katsayılı), her seviyede LH/HL/HH alt bantlarının mutlak değerini 2x2 ızgarada ortala (3 alt bant x 4 hücre x 3 seviye = 36) + her seviyenin alt bant enerjisi (mutlak karelerin ortalaması, 9). Seviye girdisi bir önceki LL.
@@ -43,7 +43,7 @@ Testler (tests/test_understand_features_math.py): çıktı şekli (N, feature_di
 Dosyalar: src/understand/features_math.py, tests/test_understand_features_math.py
 Kabul: pytest geçer
 
-## T-004 | review | Eğitimsiz yama sözlüğü (beyazlatılmış k-means), torch
+## T-004 | done | Eğitimsiz yama sözlüğü (beyazlatılmış k-means), torch
 src/understand/patch_dict.py yaz (Coates & Ng tarzı). Gerekenler:
 - `sample_patches(x, n_patches, patch=6, seed=0)`: x (N,3,32,32); rastgele konumlardan yama al, (M, 3*patch*patch) döndür; her yamayı kendi içinde normalize et: `(p - p.mean()) / sqrt(p.var() + 0.01)`.
 - `fit_whitening(P, eps=0.1)`: ZCA beyazlatma; (mean, W) döndür (özdeğer ayrışımı, float64 hesapla, float32 döndür).
@@ -53,7 +53,7 @@ Testler (tests/test_understand_patch_dict.py), çok küçük veriyle (ör. 64 g�
 Dosyalar: src/understand/patch_dict.py, tests/test_understand_patch_dict.py
 Kabul: pytest geçer
 
-## T-005 | review | Kapalı biçimli ridge sınıflandırıcı ve özellik yardımcıları
+## T-005 | done | Kapalı biçimli ridge sınıflandırıcı ve özellik yardımcıları
 src/understand/probe.py yaz (torch, cihazdan bağımsız). Gerekenler:
 - `signed_sqrt(X)`: sign(X)*sqrt(|X|).
 - `Standardizer`: `fit(X)` ortalama/std (std+1e-6) saklar, `transform(X)`.
