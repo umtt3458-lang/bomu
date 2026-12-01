@@ -165,8 +165,8 @@ def bench(make, shape, dev, steps=25):
     return {"sec_per_step": sec, "steps_per_sec": 1 / sec, "peak_mb": mem}
 
 
-def run_arm(name, a, dev, ae, imgs, lat0, latf, mu, sd, net, ruler, real_f, real_r, heldout):
-    set_seed(0)
+def run_arm(name, a, dev, ae, imgs, lat0, latf, mu, sd, net, ruler, real_f, real_r, heldout, seed=0):
+    set_seed(seed)
     lam = 0.0 if name == "baseline" else 1.0
     adapt = name == "repa_adapt"
     model = TinyUNet(base=a.base, mults=(1, 2, 4)).to(dev)

@@ -15,6 +15,7 @@
   "experiments/diffusion_cond.py",
   "experiments/diffusion_repa.py",
   "experiments/fast_convnet.py",
+  "experiments/ideas_night.py",
   "experiments/latent64.py",
   "experiments/plugins/c_pd_dct_patch_dict.py",
   "experiments/plugins/c_pd_multi_dilation.py",
@@ -47,14 +48,14 @@
   "src/diffusion/flow.py",
   "src/diffusion/memory.py",
   "src/diffusion/model.py",
+  "src/diffusion/model_xattn.py",
   "src/diffusion/quant.py",
   "src/diffusion/train_utils.py",
   "src/understand/__init__.py",
   "src/understand/common.py",
   "src/understand/features_math.py",
   "src/understand/patch_dict.py",
-  "src/understand/probe.py",
-  "experiments/ideas_night.py"
+  "src/understand/probe.py"
  ],
  "note": "token kosullu (cross-attn) latent difuzyon: sinif + 4x4 renk yerlesimi, REPA, GAN AE 0.05, 170 dk, 4 degerlendirme",
  "slug": "agent-latent-tok"

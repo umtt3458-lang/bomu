@@ -1,0 +1,36 @@
+"""Kaggle istek dosyaları, betiğin içe aktardığı tüm yerel modülleri göndermeli."""
+import ast
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+REQUESTS = ["RUN_IDEAS_NIGHT", "RUN_LATENT_COND", "RUN_LATENT_TOK", "RUN_LATENT_LABEL", "RUN_DATA30"]
+
+
+def local_imports(path):
+    for node in ast.walk(ast.parse((ROOT / path).read_text(encoding="utf-8"))):
+        names = []
+        if isinstance(node, ast.ImportFrom) and node.module:
+            names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
+        elif isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+        for name in names:
+            file = name.replace(".", "/") + ".py"
+            if name.split(".")[0] in ("src", "experiments") and (ROOT / file).is_file():
+                yield file
+
+
+@pytest.mark.parametrize("name", REQUESTS)
+def test_request_is_complete(name):
+    req = json.loads((ROOT / "kaggle" / f"{name}.json").read_text(encoding="utf-8"))
+    sent = {req["script"], *req["extra_files"]}
+    todo, seen = [req["script"]], set()
+    while todo:
+        path = todo.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        assert path in sent, f"{name}: {path} eksik"
+        todo.extend(local_imports(path))

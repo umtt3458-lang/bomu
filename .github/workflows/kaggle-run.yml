@@ -7,9 +7,14 @@ on:
         description: "İstek dosyası (kaggle/ altında)"
         required: false
         default: "RUN_REQUEST.json"
+      then:
+        description: "Bu iş bitince başlatılacak ikinci istek dosyası (boş olabilir)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: write
 
 # Aynı istek sırayla; farklı istekler paralel (Kaggle hesap başına 2 GPU oturumu).
 concurrency:
@@ -56,6 +61,13 @@ jobs:
             git pull --rebase -X theirs origin "$BRANCH"
             git push origin "HEAD:$BRANCH"
           fi
+      - name: Sıradaki isteği başlat
+        if: ${{ always() && github.event.inputs.then != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ github.event.inputs.then }}
+          BRANCH: ${{ github.ref_name }}
+        run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$NEXT"
       - name: Kaggle çalışması başarısızsa işi kırmızı yap
         if: steps.submit.outcome == 'failure'
         run: |
