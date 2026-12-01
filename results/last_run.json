@@ -1,10 +1,10 @@
 {
-  "run_id": "20261201-060817-agent-latent-cond",
-  "kernel": "agent-latent-cond",
-  "script": "experiments/latent_cond.py",
+  "run_id": "20261201-104411-agent-latent-tok",
+  "kernel": "agent-latent-tok",
+  "script": "experiments/latent_tok.py",
   "gpu": true,
-  "status": "complete",
-  "output_dir": "results/20261201-060817-agent-latent-cond",
+  "status": "error",
+  "output_dir": "results/20261201-104411-agent-latent-tok",
   "note": "",
-  "duration_min": 255.8
+  "duration_min": 1.2
 }

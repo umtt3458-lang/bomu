@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/kaggle/working/job/experiments/latent_tok.py", line 30, in <module>
+    from experiments.ideas_night import CFGLayout, LayoutModel, region16  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/job/experiments/ideas_night.py", line 34, in <module>
+    from src.diffusion.model_xattn import XAttnUNet  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'src.diffusion.model_xattn'
