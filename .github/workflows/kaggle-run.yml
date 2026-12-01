@@ -11,6 +11,10 @@ on:
         description: "Bu iş bitince başlatılacak ikinci istek dosyası (boş olabilir)"
         required: false
         default: ""
+      autofix:
+        description: "Kod hatasında Groq otomatik düzeltme (true/false)"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -45,6 +49,9 @@ jobs:
           # Yeni tip token (KGAT_...) veya eski tip API key
           if [[ "$TOKEN" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$TOKEN"; else export KAGGLE_KEY="$TOKEN"; fi
           python scripts/kaggle_submit.py
+      - name: Koşu adını sakla
+        id: info
+        run: python -c "import json;print('run_id='+json.load(open('results/last_run.json'))['run_id'])" >> "$GITHUB_OUTPUT"
       - name: Liderlik tablosu
         run: python scripts/leaderboard.py
       - name: Sonucu commit et
@@ -68,6 +75,14 @@ jobs:
           NEXT: ${{ github.event.inputs.then }}
           BRANCH: ${{ github.ref_name }}
         run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$NEXT"
+      - name: Groq ile otomatik düzeltmeyi başlat
+        if: ${{ steps.submit.outcome == 'failure' && github.event.inputs.autofix != 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.info.outputs.run_id }}
+          REQUEST: ${{ github.event.inputs.request }}
+          BRANCH: ${{ github.ref_name }}
+        run: gh workflow run auto-fix.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "result=$RESULT" -f "request=$REQUEST"
       - name: Kaggle çalışması başarısızsa işi kırmızı yap
         if: steps.submit.outcome == 'failure'
         run: |

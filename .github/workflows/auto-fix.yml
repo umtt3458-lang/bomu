@@ -1,0 +1,100 @@
+name: auto-fix
+# Başarısız Kaggle koşusu sonrası: Groq yama önerir -> anahtarsız işte test edilir -> main'e commit -> bir kez yeniden gönderilir.
+on:
+  workflow_dispatch:
+    inputs:
+      result:
+        description: "results/ altındaki başarısız koşu klasörü"
+        required: true
+      request:
+        description: "Düzeltme sonrası yeniden gönderilecek istek dosyası (boşsa gönderilmez)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-fix
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      has_patch: ${{ steps.p.outputs.has_patch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - id: p
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_API || secrets.GROQ_API_1 }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          RESULT: ${{ github.event.inputs.result }}
+        run: python scripts/auto_fix.py propose --result "$RESULT" --patch patch.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patch
+          path: patch.json
+
+  verify:
+    needs: propose
+    if: needs.propose.outputs.has_patch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: patch
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy pytest pyyaml requests pillow
+      - run: python scripts/auto_fix.py apply --patch patch.json && rm patch.json
+      - run: python -m pytest -q
+
+  commit:
+    needs: [propose, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: patch
+          path: ${{ runner.temp }}/patch
+      - name: Yamayı uygula ve commit et (force push yok)
+        env:
+          BRANCH: ${{ github.ref_name }}
+          RESULT: ${{ github.event.inputs.result }}
+        run: |
+          python scripts/auto_fix.py apply --patch "$RUNNER_TEMP/patch/patch.json"
+          mkdir -p logs/autofix
+          cp "$RUNNER_TEMP/patch/patch.json" "logs/autofix/$RESULT.json"
+          git config user.name "groq-autofix"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add experiments src logs/autofix
+          git commit -m "auto-fix(groq): $RESULT"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+      - name: Bir kez yeniden gönder (tekrar düzeltme kapalı)
+        if: ${{ github.event.inputs.request != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST: ${{ github.event.inputs.request }}
+          BRANCH: ${{ github.ref_name }}
+        run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQUEST" -f "autofix=false"
