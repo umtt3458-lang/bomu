@@ -1,0 +1,57 @@
+{
+ "data_source": "stl10",
+ "config": {
+  "n_img": 50000,
+  "ae_min": 28.0,
+  "ae_w": 64,
+  "base": 160,
+  "train_min": 60.0,
+  "evals": 3,
+  "arms": "all,clean",
+  "conf": 0.6,
+  "drop_classes": "6",
+  "batch": 128,
+  "lr": 0.0004,
+  "cfg": 2.5,
+  "net_epochs": 15,
+  "n_eval": 1000,
+  "sample_steps": 25,
+  "out": "/kaggle/working/results/latent_label",
+  "data_root": "/tmp/cifar",
+  "smoke": false
+ },
+ "arms": {},
+ "autoencoder_steps": 7175,
+ "pseudo_label_hist": [
+  5649,
+  4000,
+  6881,
+  5603,
+  5255,
+  4846,
+  3867,
+  4103,
+  5030,
+  4766
+ ],
+ "clean_label_hist": [
+  3561,
+  2500,
+  2595,
+  1710,
+  2792,
+  2432,
+  0,
+  2176,
+  3375,
+  2822,
+  26037
+ ],
+ "confidence_quantiles": [
+  0.32035577297210693,
+  0.4229215383529663,
+  0.6064004898071289,
+  0.8306285738945007,
+  0.9211615920066833
+ ]
+}
