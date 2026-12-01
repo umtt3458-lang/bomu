@@ -20,18 +20,18 @@ import torch  # noqa: E402
 import torch.nn as nn  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from experiments.ae_gan import ARMS, sharp, train_arm  # noqa: E402
+from experiments.ae_gan import ARMS, sharp  # noqa: E402
 from experiments.diffusion_attr import feats, logits, train_r9  # noqa: E402
 from experiments.diffusion_repa import frechet, ruler_feats, teacher_map, train_ruler  # noqa: E402
+from experiments.evalkit import image_metrics, sample_images  # noqa: E402
 from experiments.latent64 import decode, down32, encode_all, load_images, psnr  # noqa: E402
+from experiments.latent_core import CFG, NULL, build_model, save_grid, train_latent  # noqa: E402,F401
+from experiments.shared_ae import fingerprint, load_or_train_ae  # noqa: E402
 from src.diffusion.flow import sample_heun  # noqa: E402
 from src.diffusion.memory import EMA, autocast_ctx, peak_memory_mb  # noqa: E402
 from src.diffusion.model import TinyUNet, count_params  # noqa: E402
 from src.diffusion.train_utils import cosine_warmup_lr  # noqa: E402
 from src.understand.common import get_device, load_cifar10, set_seed  # noqa: E402
-
-NULL = 10  # koşulsuz sınıf
-
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
@@ -45,6 +45,7 @@ def parse_args(argv=None):
     ap.add_argument("--lr", type=float, default=4e-4)
     ap.add_argument("--lam", type=float, default=1.0, help="REPA hizalama ağırlığı")
     ap.add_argument("--cfg", type=float, default=2.5)
+    ap.add_argument("--ckpt-min", type=float, default=30.0, help="devam için ara kayıt aralığı (0=kapalı)")
     ap.add_argument("--net-epochs", type=int, default=15)
     ap.add_argument("--n-eval", type=int, default=1000)
     ap.add_argument("--sample-steps", type=int, default=25)
@@ -52,29 +53,6 @@ def parse_args(argv=None):
     ap.add_argument("--data-root", default="./data")
     ap.add_argument("--smoke", action="store_true")
     return ap.parse_args(argv)
-
-
-def build_model(base):
-    return TinyUNet(base=base, mults=(1, 2, 4), n_classes=NULL + 1)
-
-
-class CFG(nn.Module):
-    def __init__(self, model, w):
-        super().__init__()
-        self.model, self.w = model, w
-
-    def forward(self, x, t, c):
-        both = self.model(torch.cat([x, x]), torch.cat([t, t]),
-                          torch.cat([c, torch.full_like(c, NULL)]))
-        cond, uncond = both.chunk(2)
-        return uncond + self.w * (cond - uncond)
-
-
-def save_grid(rows, path):
-    from PIL import Image
-    g = torch.cat([torch.cat(list(r.cpu()), 2) for r in rows], 1).permute(1, 2, 0)
-    arr = (g.clamp(0, 1) * 255).byte().numpy()
-    Image.fromarray(arr).resize((arr.shape[1] * 2, arr.shape[0] * 2), Image.NEAREST).save(path)
 
 
 def main(argv=None):
@@ -95,7 +73,7 @@ def main(argv=None):
         xc, yc = d["x_train"].cpu(), d["y_train"].cpu().long()
     imgs_all, src = load_images(a.n_img + a.n_eval, a.smoke, a.data_root)
     heldout, imgs = imgs_all[-a.n_eval:], imgs_all[:-a.n_eval]
-    m = {"data_source": src, "n_train_imgs": len(imgs), "config": dict(vars(a)), "curve": []}
+    m = {"data_source": src, "data_fingerprint": fingerprint(imgs), "n_train_imgs": len(imgs), "config": dict(vars(a)), "curve": []}
 
     def dump():
         (out / "metrics.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
@@ -113,7 +91,7 @@ def main(argv=None):
     m["real_sharpness"] = real_sharp
     print("öğretmenler hazır", flush=True)
 
-    ae, ae_steps, stats, ae_loss = train_arm("ae_gan", ARMS["ae_gan"], imgs, a, dev)
+    ae, ae_steps, stats, ae_loss = load_or_train_ae("ae_gan", ARMS["ae_gan"], imgs, a, dev, out)
     ae.eval()
     for p in ae.parameters():
         p.requires_grad_(False)
@@ -134,109 +112,29 @@ def main(argv=None):
     m["pseudo_label_hist"] = torch.bincount(labels.cpu(), minlength=10).tolist()
     dump()
 
-    set_seed(0)
-    model = build_model(a.base).to(dev)
-    m["params"] = count_params(model)
-    ch = a.base * 4
-    with torch.no_grad():
-        tch = teacher_map(net, torch.rand(2, 3, 32, 32, device=dev)).shape[1]
-    proj = nn.Sequential(nn.Conv2d(ch, 512, 1), nn.SiLU(), nn.Conv2d(512, tch, 1)).to(dev)
-    hook = {"on": False, "h": None}
-    model.mid_attn.register_forward_hook(
-        lambda mod, i, o: hook.__setitem__("h", o) if hook["on"] else None)
-    ev = copy.deepcopy(model).eval()
-    ev.mid_attn._forward_hooks.clear()
-    ema = EMA(model, decay=0.999)
-    params = list(model.parameters()) + list(proj.parameters())
-    opt = torch.optim.AdamW(params, lr=a.lr)
-    scaler = torch.amp.GradScaler("cuda", enabled=cuda)
+    torch.save({"mu": mu.cpu(), "sd": sd.cpu()}, out / "latent_stats.pt")
+    ctx = {"dev": dev, "net": net, "ruler": ruler, "ae": ae, "lat0": lat0, "latf": latf, "imgs_g": imgs_g,
+           "mu": mu, "sd": sd, "out": out, "real_f": real_f, "real_r": real_r, "real_sharp": real_sharp}
     want = torch.arange(a.n_eval) % 10
+    m["params"] = count_params(build_model(a.base))
 
-    @torch.no_grad()
-    def evaluate(tag):
-        ema.copy_to(ev)
-        gen = torch.Generator(device=dev).manual_seed(7)
-        wrapped = CFG(ev, a.cfg).eval()
-        outs = []
-        for i in range(0, a.n_eval, 200):
-            c = want[i:i + 200].to(dev)
-            with autocast_ctx(dev.type, "fp16"):
-                z = sample_heun(wrapped, (len(c), 3, 16, 16), steps=a.sample_steps, cond=c,
-                                device=str(dev), generator=gen)
-            outs.append(decode(ae, z.float() * sd + mu, dev))
-        im = torch.cat(outs)
-        small = down32(im)
-        r = {"fd_r9": frechet(feats(net, small, dev), real_f),
-             "fd_ruler": frechet(ruler_feats(ruler, small, dev), real_r),
-             "sharpness_ratio": float(sharp(im)) / real_sharp,
-             "class_acc_teacher": float((logits(net, small, dev).argmax(1) == want).float().mean()),
-             "class_acc_ruler": float((logits(ruler, small, dev).argmax(1) == want).float().mean())}
+    def evaluate(ev, tag, ema):
+        im = sample_images(ev, a, ctx, want)
+        r = image_metrics(im, want, ctx)
         # Izgara: her satır bir sınıf (CIFAR-10 sırası), 8 örnek.
         rows = [im.cpu()[want == c][:8] for c in range(10)]
         save_grid([row for row in rows if len(row)], out / f"grid_{tag}.png")
         torch.save({k: v.half().cpu() for k, v in ema.shadow.items()}, out / "ckpt_ema_fp16.pt")
         return r
 
-    n = len(lat0)
-    budget = a.train_min * 60
-    step, trained = 0, 0.0
-    marks = [budget * (i + 1) / a.evals for i in range(a.evals)]
-    tick = time.time()
-    while marks:
-        model.train()
-        idx = torch.randint(0, n, (a.batch,), device=dev)
-        f = torch.rand(a.batch, device=dev) < 0.5
-        z1 = (torch.where(f[:, None, None, None], latf[idx].float(), lat0[idx].float()) - mu) / sd
-        t = torch.rand(a.batch, device=dev)
-        tv = t.view(-1, 1, 1, 1)
-        x0 = torch.randn_like(z1)
-        xt = (1 - tv) * x0 + tv * z1
-        lab = labels[idx].clone()
-        lab[torch.rand(a.batch, device=dev) < 0.1] = NULL
-        progress = min(1.0, (trained + time.time() - tick) / budget)
-        # Isınma ilk 500 adım; sonra süreye göre kosinüs (en az %10).
-        if step < 500:
-            for g in opt.param_groups:
-                g["lr"] = a.lr * (step + 1) / 500
-        else:
-            for g in opt.param_groups:
-                g["base_lr"] = a.lr
-            cosine_warmup_lr(opt, int(progress * 10000), 10000, 0, min_ratio=0.1)
-        opt.zero_grad(set_to_none=True)
-        hook["on"] = True
-        with autocast_ctx(dev.type, "fp16"):
-            v = model(xt, t, lab)
-            flow = F.mse_loss(v.float(), z1 - x0)
-            img = imgs_g[idx].float() / 255
-            img = torch.where(f[:, None, None, None], img.flip(3), img)
-            with torch.no_grad():
-                tgt = teacher_map(net, down32(img)).float()
-            z = F.interpolate(proj(hook["h"]).float(), size=tgt.shape[-2:], mode="bilinear", align_corners=False)
-            align = 1 - F.cosine_similarity(z, tgt, dim=1).mean()
-            total = flow + a.lam * align
-        hook["on"] = False
-        scaler.scale(total).backward()
-        scaler.unscale_(opt)
-        nn.utils.clip_grad_norm_(params, 1.0)
-        scaler.step(opt)
-        scaler.update()
-        ema.decay = min(0.999, (step + 1) / (step + 10))
-        ema.update(model)
-        step += 1
-        if step % 500 == 0:
-            print(f"adım {step} flow {flow.item():.4f} hizalama {align.item():.4f} "
-                  f"dk {(trained + time.time() - tick) / 60:.1f}", flush=True)
-        if trained + time.time() - tick >= marks[0]:
-            trained += time.time() - tick
-            marks.pop(0)
-            k = a.evals - len(marks)
-            r = evaluate(f"eval{k}")
-            r.update(step=step, train_minutes=trained / 60, flow_loss=flow.item(), align=align.item())
-            m["curve"].append(r)
-            m.update(peak_mem_mb=peak_memory_mb(dev.type), total_seconds=time.time() - t_all)
-            dump()
-            print("DEĞERLENDİRME", r, flush=True)
-            tick = time.time()
+    def on_curve(curve):
+        m["curve"] = list(curve)
+        m.update(peak_mem_mb=peak_memory_mb(dev.type), total_seconds=time.time() - t_all)
+        dump()
+
+    m["curve"] = list(train_latent("main", labels, a, ctx, evaluate, on_curve))
+    m.update(peak_mem_mb=peak_memory_mb(dev.type), total_seconds=time.time() - t_all)
+    dump()
     m["summary"] = m["curve"][-1]
     dump()
     print(json.dumps(m["summary"], indent=1))

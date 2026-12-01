@@ -23,7 +23,8 @@ import torch  # noqa: E402
 import torch.nn as nn  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from experiments.ae_gan import ARMS, sharp, train_arm  # noqa: E402
+from experiments.ae_gan import ARMS, sharp  # noqa: E402
+from experiments.shared_ae import load_or_train_ae  # noqa: E402
 from experiments.diffusion_attr import feats, logits, train_r9  # noqa: E402
 from experiments.diffusion_repa import frechet, ruler_feats, teacher_map, train_ruler  # noqa: E402
 from experiments.latent64 import decode, down32, encode_all, load_images, psnr  # noqa: E402
@@ -105,7 +106,7 @@ def main(argv=None):
     m["real_sharpness"] = real_sharp
     print("öğretmenler hazır", flush=True)
 
-    ae, ae_steps, stats, ae_loss = train_arm("ae_gan", ARMS["ae_gan"], imgs, a, dev)
+    ae, ae_steps, stats, ae_loss = load_or_train_ae("ae_gan", ARMS["ae_gan"], imgs, a, dev, out)
     ae.eval()
     for p in ae.parameters():
         p.requires_grad_(False)

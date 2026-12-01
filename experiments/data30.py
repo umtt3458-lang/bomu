@@ -17,7 +17,8 @@ if str(ROOT) not in sys.path:
 
 import torch  # noqa: E402
 
-from experiments.ae_gan import ARMS, train_arm  # noqa: E402
+from experiments.ae_gan import ARMS  # noqa: E402
+from experiments.shared_ae import fingerprint, load_or_train_ae  # noqa: E402
 from experiments.diffusion_attr import feats, train_r9  # noqa: E402
 from experiments.diffusion_repa import ruler_feats, train_ruler  # noqa: E402
 from experiments.latent64 import down32, encode_all, load_images, run_arm  # noqa: E402
@@ -76,7 +77,7 @@ def main(argv=None):
         xc, yc = d["x_train"].cpu(), d["y_train"].cpu().long()
     imgs_all, src = load_images(a.n_img + a.n_eval, a.smoke, a.data_root)
     heldout, imgs = imgs_all[-a.n_eval:], imgs_all[:-a.n_eval]
-    m = {"data_source": src, "config": dict(vars(a)), "runs": {}, "skipped": []}
+    m = {"data_source": src, "data_fingerprint": fingerprint(imgs), "config": dict(vars(a)), "runs": {}, "skipped": []}
 
     def dump():
         m["summary"] = summarize(m["runs"])
@@ -88,7 +89,7 @@ def main(argv=None):
     ruler = train_ruler(xc, yc, a.net_epochs, width, dev)
     hx = heldout.float() / 255
     real_f, real_r = feats(net, down32(hx), dev), ruler_feats(ruler, down32(hx), dev)
-    ae, ae_steps, _, _ = train_arm("ae_gan", ARMS["ae_gan"], imgs, a, dev)
+    ae, ae_steps, _, _ = load_or_train_ae("ae_gan", ARMS["ae_gan"], imgs, a, dev, out)
     lat0, latf = encode_all(ae, imgs, dev, False), encode_all(ae, imgs, dev, True)
     mu = lat0.float().mean((0, 2, 3), keepdim=True)
     sd = lat0.float().std((0, 2, 3), keepdim=True) + 1e-6

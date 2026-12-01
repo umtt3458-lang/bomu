@@ -35,6 +35,18 @@ for rel, b64 in PAYLOAD["files"].items():
     target = job / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(base64.b64decode(b64))
+import hashlib, platform, time
+man = {"commit": PAYLOAD.get("meta", {}).get("commit", ""), "request": PAYLOAD.get("meta", {}).get("request", ""),
+       "slug": PAYLOAD.get("meta", {}).get("slug", ""), "script": PAYLOAD["script"], "args": PAYLOAD["args"],
+       "inputs": PAYLOAD.get("meta", {}).get("inputs", []), "python": platform.python_version(),
+       "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+       "files": {rel: hashlib.sha256(base64.b64decode(b64)).hexdigest()[:16] for rel, b64 in PAYLOAD["files"].items()}}
+try:
+    import torch
+    man["torch"] = torch.__version__
+except Exception:
+    pass
+(work / "manifest.json").write_text(json.dumps(man, indent=1))
 env = dict(os.environ, CHECKPOINT_DIR=str(work / "checkpoints"), OUTPUT_DIR=str(work))
 cmd = [sys.executable, PAYLOAD["script"]] + PAYLOAD["args"]
 with open(work / "run.log", "w", encoding="utf-8") as log:
@@ -67,6 +79,7 @@ def load_request():
         extras.append(n2)
     return {"script": norm, "args": [str(a) for a in req.get("args", [])], "gpu": bool(req.get("gpu", True)),
             "internet": bool(req.get("internet", False)), "extra_files": extras, "slug": req.get("slug"),
+            "inputs": [str(i) for i in req.get("inputs", []) if re.fullmatch(r"[a-z0-9-]+", str(i))],
             "timeout_min": min(int(req.get("timeout_minutes", MAX_TIMEOUT_MIN)), MAX_TIMEOUT_MIN)}
 
 
@@ -75,13 +88,19 @@ def prepare(req, kernel_ref, slug):
         shutil.rmtree(BUILD)
     BUILD.mkdir(parents=True)
     files = {p: base64.b64encode((ROOT / p).read_bytes()).decode() for p in [req["script"], *req["extra_files"]]}
-    payload = base64.b64encode(json.dumps({"files": files, "script": req["script"], "args": req["args"]}).encode()).decode()
+    meta_run = {"commit": os.environ.get("GITHUB_SHA", "")[:12], "request": os.environ.get("RUN_REQUEST_FILE", ""),
+                "slug": slug, "inputs": req.get("inputs", [])}
+    payload = base64.b64encode(json.dumps({"files": files, "script": req["script"], "args": req["args"],
+                                           "meta": meta_run}).encode()).decode()
     (BUILD / "main.py").write_text(WRAPPER.replace("__PAYLOAD__", payload), encoding="utf-8")
     meta = json.loads((ROOT / "kaggle" / "kernel-metadata.json").read_text(encoding="utf-8"))
     meta.update({"id": kernel_ref, "title": slug, "code_file": "main.py", "language": "python",
                  "kernel_type": "script", "is_private": "true",
                  "enable_gpu": "true" if req["gpu"] else "false",
                  "enable_internet": "true" if req["internet"] else "false"})
+    if req.get("inputs"):  # önceki kernel çıktıları /kaggle/input altına bağlanır (AE önbelleği, ckpt devam)
+        user = kernel_ref.split("/")[0]
+        meta["kernel_sources"] = [f"{user}/{i}" for i in req["inputs"]]
     (BUILD / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
