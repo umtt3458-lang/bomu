@@ -149,6 +149,10 @@ def train_one(name, labels, a, ctx):
         ema.decay = min(0.999, (step + 1) / (step + 10))
         ema.update(model)
         step += 1
+        if step % 500 == 0:
+            print(f"{name} adim {step} flow {flow.item():.4f} hizalama {align.item():.4f}", flush=True)
+            if not torch.isfinite(total):
+                raise SystemExit(f"{name}: kayip sonlu degil, adim {step}")
         if trained + time.time() - tick >= marks[0]:
             trained += time.time() - tick
             marks.pop(0)
@@ -196,6 +200,14 @@ def main(argv=None):
         p.requires_grad_(False)
     lat0, latf = encode_all(ae, imgs, dev, False), encode_all(ae, imgs, dev, True)
     hx = heldout.float() / 255
+    rec = decode(ae, encode_all(ae, heldout, dev, False), dev)
+    m["ae_check"] = {"latent_finite": bool(torch.isfinite(lat0.float()).all()),
+                     "recon_finite": bool(torch.isfinite(rec).all()), "recon_mean": float(rec.mean()),
+                     "latent_absmax": float(lat0.float().abs().max())}
+    print("AE kontrol", m["ae_check"], flush=True)
+    dump()
+    if not (m["ae_check"]["latent_finite"] and m["ae_check"]["recon_finite"]):
+        raise SystemExit("otokodlayici bozuk (NaN/inf): latent veya yeniden uretim sonlu degil")
     imgs_g = imgs.to(dev)
     lg = torch.cat([logits(net, down32(imgs_g[i:i + 1000].float() / 255), dev)
                     for i in range(0, len(imgs_g), 1000)])

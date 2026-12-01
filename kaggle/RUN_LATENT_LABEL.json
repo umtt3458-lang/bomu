@@ -4,7 +4,9 @@
   "--out",
   "/kaggle/working/results/latent_label",
   "--data-root",
-  "/tmp/cifar"
+  "/tmp/cifar",
+  "--conf",
+  "0.5"
  ],
  "gpu": true,
  "internet": true,
