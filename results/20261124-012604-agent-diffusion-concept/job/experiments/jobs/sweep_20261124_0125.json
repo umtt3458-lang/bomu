@@ -1,0 +1,98 @@
+[
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1500,
+   "patch": 6,
+   "stride": 1,
+   "pool": 2,
+   "n_patches": 50000,
+   "seed": 0,
+   "alpha": 0.4
+  },
+  "tag": "sweep_k1500",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "patch": 6,
+   "stride": 1,
+   "pool": 3,
+   "n_patches": 50000,
+   "seed": 0,
+   "alpha": 0.4
+  },
+  "tag": "sweep_pool3",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "patch": 5,
+   "stride": 1,
+   "pool": 2,
+   "n_patches": 50000,
+   "seed": 0,
+   "alpha": 0.4
+  },
+  "tag": "sweep_patch5",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "patch": 7,
+   "stride": 1,
+   "pool": 2,
+   "n_patches": 50000,
+   "seed": 0,
+   "alpha": 0.4
+  },
+  "tag": "sweep_patch7",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "patch": 8,
+   "stride": 1,
+   "pool": 2,
+   "n_patches": 50000,
+   "seed": 0,
+   "alpha": 0.4
+  },
+  "tag": "sweep_patch8",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "patch": 6,
+   "stride": 1,
+   "pool": 2,
+   "n_patches": 100000,
+   "seed": 0,
+   "alpha": 0.4
+  },
+  "tag": "sweep_n_patches100000",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

@@ -1,0 +1,10 @@
+{
+  "run_id": "20261126-191328-agent-run-batch",
+  "kernel": "kaggle-user/agent-run-batch",
+  "script": "experiments/run_batch.py",
+  "gpu": true,
+  "status": "error",
+  "output_dir": "results/20261126-191328-agent-run-batch",
+  "note": "",
+  "duration_min": 22.3
+}

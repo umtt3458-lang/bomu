@@ -1,0 +1,8 @@
+[
+ {
+  "tag": "acct2_check_k1000",
+  "plugin": "pd_softthresh",
+  "ok": true,
+  "seconds": 231.3
+ }
+]

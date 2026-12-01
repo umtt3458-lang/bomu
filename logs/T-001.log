@@ -1,0 +1,5 @@
+deneme 1: groq-gpt-oss-120b/openai/gpt-oss-120b
+2 dosya yazıldı: src/haar.py, tests/test_haar.py
+pytest: ...............                                                          [100%]
+15 passed in 0.25s
+KAPI: geçti

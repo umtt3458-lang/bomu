@@ -1,0 +1,26 @@
+[
+ {
+  "plugin": "pd_soft_tuned",
+  "params": {},
+  "tag": "T-017",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_twolayer",
+  "params": {},
+  "tag": "T-018",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_topt",
+  "params": {},
+  "tag": "T-019",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

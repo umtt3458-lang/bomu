@@ -1,0 +1,29 @@
+[
+ {
+  "name": "dict_e80_w1.0",
+  "epochs": 80,
+  "width": 1.0,
+  "val_acc": 0.8926,
+  "test_acc": 0.8881,
+  "train_seconds": 289.35445952415466,
+  "peak_memory_mb": 663.501953125
+ },
+ {
+  "name": "dict_e80_w1.5",
+  "epochs": 80,
+  "width": 1.5,
+  "val_acc": 0.8922,
+  "test_acc": 0.8923,
+  "train_seconds": 434.0164361000061,
+  "peak_memory_mb": 850.537109375
+ },
+ {
+  "name": "dict_e120_w1.0",
+  "epochs": 120,
+  "width": 1.0,
+  "val_acc": 0.894,
+  "test_acc": 0.8864,
+  "train_seconds": 440.24586820602417,
+  "peak_memory_mb": 664.3125
+ }
+]

@@ -1,0 +1,39 @@
+[
+ {
+  "tag": "sweep_k800",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 445.0
+ },
+ {
+  "tag": "sweep_pool3",
+  "plugin": "pd_soft_flip",
+  "ok": false,
+  "error": "ValueError: boyut 1..16384 aralığında olmalı, gelen 21600",
+  "seconds": 24.5
+ },
+ {
+  "tag": "sweep_patch5",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 65.6
+ },
+ {
+  "tag": "sweep_patch7",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 67.7
+ },
+ {
+  "tag": "sweep_patch8",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 67.6
+ },
+ {
+  "tag": "sweep_n_patches100000",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 72.1
+ }
+]

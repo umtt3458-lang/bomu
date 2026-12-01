@@ -1,0 +1,5 @@
+deneme 1: groq-gpt-oss-120b/openai/gpt-oss-120b
+3 dosya yazıldı: src/understand/__init__.py, src/understand/common.py, tests/test_understand_common.py
+pytest: ...................                                                      [100%]
+19 passed in 1.59s
+KAPI: geçti

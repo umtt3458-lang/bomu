@@ -1,0 +1,7 @@
+requests
+pyyaml
+numpy
+pytest
+kaggle
+six
+pillow

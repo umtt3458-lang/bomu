@@ -1,0 +1,44 @@
+name: kaggle-collect
+# Süre sınırına takılan Kaggle çıktısını geri alır, liderlik tablosunu günceller.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Kernel adı (ör. agent-ideas-night)"
+        required: false
+        default: "agent-ideas-night"
+permissions:
+  contents: write
+concurrency:
+  group: kaggle-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Çıktıyı topla
+        env:
+          KERNEL_SLUG: ${{ github.event.inputs.slug }}
+          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 }}
+          TOKEN: ${{ secrets.KAAGLE_API_1 }}
+        run: |
+          if [[ "$TOKEN" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$TOKEN"; else export KAGGLE_KEY="$TOKEN"; fi
+          python scripts/kaggle_collect.py
+      - name: Tablo ve commit
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python scripts/leaderboard.py
+          rm -f .collected
+          git config user.name "agent-bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add results
+          git diff --cached --quiet || { git commit -m "kaggle-collect: çıktı toplandı"; git pull -q --rebase -X theirs origin "$BRANCH"; git push origin "HEAD:$BRANCH"; }

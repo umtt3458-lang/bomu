@@ -1,0 +1,42 @@
+[
+ {
+  "plugin": "pd_softthresh",
+  "params": {},
+  "tag": "T-011",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_flip",
+  "params": {},
+  "tag": "T-012",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_randproj",
+  "params": {},
+  "tag": "T-013",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_multiscale",
+  "params": {},
+  "tag": "T-014",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {},
+  "tag": "T-015",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

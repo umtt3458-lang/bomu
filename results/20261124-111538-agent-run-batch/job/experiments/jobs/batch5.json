@@ -1,0 +1,57 @@
+[
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1500,
+   "alpha": 0.8
+  },
+  "tag": "combo_k1500_a80",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1500,
+   "alpha": 0.5
+  },
+  "tag": "combo_k1500_a50",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1200,
+   "alpha": 0.8
+  },
+  "tag": "combo_k1200_a80",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "alpha": 1.0
+  },
+  "tag": "combo_k1000_a100",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "alpha": 0.8
+  },
+  "tag": "scale_k1000_a80_n45k",
+  "n_train": 45000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

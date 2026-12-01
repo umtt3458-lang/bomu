@@ -1,0 +1,7 @@
+[
+ {"plugin": "patchdict", "params": {"k": 400,  "pool": 3}, "tag": "k400_p3_n15k",  "n_train": 15000, "n_val": 2000, "n_test": 10000},
+ {"plugin": "patchdict", "params": {"k": 1600, "pool": 2}, "tag": "k1600_p2_n15k", "n_train": 15000, "n_val": 2000, "n_test": 10000},
+ {"plugin": "combo",     "params": {"k": 1600, "pool": 2}, "tag": "k1600_p2_n15k", "n_train": 15000, "n_val": 2000, "n_test": 10000},
+ {"plugin": "patchdict", "params": {"k": 1600, "pool": 2}, "tag": "k1600_p2_n45k", "n_train": 45000, "n_val": 5000, "n_test": 10000},
+ {"plugin": "patchdict", "params": {"k": 3000, "pool": 2}, "tag": "k3000_p2_n45k", "n_train": 45000, "n_val": 5000, "n_test": 10000}
+]

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/kaggle/working/job/experiments/fast_convnet.py", line 11, in <module>
+    from src.understand.patch_dict import PatchDictionary
+ModuleNotFoundError: No module named 'src'

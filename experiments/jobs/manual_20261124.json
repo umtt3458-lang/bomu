@@ -1,0 +1,42 @@
+[
+ {
+  "plugin": "c_pd_multi_dilation",
+  "params": {},
+  "tag": "T-046",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "c_pd_dct_patch_dict",
+  "params": {},
+  "tag": "T-047",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_featwhiten",
+  "params": {},
+  "tag": "T-042",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_dual",
+  "params": {},
+  "tag": "T-043",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_lcn",
+  "params": {},
+  "tag": "T-044",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

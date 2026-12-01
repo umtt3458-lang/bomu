@@ -1,0 +1,12 @@
+[{"stream_name":"stdout","time":10.119869747,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":10.120047259,"data":"  File \"/kaggle/working/job/experiments/diffusion_concept.py\", line 22, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":10.120058366,"data":"    from experiments.diffusion_cond import CFG, extract, save_grid  # noqa: E402\n"}
+,{"stream_name":"stdout","time":10.120062436,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":10.120076179,"data":"ModuleNotFoundError: No module named 'experiments.diffusion_cond'\n"}
+,{"stream_name":"stderr","time":15.499134393,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15.499164566,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15.808882926999999,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15.808912582,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16.655100184,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17.748515068,"data":"[NbConvertApp] Writing 470937 bytes to __results__.html\n"}
+]

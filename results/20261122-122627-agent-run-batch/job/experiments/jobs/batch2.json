@@ -1,0 +1,44 @@
+[
+ {
+  "plugin": "pd_multiscale",
+  "params": {
+   "k": 800
+  },
+  "tag": "deepseek_k800x2",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1000,
+   "alpha": 0.25
+  },
+  "tag": "groq_k1000_a25",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_flip",
+  "params": {
+   "k": 1600
+  },
+  "tag": "cohere_k1600_flip",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_randproj",
+  "params": {
+   "k": 800,
+   "n_random": 6000
+  },
+  "tag": "nvidia_k800_rp6000",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "script": "experiments/run_batch.py",
+ "args": [
+  "--jobs",
+  "experiments/jobs/sweep_20261123_0748.json",
+  "--out-dir",
+  "/kaggle/working/results",
+  "--data-root",
+  "/tmp/cifar"
+ ],
+ "gpu": true,
+ "internet": true,
+ "timeout_minutes": 50,
+ "extra_files": [
+  "experiments/harness.py",
+  "src/understand/__init__.py",
+  "src/understand/common.py",
+  "src/understand/features_math.py",
+  "src/understand/patch_dict.py",
+  "src/understand/probe.py",
+  "experiments/jobs/sweep_20261123_0748.json",
+  "experiments/plugins/combo.py",
+  "experiments/plugins/mathfeat.py",
+  "experiments/plugins/patchdict.py",
+  "experiments/plugins/pd_flip.py",
+  "experiments/plugins/pd_maxmean.py",
+  "experiments/plugins/pd_multiscale.py",
+  "experiments/plugins/pd_randproj.py",
+  "experiments/plugins/pd_soft_flip.py",
+  "experiments/plugins/pd_soft_multiscale.py",
+  "experiments/plugins/pd_soft_tuned.py",
+  "experiments/plugins/pd_softthresh.py",
+  "experiments/plugins/pd_topt.py",
+  "experiments/plugins/pd_twolayer.py"
+ ],
+ "note": "sweep: lider pd_soft_flip 0.7955, 6 iş"
+}

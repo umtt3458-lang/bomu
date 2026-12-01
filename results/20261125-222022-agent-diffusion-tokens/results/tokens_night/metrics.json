@@ -1,0 +1,110 @@
+{
+ "convnet_test_acc": 0.9300000071525574,
+ "train_images_used": 41945,
+ "train_images_removed": 3055,
+ "diffusion": {
+  "steps": 25187,
+  "loss_last": 0.1654801368713379,
+  "params": 23354947
+ },
+ "composed": {
+  "class_acc": 0.6166666746139526,
+  "color_acc": 1.0,
+  "both_acc": 0.6166666746139526,
+  "seen_class": 0.6133333444595337,
+  "seen_color": 1.0,
+  "seen_both": 0.6133333444595337,
+  "held_out_class": 0.6333333253860474,
+  "held_out_color": 1.0,
+  "held_out_both": 0.6333333253860474
+ },
+ "no_color_guidance": {
+  "class_acc": 0.7833333611488342,
+  "color_acc": 0.1111111119389534,
+  "both_acc": 0.0833333358168602,
+  "seen_class": 0.7599999904632568,
+  "seen_color": 0.13333334028720856,
+  "seen_both": 0.10000000149011612,
+  "held_out_class": 0.8999999761581421,
+  "held_out_color": 0.0,
+  "held_out_both": 0.0
+ },
+ "sweep": {
+  "obj2.0_col1.0": {
+   "class_acc": 0.7166666388511658,
+   "color_acc": 0.9888888597488403,
+   "both_acc": 0.7055555582046509,
+   "seen_class": 0.6933333277702332,
+   "seen_color": 0.9933333396911621,
+   "seen_both": 0.6866666674613953,
+   "held_out_class": 0.8333333134651184,
+   "held_out_color": 0.9666666388511658,
+   "held_out_both": 0.800000011920929
+  },
+  "obj2.5_col1.0": {
+   "class_acc": 0.7611111402511597,
+   "color_acc": 0.9888888597488403,
+   "both_acc": 0.75,
+   "seen_class": 0.7333333492279053,
+   "seen_color": 0.9933333396911621,
+   "seen_both": 0.7266666889190674,
+   "held_out_class": 0.8999999761581421,
+   "held_out_color": 0.9666666388511658,
+   "held_out_both": 0.8666666746139526
+  },
+  "obj3.0_col1.0": {
+   "class_acc": 0.7888888716697693,
+   "color_acc": 0.9888888597488403,
+   "both_acc": 0.7777777910232544,
+   "seen_class": 0.7666666507720947,
+   "seen_color": 0.9933333396911621,
+   "seen_both": 0.7599999904632568,
+   "held_out_class": 0.8999999761581421,
+   "held_out_color": 0.9666666388511658,
+   "held_out_both": 0.8666666746139526
+  },
+  "obj3.0_col0.5": {
+   "class_acc": 0.8722222447395325,
+   "color_acc": 0.5888888835906982,
+   "both_acc": 0.5166666507720947,
+   "seen_class": 0.846666693687439,
+   "seen_color": 0.6733333468437195,
+   "seen_both": 0.5866666436195374,
+   "held_out_class": 1.0,
+   "held_out_color": 0.1666666716337204,
+   "held_out_both": 0.1666666716337204
+  },
+  "obj2.0_col1.5": {
+   "class_acc": 0.6555555462837219,
+   "color_acc": 1.0,
+   "both_acc": 0.6555555462837219,
+   "seen_class": 0.6600000262260437,
+   "seen_color": 1.0,
+   "seen_both": 0.6600000262260437,
+   "held_out_class": 0.6333333253860474,
+   "held_out_color": 1.0,
+   "held_out_both": 0.6333333253860474
+  },
+  "obj4.0_col1.5": {
+   "class_acc": 0.8222222328186035,
+   "color_acc": 1.0,
+   "both_acc": 0.8222222328186035,
+   "seen_class": 0.8066666722297668,
+   "seen_color": 1.0,
+   "seen_both": 0.8066666722297668,
+   "held_out_class": 0.8999999761581421,
+   "held_out_color": 1.0,
+   "held_out_both": 0.8999999761581421
+  }
+ },
+ "sweep_best_both_acc": 0.8222222328186035,
+ "held_out_combos": [
+  "horse-mavi",
+  "cat-yesil",
+  "automobile-yesil",
+  "ship-kirmizi",
+  "frog-kirmizi"
+ ],
+ "peak_mem_mb": 2612.98193359375,
+ "total_seconds": 4882.221843957901
+}

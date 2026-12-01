@@ -1,0 +1,24 @@
+[
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1600,
+   "alpha": 0.25
+  },
+  "tag": "soft_k1600_a25",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1000,
+   "alpha": 0.5
+  },
+  "tag": "soft_k1000_a50",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

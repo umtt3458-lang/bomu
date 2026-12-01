@@ -1,0 +1,37 @@
+[
+ {
+  "tag": "k400_p3_n15k",
+  "plugin": "patchdict",
+  "ok": false,
+  "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!",
+  "seconds": 71.3
+ },
+ {
+  "tag": "k1600_p2_n15k",
+  "plugin": "patchdict",
+  "ok": false,
+  "error": "RuntimeError: stack expects each tensor to be equal size, but got [108] at entry 0 and [1, 108] at entry 1307",
+  "seconds": 7.1
+ },
+ {
+  "tag": "k1600_p2_n15k",
+  "plugin": "combo",
+  "ok": false,
+  "error": "RuntimeError: stack expects each tensor to be equal size, but got [108] at entry 0 and [1, 108] at entry 1307",
+  "seconds": 6.7
+ },
+ {
+  "tag": "k1600_p2_n45k",
+  "plugin": "patchdict",
+  "ok": false,
+  "error": "RuntimeError: stack expects each tensor to be equal size, but got [108] at entry 0 and [1, 108] at entry 237",
+  "seconds": 7.5
+ },
+ {
+  "tag": "k3000_p2_n45k",
+  "plugin": "patchdict",
+  "ok": false,
+  "error": "RuntimeError: stack expects each tensor to be equal size, but got [108] at entry 0 and [1, 108] at entry 237",
+  "seconds": 7.9
+ }
+]

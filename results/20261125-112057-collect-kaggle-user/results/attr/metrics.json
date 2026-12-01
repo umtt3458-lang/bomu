@@ -1,0 +1,46 @@
+{
+ "convnet_test_acc": 0.9300000071525574,
+ "train_images_used": 41945,
+ "train_images_removed": 3055,
+ "diffusion": {
+  "steps": 6863,
+  "loss_last": 0.17716500163078308,
+  "params": 4082179
+ },
+ "composed": {
+  "class_acc": 0.46666666865348816,
+  "color_acc": 1.0,
+  "both_acc": 0.46666666865348816,
+  "seen_class": 0.46666666865348816,
+  "seen_color": 1.0,
+  "seen_both": 0.46666666865348816,
+  "held_out_class": 0.46666666865348816,
+  "held_out_color": 1.0,
+  "held_out_both": 0.46666666865348816
+ },
+ "no_color_guidance": {
+  "class_acc": 0.6666666865348816,
+  "color_acc": 0.1111111119389534,
+  "both_acc": 0.09444444626569748,
+  "seen_class": 0.6333333253860474,
+  "seen_color": 0.11999999731779099,
+  "seen_both": 0.10000000149011612,
+  "held_out_class": 0.8333333134651184,
+  "held_out_color": 0.06666667014360428,
+  "held_out_both": 0.06666667014360428
+ },
+ "chance": {
+  "class": 0.1,
+  "color_naive": 0.3333333333333333
+ },
+ "held_out_combos": [
+  "horse-mavi",
+  "cat-yesil",
+  "automobile-yesil",
+  "ship-kirmizi",
+  "frog-kirmizi"
+ ],
+ "peak_mem_mb": 2095.5302734375,
+ "total_seconds": 3612.364242076874,
+ "pca": 16
+}

@@ -1,0 +1,27 @@
+{
+ "steps_done": 15177,
+ "loss_last": 0.15544068157672883,
+ "train_seconds": 1500.081696987152,
+ "params": 3846403,
+ "peak_mem_mb": 1872.1435546875,
+ "feature_dim": 4000,
+ "pca": 128,
+ "k": 500,
+ "guidance": 2.0,
+ "val": {
+  "n": 200,
+  "cos_own": 0.6814085245132446,
+  "cos_other": -0.0006395658176747998,
+  "identity_top1": 1.0,
+  "chance_top1": 0.005,
+  "pixel_mse": 0.05162576958537102
+ },
+ "people": {
+  "n": 100,
+  "cos_own": 0.6646614074707031,
+  "cos_other": 0.07546399049084596,
+  "identity_top1": 1.0,
+  "chance_top1": 0.01,
+  "pixel_mse": 0.07061679661273956
+ }
+}

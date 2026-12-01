@@ -1,0 +1,37 @@
+{
+ "steps_done": 7338,
+ "loss_last": 0.17779961675405503,
+ "params": 3817731,
+ "peak_mem_mb": 1872.1435546875,
+ "pca": 16,
+ "probe_real_val_acc": 0.4189999997615814,
+ "train_seconds": 720.0616869926453,
+ "instance": {
+  "top1_identity": 1.0,
+  "pixel_mse": 0.08121614158153534,
+  "class_acc": 0.36000001430511475
+ },
+ "prototype": {
+  "class_acc": 0.44999998807907104,
+  "chance": 0.1,
+  "nn_dist_generated": 9.190738677978516,
+  "nn_dist_real_val": 9.209028244018555,
+  "within_class_diversity": 17.497218322753906
+ },
+ "text": {
+  "class_acc_unseen_words": 0.5,
+  "chance": 0.1,
+  "test_prompts": [
+   "a photo of a jetliner",
+   "a photo of a coupe",
+   "a photo of a parrot",
+   "a photo of a feline",
+   "a photo of a antelope",
+   "a photo of a terrier",
+   "a photo of a amphibian",
+   "a photo of a stallion",
+   "a photo of a freighter",
+   "a photo of a tractor trailer"
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+name: kaggle-run
+# Yalnız elle başlatılır. kaggle/ altındaki istek dosyasını Kaggle'a gönderir, bekler, sonucu commit eder.
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "İstek dosyası (kaggle/ altında)"
+        required: false
+        default: "RUN_REQUEST.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaggle
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Kaggle'a gönder ve bekle
+        id: submit
+        continue-on-error: true
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 }}
+          TOKEN: ${{ secrets.KAAGLE_API_1 }}
+          RUN_REQUEST_FILE: ${{ github.event.inputs.request }}
+          KAGGLE_ACCELERATOR: NvidiaTeslaT4
+        run: |
+          # Yeni tip token (KGAT_...) veya eski tip API key
+          if [[ "$TOKEN" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$TOKEN"; else export KAGGLE_KEY="$TOKEN"; fi
+          python scripts/kaggle_submit.py
+      - name: Liderlik tablosu
+        run: python scripts/leaderboard.py
+      - name: Sonucu commit et
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "agent-bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add results
+          if git diff --cached --quiet; then
+            echo "commit edilecek değişiklik yok"
+          else
+            git commit -m "kaggle: sonuç güncellemesi"
+            git pull --rebase -X theirs origin "$BRANCH"
+            git push origin "HEAD:$BRANCH"
+          fi
+      - name: Kaggle çalışması başarısızsa işi kırmızı yap
+        if: steps.submit.outcome == 'failure'
+        run: |
+          echo "Kaggle çalışması başarısız; ayrıntı: results/last_run.json"
+          exit 1

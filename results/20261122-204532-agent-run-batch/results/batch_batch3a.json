@@ -1,0 +1,14 @@
+[
+ {
+  "tag": "soft_k1600_a25",
+  "plugin": "pd_softthresh",
+  "ok": true,
+  "seconds": 121.3
+ },
+ {
+  "tag": "soft_k1000_a50",
+  "plugin": "pd_softthresh",
+  "ok": true,
+  "seconds": 40.9
+ }
+]

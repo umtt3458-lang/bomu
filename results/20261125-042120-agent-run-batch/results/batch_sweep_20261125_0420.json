@@ -1,0 +1,15 @@
+[
+ {
+  "tag": "sweep_pool3",
+  "plugin": "pd_soft_flip",
+  "ok": false,
+  "error": "ValueError: boyut 1..16384 aralığında olmalı, gelen 21600",
+  "seconds": 731.1
+ },
+ {
+  "tag": "sweep_n_patches200000",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 78.1
+ }
+]

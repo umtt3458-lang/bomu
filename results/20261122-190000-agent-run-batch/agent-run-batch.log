@@ -1,0 +1,156 @@
+[{"stream_name":"stdout","time":7.51436963,"data":"\n"}
+,{"stream_name":"stdout","time":7.514421108,"data":"=== iş: pd_softthresh / T-011 ===\n"}
+,{"stream_name":"stdout","time":13.74361336,"data":"\n"}
+,{"stream_name":"stdout","time":13.843878074,"data":"  0%|          | 0.00/170M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stdout","time":13.944039178,"data":"  0%|          | 328k/170M [00:00\u003c00:51, 3.27MB/s]\n"}
+,{"stream_name":"stdout","time":14.04511893,"data":"  1%|          | 1.25M/170M [00:00\u003c00:25, 6.73MB/s]\n"}
+,{"stream_name":"stdout","time":14.146548404,"data":"  1%|▏         | 2.23M/170M [00:00\u003c00:20, 8.10MB/s]\n"}
+,{"stream_name":"stdout","time":14.24831134,"data":"  2%|▏         | 3.11M/170M [00:00\u003c00:20, 8.35MB/s]\n"}
+,{"stream_name":"stdout","time":14.349118145,"data":"  2%|▏         | 3.96M/170M [00:00\u003c00:19, 8.36MB/s]\n"}
+,{"stream_name":"stdout","time":14.450706556,"data":"  3%|▎         | 4.82M/170M [00:00\u003c00:19, 8.39MB/s]\n"}
+,{"stream_name":"stdout","time":14.553354917,"data":"  3%|▎         | 5.73M/170M [00:00\u003c00:19, 8.60MB/s]\n"}
+,{"stream_name":"stdout","time":14.662314534,"data":"  4%|▍         | 6.62M/170M [00:00\u003c00:19, 8.61MB/s]\n"}
+,{"stream_name":"stdout","time":14.763089385,"data":"  4%|▍         | 7.50M/170M [00:00\u003c00:19, 8.45MB/s]\n"}
+,{"stream_name":"stdout","time":14.869788528,"data":"  5%|▍         | 8.39M/170M [00:01\u003c00:18, 8.55MB/s]\n"}
+,{"stream_name":"stdout","time":14.972777556,"data":"  5%|▌         | 9.27M/170M [00:01\u003c00:19, 8.47MB/s]\n"}
+,{"stream_name":"stdout","time":15.077074635,"data":"  6%|▌         | 10.2M/170M [00:01\u003c00:18, 8.60MB/s]\n"}
+,{"stream_name":"stdout","time":15.177486816,"data":"  6%|▋         | 11.1M/170M [00:01\u003c00:18, 8.57MB/s]\n"}
+,{"stream_name":"stdout","time":15.287881403,"data":"  7%|▋         | 12.0M/170M [00:01\u003c00:18, 8.64MB/s]\n"}
+,{"stream_name":"stdout","time":15.389297147,"data":"  8%|▊         | 12.8M/170M [00:01\u003c00:18, 8.44MB/s]\n"}
+,{"stream_name":"stdout","time":15.49996717,"data":"  8%|▊         | 13.7M/170M [00:01\u003c00:18, 8.52MB/s]\n"}
+,{"stream_name":"stdout","time":15.621953578,"data":"  9%|▊         | 14.6M/170M [00:01\u003c00:18, 8.36MB/s]\n"}
+,{"stream_name":"stdout","time":15.722948964,"data":"  9%|▉         | 15.5M/170M [00:01\u003c00:19, 7.90MB/s]\n"}
+,{"stream_name":"stdout","time":15.82559992,"data":" 10%|▉         | 16.4M/170M [00:01\u003c00:18, 8.14MB/s]\n"}
+,{"stream_name":"stdout","time":15.927250751,"data":" 10%|█         | 17.4M/170M [00:02\u003c00:17, 8.84MB/s]\n"}
+,{"stream_name":"stdout","time":16.027226848,"data":" 11%|█         | 18.4M/170M [00:02\u003c00:16, 9.17MB/s]\n"}
+,{"stream_name":"stdout","time":16.141059888,"data":" 11%|█▏        | 19.5M/170M [00:02\u003c00:15, 9.55MB/s]\n"}
+,{"stream_name":"stdout","time":16.242977543,"data":" 12%|█▏        | 20.5M/170M [00:02\u003c00:16, 9.26MB/s]\n"}
+,{"stream_name":"stdout","time":16.385926086,"data":" 13%|█▎        | 22.0M/170M [00:02\u003c00:13, 11.0MB/s]\n"}
+,{"stream_name":"stdout","time":16.488095543,"data":" 14%|█▎        | 23.1M/170M [00:02\u003c00:15, 9.80MB/s]\n"}
+,{"stream_name":"stdout","time":16.588863709,"data":" 14%|█▍        | 24.3M/170M [00:02\u003c00:14, 10.4MB/s]\n"}
+,{"stream_name":"stdout","time":16.691900203,"data":" 15%|█▌        | 25.7M/170M [00:02\u003c00:13, 11.1MB/s]\n"}
+,{"stream_name":"stdout","time":16.793014971,"data":" 16%|█▌        | 27.1M/170M [00:02\u003c00:12, 11.9MB/s]\n"}
+,{"stream_name":"stdout","time":16.893421291,"data":" 17%|█▋        | 28.4M/170M [00:03\u003c00:11, 12.2MB/s]\n"}
+,{"stream_name":"stdout","time":16.997675506,"data":" 17%|█▋        | 29.8M/170M [00:03\u003c00:11, 12.6MB/s]\n"}
+,{"stream_name":"stdout","time":17.097910915,"data":" 18%|█▊        | 31.1M/170M [00:03\u003c00:11, 12.6MB/s]\n"}
+,{"stream_name":"stdout","time":17.199010356,"data":" 19%|█▉        | 32.3M/170M [00:03\u003c00:10, 12.6MB/s]\n"}
+,{"stream_name":"stdout","time":17.300953469,"data":" 20%|█▉        | 33.6M/170M [00:03\u003c00:10, 12.6MB/s]\n"}
+,{"stream_name":"stdout","time":17.403439769,"data":" 20%|██        | 34.9M/170M [00:03\u003c00:10, 12.6MB/s]\n"}
+,{"stream_name":"stdout","time":17.503864526,"data":" 21%|██▏       | 36.3M/170M [00:03\u003c00:10, 12.9MB/s]\n"}
+,{"stream_name":"stdout","time":17.60442582,"data":" 22%|██▏       | 37.8M/170M [00:03\u003c00:09, 13.5MB/s]\n"}
+,{"stream_name":"stdout","time":17.704665655,"data":" 23%|██▎       | 40.0M/170M [00:03\u003c00:08, 16.0MB/s]\n"}
+,{"stream_name":"stdout","time":17.817628861,"data":" 25%|██▍       | 42.0M/170M [00:03\u003c00:07, 17.1MB/s]\n"}
+,{"stream_name":"stdout","time":17.937851858,"data":" 26%|██▌       | 43.7M/170M [00:04\u003c00:07, 16.6MB/s]\n"}
+,{"stream_name":"stdout","time":18.045080946,"data":" 27%|██▋       | 45.4M/170M [00:04\u003c00:07, 15.7MB/s]\n"}
+,{"stream_name":"stdout","time":18.159299223,"data":" 28%|██▊       | 47.0M/170M [00:04\u003c00:07, 15.5MB/s]\n"}
+,{"stream_name":"stdout","time":18.276922404,"data":" 28%|██▊       | 48.6M/170M [00:04\u003c00:08, 15.0MB/s]\n"}
+,{"stream_name":"stdout","time":18.378120444,"data":" 29%|██▉       | 50.1M/170M [00:04\u003c00:08, 14.3MB/s]\n"}
+,{"stream_name":"stdout","time":18.478511765,"data":" 30%|███       | 51.5M/170M [00:04\u003c00:08, 14.3MB/s]\n"}
+,{"stream_name":"stdout","time":18.580934686,"data":" 31%|███       | 53.2M/170M [00:04\u003c00:07, 15.1MB/s]\n"}
+,{"stream_name":"stdout","time":18.682731418,"data":" 32%|███▏      | 55.2M/170M [00:04\u003c00:07, 16.4MB/s]\n"}
+,{"stream_name":"stdout","time":18.783484121,"data":" 34%|███▎      | 57.5M/170M [00:04\u003c00:06, 18.1MB/s]\n"}
+,{"stream_name":"stdout","time":18.883657621,"data":" 35%|███▍      | 59.5M/170M [00:05\u003c00:05, 18.7MB/s]\n"}
+,{"stream_name":"stdout","time":18.989036325,"data":" 36%|███▋      | 61.8M/170M [00:05\u003c00:05, 19.9MB/s]\n"}
+,{"stream_name":"stdout","time":19.090389119,"data":" 37%|███▋      | 63.9M/170M [00:05\u003c00:05, 19.7MB/s]\n"}
+,{"stream_name":"stdout","time":19.191123585,"data":" 39%|███▊      | 66.0M/170M [00:05\u003c00:05, 20.0MB/s]\n"}
+,{"stream_name":"stdout","time":19.292670731,"data":" 40%|████      | 68.5M/170M [00:05\u003c00:04, 21.5MB/s]\n"}
+,{"stream_name":"stdout","time":19.39406017,"data":" 42%|████▏     | 72.2M/170M [00:05\u003c00:03, 25.9MB/s]\n"}
+,{"stream_name":"stdout","time":19.509120502000002,"data":" 44%|████▍     | 75.1M/170M [00:05\u003c00:03, 26.8MB/s]\n"}
+,{"stream_name":"stdout","time":19.609946788,"data":" 46%|████▌     | 77.8M/170M [00:05\u003c00:03, 25.8MB/s]\n"}
+,{"stream_name":"stdout","time":19.711987649,"data":" 47%|████▋     | 80.4M/170M [00:05\u003c00:03, 25.8MB/s]\n"}
+,{"stream_name":"stdout","time":19.814773487,"data":" 49%|████▉     | 83.4M/170M [00:05\u003c00:03, 26.8MB/s]\n"}
+,{"stream_name":"stdout","time":19.916560939,"data":" 50%|█████     | 86.1M/170M [00:06\u003c00:03, 26.6MB/s]\n"}
+,{"stream_name":"stdout","time":20.025714749,"data":" 52%|█████▏    | 88.8M/170M [00:06\u003c00:03, 26.7MB/s]\n"}
+,{"stream_name":"stdout","time":20.127445989,"data":" 54%|█████▎    | 91.5M/170M [00:06\u003c00:03, 26.1MB/s]\n"}
+,{"stream_name":"stdout","time":20.228953207,"data":" 55%|█████▌    | 94.3M/170M [00:06\u003c00:02, 26.4MB/s]\n"}
+,{"stream_name":"stdout","time":20.338150892,"data":" 57%|█████▋    | 97.4M/170M [00:06\u003c00:02, 27.7MB/s]\n"}
+,{"stream_name":"stdout","time":20.442377489,"data":" 59%|█████▉    | 100M/170M [00:06\u003c00:02, 27.0MB/s] \n"}
+,{"stream_name":"stdout","time":20.54661214,"data":" 60%|██████    | 103M/170M [00:06\u003c00:02, 26.7MB/s]\n"}
+,{"stream_name":"stdout","time":20.65260888,"data":" 62%|██████▏   | 106M/170M [00:06\u003c00:02, 26.4MB/s]\n"}
+,{"stream_name":"stdout","time":20.763435711,"data":" 63%|██████▎   | 108M/170M [00:06\u003c00:02, 26.0MB/s]\n"}
+,{"stream_name":"stdout","time":20.863678784,"data":" 65%|██████▌   | 111M/170M [00:07\u003c00:02, 25.3MB/s]\n"}
+,{"stream_name":"stdout","time":20.963686448,"data":" 67%|██████▋   | 114M/170M [00:07\u003c00:02, 25.5MB/s]\n"}
+,{"stream_name":"stdout","time":21.063773466,"data":" 68%|██████▊   | 116M/170M [00:07\u003c00:02, 25.8MB/s]\n"}
+,{"stream_name":"stdout","time":21.181365885,"data":" 70%|██████▉   | 119M/170M [00:07\u003c00:01, 26.8MB/s]\n"}
+,{"stream_name":"stdout","time":21.283437084,"data":" 71%|███████▏  | 122M/170M [00:07\u003c00:01, 25.5MB/s]\n"}
+,{"stream_name":"stdout","time":21.387376413,"data":" 73%|███████▎  | 125M/170M [00:07\u003c00:01, 26.9MB/s]\n"}
+,{"stream_name":"stdout","time":21.487854932,"data":" 75%|███████▍  | 128M/170M [00:07\u003c00:01, 26.7MB/s]\n"}
+,{"stream_name":"stdout","time":21.601085463,"data":" 76%|███████▋  | 130M/170M [00:07\u003c00:01, 27.0MB/s]\n"}
+,{"stream_name":"stdout","time":21.701145737,"data":" 78%|███████▊  | 133M/170M [00:07\u003c00:01, 26.1MB/s]\n"}
+,{"stream_name":"stdout","time":21.802146822,"data":" 80%|███████▉  | 136M/170M [00:07\u003c00:01, 27.0MB/s]\n"}
+,{"stream_name":"stdout","time":21.90246098,"data":" 81%|████████▏ | 139M/170M [00:08\u003c00:01, 27.0MB/s]\n"}
+,{"stream_name":"stdout","time":22.004340464,"data":" 83%|████████▎ | 141M/170M [00:08\u003c00:01, 27.0MB/s]\n"}
+,{"stream_name":"stdout","time":22.12314849,"data":" 85%|████████▍ | 144M/170M [00:08\u003c00:00, 26.9MB/s]\n"}
+,{"stream_name":"stdout","time":22.265330542,"data":" 86%|████████▌ | 147M/170M [00:08\u003c00:00, 25.6MB/s]\n"}
+,{"stream_name":"stdout","time":22.374271102,"data":" 88%|████████▊ | 150M/170M [00:08\u003c00:00, 22.9MB/s]\n"}
+,{"stream_name":"stdout","time":22.488454181,"data":" 89%|████████▉ | 152M/170M [00:08\u003c00:00, 22.6MB/s]\n"}
+,{"stream_name":"stdout","time":22.596692999,"data":" 90%|█████████ | 154M/170M [00:08\u003c00:00, 21.8MB/s]\n"}
+,{"stream_name":"stdout","time":22.698241525,"data":" 92%|█████████▏| 156M/170M [00:08\u003c00:00, 21.5MB/s]\n"}
+,{"stream_name":"stdout","time":22.799184915,"data":" 93%|█████████▎| 159M/170M [00:08\u003c00:00, 22.0MB/s]\n"}
+,{"stream_name":"stdout","time":22.899315385,"data":" 94%|█████████▍| 161M/170M [00:09\u003c00:00, 22.2MB/s]\n"}
+,{"stream_name":"stdout","time":23.001375267,"data":" 96%|█████████▌| 164M/170M [00:09\u003c00:00, 23.2MB/s]\n"}
+,{"stream_name":"stdout","time":23.102078703,"data":" 98%|█████████▊| 167M/170M [00:09\u003c00:00, 24.9MB/s]\n"}
+,{"stream_name":"stdout","time":23.157805246,"data":" 99%|█████████▉| 169M/170M [00:09\u003c00:00, 25.1MB/s]\n"}
+,{"stream_name":"stdout","time":23.157830142,"data":"100%|██████████| 170M/170M [00:09\u003c00:00, 18.1MB/s]\n"}
+,{"stream_name":"stdout","time":65.529294461,"data":"cihaz: Tesla T4 | eklenti=pd_softthresh params={}\n"}
+,{"stream_name":"stdout","time":65.529331849,"data":"boyut=8000 val=0.7520 test=0.7360 lambda=100 | fit 7.3s, 0.37 ms/img, probe 21.2s\n"}
+,{"stream_name":"stdout","time":65.529337807,"data":"RESULT {\"plugin\": \"pd_softthresh\", \"tag\": \"T-011\", \"val\": 0.752, \"test\": 0.736}\n"}
+,{"stream_name":"stdout","time":65.529347819,"data":"yazıldı: /kaggle/working/results/exp_pd_softthresh_T-011.json\n"}
+,{"stream_name":"stdout","time":65.529351843,"data":"\n"}
+,{"stream_name":"stdout","time":65.529354719,"data":"=== iş: pd_flip / T-012 ===\n"}
+,{"stream_name":"stdout","time":112.773894665,"data":"cihaz: Tesla T4 | eklenti=pd_flip params={}\n"}
+,{"stream_name":"stdout","time":112.773947633,"data":"boyut=6400 val=0.6795 test=0.6800 lambda=10 | fit 8.5s, 0.90 ms/img, probe 12.2s\n"}
+,{"stream_name":"stdout","time":112.773954248,"data":"RESULT {\"plugin\": \"pd_flip\", \"tag\": \"T-012\", \"val\": 0.6795, \"test\": 0.68}\n"}
+,{"stream_name":"stdout","time":112.773959687,"data":"yazıldı: /kaggle/working/results/exp_pd_flip_T-012.json\n"}
+,{"stream_name":"stdout","time":112.77397089,"data":"\n"}
+,{"stream_name":"stdout","time":112.77397419,"data":"=== iş: pd_randproj / T-013 ===\n"}
+,{"stream_name":"stdout","time":114.819185506,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":114.81990164,"data":"  File \"/kaggle/working/job/experiments/run_batch.py\", line 33, in run_jobs\n"}
+,{"stream_name":"stdout","time":114.819919264,"data":"    harness.main(argv)\n"}
+,{"stream_name":"stdout","time":114.819925202,"data":"    ~~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stdout","time":114.819930996,"data":"  File \"/kaggle/working/job/experiments/harness.py\", line 106, in main\n"}
+,{"stream_name":"stdout","time":114.819936616,"data":"    res = evaluate(mod.build(params), x, y, dev, max_dim=a.max_dim)\n"}
+,{"stream_name":"stdout","time":114.819942112,"data":"                   ~~~~~~~~~^^^^^^^^\n"}
+,{"stream_name":"stdout","time":114.819946906,"data":"  File \"/kaggle/working/job/experiments/plugins/pd_randproj.py\", line 49, in build\n"}
+,{"stream_name":"stdout","time":114.819952428,"data":"    return RandomProj(**kw)\n"}
+,{"stream_name":"stdout","time":114.819956538,"data":"  File \"/kaggle/working/job/experiments/plugins/pd_randproj.py\", line 18, in __init__\n"}
+,{"stream_name":"stdout","time":114.819961401,"data":"    R = R / torch.sqrt(torch.tensor(self.D, dtype=torch.float32, device=self.device))\n"}
+,{"stream_name":"stdout","time":114.820074446,"data":"        ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stdout","time":114.820092946,"data":"RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!\n"}
+,{"stream_name":"stdout","time":114.84310212,"data":"\n"}
+,{"stream_name":"stdout","time":114.843123422,"data":"=== iş: pd_soft_multiscale / T-014 ===\n"}
+,{"stream_name":"stdout","time":183.076267874,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":183.077091438,"data":"  File \"/kaggle/working/job/experiments/run_batch.py\", line 33, in run_jobs\n"}
+,{"stream_name":"stdout","time":183.07710778,"data":"    harness.main(argv)\n"}
+,{"stream_name":"stdout","time":183.077112873,"data":"    ~~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stdout","time":183.077118087,"data":"  File \"/kaggle/working/job/experiments/harness.py\", line 106, in main\n"}
+,{"stream_name":"stdout","time":183.077143892,"data":"    res = evaluate(mod.build(params), x, y, dev, max_dim=a.max_dim)\n"}
+,{"stream_name":"stdout","time":183.077148392,"data":"  File \"/kaggle/working/job/experiments/harness.py\", line 74, in evaluate\n"}
+,{"stream_name":"stdout","time":183.077151982,"data":"    r = select_and_score(f[\"train\"], y[\"train\"], f[\"val\"], y[\"val\"], f[\"test\"], y[\"test\"], lams)\n"}
+,{"stream_name":"stdout","time":183.077155964,"data":"  File \"/kaggle/working/job/src/understand/probe.py\", line 125, in select_and_score\n"}
+,{"stream_name":"stdout","time":183.077159573,"data":"    probe.fit(Xtr, ytr, lams)\n"}
+,{"stream_name":"stdout","time":183.077162852,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":183.077166152,"data":"  File \"/kaggle/working/job/src/understand/probe.py\", line 78, in fit\n"}
+,{"stream_name":"stdout","time":183.077169666,"data":"    eigvals, eigvecs = torch.linalg.eigh(XtX)  # eigvals: (D,), eigvecs: (D, D)\n"}
+,{"stream_name":"stdout","time":183.077173192,"data":"                       ~~~~~~~~~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stdout","time":183.077189322,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.65 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.47 GiB is free. Including non-PyTorch memory, this process has 9.09 GiB memory in use. Of the allocated memory 8.12 GiB is allocated by PyTorch, and 854.57 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":183.233971997,"data":"\n"}
+,{"stream_name":"stdout","time":183.234005165,"data":"=== iş: pd_soft_flip / T-015 ===\n"}
+,{"stream_name":"stdout","time":233.83770169,"data":"cihaz: Tesla T4 | eklenti=pd_soft_flip params={}\n"}
+,{"stream_name":"stdout","time":233.837735992,"data":"boyut=8000 val=0.7885 test=0.7706 lambda=100 | fit 6.6s, 0.72 ms/img, probe 22.1s\n"}
+,{"stream_name":"stdout","time":233.837741962,"data":"RESULT {\"plugin\": \"pd_soft_flip\", \"tag\": \"T-015\", \"val\": 0.7885, \"test\": 0.7706}\n"}
+,{"stream_name":"stdout","time":233.837747122,"data":"yazıldı: /kaggle/working/results/exp_pd_soft_flip_T-015.json\n"}
+,{"stream_name":"stdout","time":233.837752184,"data":"\n"}
+,{"stream_name":"stdout","time":233.837756676,"data":"ÖZET:\n"}
+,{"stream_name":"stdout","time":233.837761274,"data":"  OK  pd_softthresh/T-011 58.0s \n"}
+,{"stream_name":"stdout","time":233.837765699,"data":"  OK  pd_flip/T-012 47.2s \n"}
+,{"stream_name":"stdout","time":233.837770164,"data":"  HATA pd_randproj/T-013 2.0s RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!\n"}
+,{"stream_name":"stdout","time":233.837781103,"data":"  HATA pd_soft_multiscale/T-014 68.2s OutOfMemoryError: CUDA out of memory. Tried to allocate 7.65 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.47 GiB is free. Including non-PyTorch memory, this process has 9.09 GiB memory in use. Of the allocated memory 8.12 GiB is allocated by PyTorch, and 854.57 MiB is reserved by PyTorch \n"}
+,{"stream_name":"stdout","time":233.837813998,"data":"  OK  pd_soft_flip/T-015 50.6s \n"}
+,{"stream_name":"stderr","time":238.576277931,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":238.576309971,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":238.809195856,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":238.809223604,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":239.58247296,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":240.473922085,"data":"[NbConvertApp] Writing 370561 bytes to __results__.html\n"}
+]

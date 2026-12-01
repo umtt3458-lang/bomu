@@ -1,0 +1,34 @@
+[
+ {
+  "tag": "T-046",
+  "plugin": "c_pd_multi_dilation",
+  "ok": false,
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 2.92 GiB. GPU 0 has a total capacity of 14.56 GiB of which 928.81 MiB is free. Including non-PyTorch memory, this process has 13.65 GiB memory in use. Of the allocated memory 10.50 GiB is allocated by PyTorch, and 3.04 GiB is reserved by PyTorc",
+  "seconds": 2735.4
+ },
+ {
+  "tag": "T-047",
+  "plugin": "c_pd_dct_patch_dict",
+  "ok": false,
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 8.80 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.07 GiB is free. Including non-PyTorch memory, this process has 13.49 GiB memory in use. Of the allocated memory 13.37 GiB is allocated by PyTorch, and 1.84 MiB is reserved by PyTorch ",
+  "seconds": 2.5
+ },
+ {
+  "tag": "T-042",
+  "plugin": "pd_featwhiten",
+  "ok": true,
+  "seconds": 6.8
+ },
+ {
+  "tag": "T-043",
+  "plugin": "pd_dual",
+  "ok": true,
+  "seconds": 26.6
+ },
+ {
+  "tag": "T-044",
+  "plugin": "pd_lcn",
+  "ok": true,
+  "seconds": 56.0
+ }
+]

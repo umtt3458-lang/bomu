@@ -1,0 +1,26 @@
+{
+ "script": "experiments/convnet_sweep.py",
+ "args": [
+  "--set",
+  "improve",
+  "--budget-min",
+  "36",
+  "--out",
+  "/kaggle/working/results/convnet_improve",
+  "--data-root",
+  "/tmp/cifar"
+ ],
+ "gpu": true,
+ "internet": true,
+ "timeout_minutes": 55,
+ "extra_files": [
+  "src/understand/__init__.py",
+  "src/understand/common.py",
+  "src/understand/features_math.py",
+  "src/understand/patch_dict.py",
+  "src/understand/probe.py",
+  "experiments/fast_convnet.py",
+  "experiments/convnet_sweep.py"
+ ],
+ "note": "%93 hedefi: strong aug+EMA+TTA+resnet9"
+}

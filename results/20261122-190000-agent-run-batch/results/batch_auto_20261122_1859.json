@@ -1,0 +1,34 @@
+[
+ {
+  "tag": "T-011",
+  "plugin": "pd_softthresh",
+  "ok": true,
+  "seconds": 58.0
+ },
+ {
+  "tag": "T-012",
+  "plugin": "pd_flip",
+  "ok": true,
+  "seconds": 47.2
+ },
+ {
+  "tag": "T-013",
+  "plugin": "pd_randproj",
+  "ok": false,
+  "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!",
+  "seconds": 2.0
+ },
+ {
+  "tag": "T-014",
+  "plugin": "pd_soft_multiscale",
+  "ok": false,
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 7.65 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.47 GiB is free. Including non-PyTorch memory, this process has 9.09 GiB memory in use. Of the allocated memory 8.12 GiB is allocated by PyTorch, and 854.57 MiB is reserved by PyTorch ",
+  "seconds": 68.2
+ },
+ {
+  "tag": "T-015",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 50.6
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "plugin": "pd_soft_multiscale",
+  "params": {
+   "k": 500
+  },
+  "tag": "T-014_k500",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_randproj",
+  "params": {
+   "k": 800,
+   "n_random": 6000
+  },
+  "tag": "T-013_fix",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1500
+  },
+  "tag": "T-015_k1500",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_soft_flip",
+  "params": {
+   "k": 1000,
+   "alpha": 0.4
+  },
+  "tag": "T-015_a40",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

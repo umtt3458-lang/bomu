@@ -1,7 +1,12 @@
 __pycache__/
-*.pt
-data/
+*.pyc
+.pytest_cache/
+.agent/
+.cache/
 build/
-out/
-kaggle.json
 .env
+kaggle.json
+data/
+results/**/grid_people*.png
+results/**/gen_people*.pt
+results/**/people*.npy

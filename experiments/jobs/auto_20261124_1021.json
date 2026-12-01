@@ -1,0 +1,10 @@
+[
+ {
+  "plugin": "c_pd_residual_mixture",
+  "params": {},
+  "tag": "T-048",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

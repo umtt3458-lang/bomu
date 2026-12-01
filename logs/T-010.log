@@ -1,0 +1,5 @@
+deneme 1: deepseek-flash/deepseek-flash
+1 dosya yazıldı: experiments/plugins/pd_multiscale.py
+pytest: ..........................................                               [100%]
+42 passed in 3.13s
+KAPI: geçti

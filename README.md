@@ -1,21 +1,23 @@
-# BOMU
+# BOMU: anlama katmanı → düşünme → difüzyon
 
-Küçük ve ucuz bir görsel anlama → düşünme → üretim araştırma hattı (CIFAR-10).
+| Klasör | İçerik |
+|---|---|
+| `src/understand/` | Veri, matematik özellikleri, yama sözlüğü, ridge probe |
+| `src/diffusion/` | U-Net, cross-attention U-Net, flow matching, bellek/quant/az adım araçları |
+| `experiments/` | Deney betikleri; `plugins/` eğitimsiz anlama katmanı yöntemleri |
+| `kaggle/` | Kaggle istek dosyaları |
+| `results/` | Eski koşuların çıktıları ve `LEADERBOARD.md` |
+| `docs/`, `TASKS.md`, `STATUS.md` | Plan, geçmiş notları, görevler |
 
-| Katman | Dosya | Ne yapar |
-|---|---|---|
-| 0. Eğitimsiz anlama | `bomu/training_free.py` | Patch sözlüğü + kapalı form ridge (karşılaştırma tabanı) |
-| 1. Anlama | `bomu/understanding.py` | Küçük eğitimli ResNet9, hedef ~%94 |
-| 2. Düşünme | `bomu/thinking.py` | Özellikleri 17 kavram tokenına çevirir |
-| 3. Üretim | `bomu/diffusion.py` | Cross-attention ile koşullanan küçük diffusion |
+## Kaggle'da çalıştırma
+GitHub → **Actions** → **kaggle-run** → **Run workflow** (`request`: `RUN_REQUEST.json` ya da başka bir `RUN_*.json`).
+Süre sınırına takılırsa **kaggle-collect** ile çıktıyı al.
 
-## Çalıştırma
+Secret'lar: `KAAGLE_USERNAME_1`, `KAAGLE_API_1`. Hesap telefonla doğrulanmış olmalı.
 
-GitHub → **Actions** → **Kaggle** → **Run workflow** → önce `smoke`, sonra `full`.
+## Testler
+Her push'ta **ci** iş akışı testleri CPU'da çalıştırır. Yerelde: `python -m pytest -q`.
 
-Diğer modlar: `trainfree` (eğitimsiz anlama katmanı), `ablation` (min-SNR ve düz kayıp karşılaştırması).
-
-Gereken repo secret'ları: `KAAGLE_USERNAME_1`, `KAAGLE_API_1`.
-Kaggle hesabı telefonla doğrulanmış olmalı (GPU ve internet için).
-
-Sonuçlar iş akışının artifact'ında: `results.json`, `samples_*.png`, model ağırlıkları.
+## Notlar
+- `docs/` içindeki eski notlar LLM ajan hattından ve ikinci hesaptan söz eder; ikisi de artık kullanılmıyor.
+- `main` tek çalışma dalıdır.

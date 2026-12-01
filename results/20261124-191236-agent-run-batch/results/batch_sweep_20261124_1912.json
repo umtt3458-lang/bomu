@@ -1,0 +1,38 @@
+[
+ {
+  "tag": "sweep_alpha0.1",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 1759.3
+ },
+ {
+  "tag": "sweep_alpha0.25",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 67.9
+ },
+ {
+  "tag": "sweep_alpha0.4",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 68.5
+ },
+ {
+  "tag": "sweep_alpha0.5",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 69.0
+ },
+ {
+  "tag": "sweep_alpha0.6",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 69.2
+ },
+ {
+  "tag": "sweep_k500",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 23.4
+ }
+]

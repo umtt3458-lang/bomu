@@ -1,0 +1,32 @@
+[
+ {
+  "name": "r9_e30",
+  "args": [
+   "--arch",
+   "resnet9",
+   "--aug",
+   "strong",
+   "--ema",
+   "0.999",
+   "--tta",
+   "--lr",
+   "0.2",
+   "--epochs",
+   "30"
+  ],
+  "val_acc": 0.9416,
+  "test_acc": 0.9438,
+  "train_seconds": 322.12457966804504,
+  "peak_memory_mb": 2123.26123046875,
+  "config": {
+   "arch": "resnet9",
+   "aug": "strong",
+   "ema": 0.999,
+   "tta": true,
+   "lr": 0.2,
+   "width": 1.0,
+   "epochs": 30,
+   "init": "dict"
+  }
+ }
+]

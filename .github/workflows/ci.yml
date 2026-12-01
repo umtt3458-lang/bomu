@@ -1,0 +1,33 @@
+name: ci
+
+# Her push'ta (ve PR'larda) tüm testleri CPU'da çalıştırır. Gizli anahtar kullanmaz.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["TASKS.md", "STATUS.md", "logs/**", "results/**", "usage.json", "docs/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bağımlılıklar
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy pytest pyyaml requests pillow
+      - name: Testler
+        run: python -m pytest -q
+      - name: Harness ve toplu koşturucu (sentetik duman testi)
+        run: python experiments/run_batch.py --jobs experiments/jobs/smoke.json --synthetic --out-dir /tmp/batch_smoke
+      - name: Liderlik tablosu betiği
+        run: python scripts/leaderboard.py
+      - name: Deney betiği (sentetik duman testi)
+        run: python experiments/run_cifar_understand.py --synthetic --n-train 300 --n-val 100 --n-test 100 --k 16 --patch 6 --pool 2 --n-patches 2000 --tag smoke --out-dir /tmp/smoke_results

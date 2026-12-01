@@ -1,0 +1,10 @@
+[
+ {
+  "plugin": "pd_maxmean",
+  "params": {},
+  "tag": "T-020",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

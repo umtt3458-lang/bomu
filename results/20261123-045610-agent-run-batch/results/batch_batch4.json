@@ -1,0 +1,26 @@
+[
+ {
+  "tag": "T-014_k500",
+  "plugin": "pd_soft_multiscale",
+  "ok": true,
+  "seconds": 528.3
+ },
+ {
+  "tag": "T-013_fix",
+  "plugin": "pd_randproj",
+  "ok": true,
+  "seconds": 45.7
+ },
+ {
+  "tag": "T-015_k1500",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 99.0
+ },
+ {
+  "tag": "T-015_a40",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 51.1
+ }
+]

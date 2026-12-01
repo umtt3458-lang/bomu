@@ -1,0 +1,149 @@
+
+=== iş: pd_softthresh / T-011 ===
+
+  0%|          | 0.00/170M [00:00<?, ?B/s]
+  0%|          | 328k/170M [00:00<00:51, 3.27MB/s]
+  1%|          | 1.25M/170M [00:00<00:25, 6.73MB/s]
+  1%|▏         | 2.23M/170M [00:00<00:20, 8.10MB/s]
+  2%|▏         | 3.11M/170M [00:00<00:20, 8.35MB/s]
+  2%|▏         | 3.96M/170M [00:00<00:19, 8.36MB/s]
+  3%|▎         | 4.82M/170M [00:00<00:19, 8.39MB/s]
+  3%|▎         | 5.73M/170M [00:00<00:19, 8.60MB/s]
+  4%|▍         | 6.62M/170M [00:00<00:19, 8.61MB/s]
+  4%|▍         | 7.50M/170M [00:00<00:19, 8.45MB/s]
+  5%|▍         | 8.39M/170M [00:01<00:18, 8.55MB/s]
+  5%|▌         | 9.27M/170M [00:01<00:19, 8.47MB/s]
+  6%|▌         | 10.2M/170M [00:01<00:18, 8.60MB/s]
+  6%|▋         | 11.1M/170M [00:01<00:18, 8.57MB/s]
+  7%|▋         | 12.0M/170M [00:01<00:18, 8.64MB/s]
+  8%|▊         | 12.8M/170M [00:01<00:18, 8.44MB/s]
+  8%|▊         | 13.7M/170M [00:01<00:18, 8.52MB/s]
+  9%|▊         | 14.6M/170M [00:01<00:18, 8.36MB/s]
+  9%|▉         | 15.5M/170M [00:01<00:19, 7.90MB/s]
+ 10%|▉         | 16.4M/170M [00:01<00:18, 8.14MB/s]
+ 10%|█         | 17.4M/170M [00:02<00:17, 8.84MB/s]
+ 11%|█         | 18.4M/170M [00:02<00:16, 9.17MB/s]
+ 11%|█▏        | 19.5M/170M [00:02<00:15, 9.55MB/s]
+ 12%|█▏        | 20.5M/170M [00:02<00:16, 9.26MB/s]
+ 13%|█▎        | 22.0M/170M [00:02<00:13, 11.0MB/s]
+ 14%|█▎        | 23.1M/170M [00:02<00:15, 9.80MB/s]
+ 14%|█▍        | 24.3M/170M [00:02<00:14, 10.4MB/s]
+ 15%|█▌        | 25.7M/170M [00:02<00:13, 11.1MB/s]
+ 16%|█▌        | 27.1M/170M [00:02<00:12, 11.9MB/s]
+ 17%|█▋        | 28.4M/170M [00:03<00:11, 12.2MB/s]
+ 17%|█▋        | 29.8M/170M [00:03<00:11, 12.6MB/s]
+ 18%|█▊        | 31.1M/170M [00:03<00:11, 12.6MB/s]
+ 19%|█▉        | 32.3M/170M [00:03<00:10, 12.6MB/s]
+ 20%|█▉        | 33.6M/170M [00:03<00:10, 12.6MB/s]
+ 20%|██        | 34.9M/170M [00:03<00:10, 12.6MB/s]
+ 21%|██▏       | 36.3M/170M [00:03<00:10, 12.9MB/s]
+ 22%|██▏       | 37.8M/170M [00:03<00:09, 13.5MB/s]
+ 23%|██▎       | 40.0M/170M [00:03<00:08, 16.0MB/s]
+ 25%|██▍       | 42.0M/170M [00:03<00:07, 17.1MB/s]
+ 26%|██▌       | 43.7M/170M [00:04<00:07, 16.6MB/s]
+ 27%|██▋       | 45.4M/170M [00:04<00:07, 15.7MB/s]
+ 28%|██▊       | 47.0M/170M [00:04<00:07, 15.5MB/s]
+ 28%|██▊       | 48.6M/170M [00:04<00:08, 15.0MB/s]
+ 29%|██▉       | 50.1M/170M [00:04<00:08, 14.3MB/s]
+ 30%|███       | 51.5M/170M [00:04<00:08, 14.3MB/s]
+ 31%|███       | 53.2M/170M [00:04<00:07, 15.1MB/s]
+ 32%|███▏      | 55.2M/170M [00:04<00:07, 16.4MB/s]
+ 34%|███▎      | 57.5M/170M [00:04<00:06, 18.1MB/s]
+ 35%|███▍      | 59.5M/170M [00:05<00:05, 18.7MB/s]
+ 36%|███▋      | 61.8M/170M [00:05<00:05, 19.9MB/s]
+ 37%|███▋      | 63.9M/170M [00:05<00:05, 19.7MB/s]
+ 39%|███▊      | 66.0M/170M [00:05<00:05, 20.0MB/s]
+ 40%|████      | 68.5M/170M [00:05<00:04, 21.5MB/s]
+ 42%|████▏     | 72.2M/170M [00:05<00:03, 25.9MB/s]
+ 44%|████▍     | 75.1M/170M [00:05<00:03, 26.8MB/s]
+ 46%|████▌     | 77.8M/170M [00:05<00:03, 25.8MB/s]
+ 47%|████▋     | 80.4M/170M [00:05<00:03, 25.8MB/s]
+ 49%|████▉     | 83.4M/170M [00:05<00:03, 26.8MB/s]
+ 50%|█████     | 86.1M/170M [00:06<00:03, 26.6MB/s]
+ 52%|█████▏    | 88.8M/170M [00:06<00:03, 26.7MB/s]
+ 54%|█████▎    | 91.5M/170M [00:06<00:03, 26.1MB/s]
+ 55%|█████▌    | 94.3M/170M [00:06<00:02, 26.4MB/s]
+ 57%|█████▋    | 97.4M/170M [00:06<00:02, 27.7MB/s]
+ 59%|█████▉    | 100M/170M [00:06<00:02, 27.0MB/s] 
+ 60%|██████    | 103M/170M [00:06<00:02, 26.7MB/s]
+ 62%|██████▏   | 106M/170M [00:06<00:02, 26.4MB/s]
+ 63%|██████▎   | 108M/170M [00:06<00:02, 26.0MB/s]
+ 65%|██████▌   | 111M/170M [00:07<00:02, 25.3MB/s]
+ 67%|██████▋   | 114M/170M [00:07<00:02, 25.5MB/s]
+ 68%|██████▊   | 116M/170M [00:07<00:02, 25.8MB/s]
+ 70%|██████▉   | 119M/170M [00:07<00:01, 26.8MB/s]
+ 71%|███████▏  | 122M/170M [00:07<00:01, 25.5MB/s]
+ 73%|███████▎  | 125M/170M [00:07<00:01, 26.9MB/s]
+ 75%|███████▍  | 128M/170M [00:07<00:01, 26.7MB/s]
+ 76%|███████▋  | 130M/170M [00:07<00:01, 27.0MB/s]
+ 78%|███████▊  | 133M/170M [00:07<00:01, 26.1MB/s]
+ 80%|███████▉  | 136M/170M [00:07<00:01, 27.0MB/s]
+ 81%|████████▏ | 139M/170M [00:08<00:01, 27.0MB/s]
+ 83%|████████▎ | 141M/170M [00:08<00:01, 27.0MB/s]
+ 85%|████████▍ | 144M/170M [00:08<00:00, 26.9MB/s]
+ 86%|████████▌ | 147M/170M [00:08<00:00, 25.6MB/s]
+ 88%|████████▊ | 150M/170M [00:08<00:00, 22.9MB/s]
+ 89%|████████▉ | 152M/170M [00:08<00:00, 22.6MB/s]
+ 90%|█████████ | 154M/170M [00:08<00:00, 21.8MB/s]
+ 92%|█████████▏| 156M/170M [00:08<00:00, 21.5MB/s]
+ 93%|█████████▎| 159M/170M [00:08<00:00, 22.0MB/s]
+ 94%|█████████▍| 161M/170M [00:09<00:00, 22.2MB/s]
+ 96%|█████████▌| 164M/170M [00:09<00:00, 23.2MB/s]
+ 98%|█████████▊| 167M/170M [00:09<00:00, 24.9MB/s]
+ 99%|█████████▉| 169M/170M [00:09<00:00, 25.1MB/s]
+100%|██████████| 170M/170M [00:09<00:00, 18.1MB/s]
+cihaz: Tesla T4 | eklenti=pd_softthresh params={}
+boyut=8000 val=0.7520 test=0.7360 lambda=100 | fit 7.3s, 0.37 ms/img, probe 21.2s
+RESULT {"plugin": "pd_softthresh", "tag": "T-011", "val": 0.752, "test": 0.736}
+yazıldı: /kaggle/working/results/exp_pd_softthresh_T-011.json
+
+=== iş: pd_flip / T-012 ===
+cihaz: Tesla T4 | eklenti=pd_flip params={}
+boyut=6400 val=0.6795 test=0.6800 lambda=10 | fit 8.5s, 0.90 ms/img, probe 12.2s
+RESULT {"plugin": "pd_flip", "tag": "T-012", "val": 0.6795, "test": 0.68}
+yazıldı: /kaggle/working/results/exp_pd_flip_T-012.json
+
+=== iş: pd_randproj / T-013 ===
+Traceback (most recent call last):
+  File "/kaggle/working/job/experiments/run_batch.py", line 33, in run_jobs
+    harness.main(argv)
+    ~~~~~~~~~~~~^^^^^^
+  File "/kaggle/working/job/experiments/harness.py", line 106, in main
+    res = evaluate(mod.build(params), x, y, dev, max_dim=a.max_dim)
+                   ~~~~~~~~~^^^^^^^^
+  File "/kaggle/working/job/experiments/plugins/pd_randproj.py", line 49, in build
+    return RandomProj(**kw)
+  File "/kaggle/working/job/experiments/plugins/pd_randproj.py", line 18, in __init__
+    R = R / torch.sqrt(torch.tensor(self.D, dtype=torch.float32, device=self.device))
+        ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+
+=== iş: pd_soft_multiscale / T-014 ===
+Traceback (most recent call last):
+  File "/kaggle/working/job/experiments/run_batch.py", line 33, in run_jobs
+    harness.main(argv)
+    ~~~~~~~~~~~~^^^^^^
+  File "/kaggle/working/job/experiments/harness.py", line 106, in main
+    res = evaluate(mod.build(params), x, y, dev, max_dim=a.max_dim)
+  File "/kaggle/working/job/experiments/harness.py", line 74, in evaluate
+    r = select_and_score(f["train"], y["train"], f["val"], y["val"], f["test"], y["test"], lams)
+  File "/kaggle/working/job/src/understand/probe.py", line 125, in select_and_score
+    probe.fit(Xtr, ytr, lams)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/kaggle/working/job/src/understand/probe.py", line 78, in fit
+    eigvals, eigvecs = torch.linalg.eigh(XtX)  # eigvals: (D,), eigvecs: (D, D)
+                       ~~~~~~~~~~~~~~~~~^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.65 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.47 GiB is free. Including non-PyTorch memory, this process has 9.09 GiB memory in use. Of the allocated memory 8.12 GiB is allocated by PyTorch, and 854.57 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+=== iş: pd_soft_flip / T-015 ===
+cihaz: Tesla T4 | eklenti=pd_soft_flip params={}
+boyut=8000 val=0.7885 test=0.7706 lambda=100 | fit 6.6s, 0.72 ms/img, probe 22.1s
+RESULT {"plugin": "pd_soft_flip", "tag": "T-015", "val": 0.7885, "test": 0.7706}
+yazıldı: /kaggle/working/results/exp_pd_soft_flip_T-015.json
+
+ÖZET:
+  OK  pd_softthresh/T-011 58.0s 
+  OK  pd_flip/T-012 47.2s 
+  HATA pd_randproj/T-013 2.0s RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+  HATA pd_soft_multiscale/T-014 68.2s OutOfMemoryError: CUDA out of memory. Tried to allocate 7.65 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.47 GiB is free. Including non-PyTorch memory, this process has 9.09 GiB memory in use. Of the allocated memory 8.12 GiB is allocated by PyTorch, and 854.57 MiB is reserved by PyTorch 
+  OK  pd_soft_flip/T-015 50.6s 

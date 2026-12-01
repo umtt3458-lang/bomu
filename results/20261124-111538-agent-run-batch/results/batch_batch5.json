@@ -1,0 +1,32 @@
+[
+ {
+  "tag": "combo_k1500_a80",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 2829.1
+ },
+ {
+  "tag": "combo_k1500_a50",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 99.7
+ },
+ {
+  "tag": "combo_k1200_a80",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 66.9
+ },
+ {
+  "tag": "combo_k1000_a100",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 50.6
+ },
+ {
+  "tag": "scale_k1000_a80_n45k",
+  "plugin": "pd_soft_flip",
+  "ok": true,
+  "seconds": 90.3
+ }
+]

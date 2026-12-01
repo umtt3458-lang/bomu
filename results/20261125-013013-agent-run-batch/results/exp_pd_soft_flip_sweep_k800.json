@@ -1,0 +1,38 @@
+{
+ "plugin": "pd_soft_flip",
+ "params": {
+  "k": 800,
+  "patch": 6,
+  "stride": 1,
+  "pool": 2,
+  "n_patches": 50000,
+  "seed": 0,
+  "alpha": 0.8
+ },
+ "tag": "sweep_k800",
+ "device": "Tesla T4",
+ "n_train": 15000,
+ "n_val": 2000,
+ "n_test": 10000,
+ "seed": 0,
+ "synthetic": false,
+ "dim": 6400,
+ "best_lam": 100.0,
+ "val_acc": 0.7955,
+ "test_acc": 0.7786,
+ "val_acc_by_lam": {
+  "0.01": 0.709,
+  "0.1": 0.7125,
+  "1.0": 0.731,
+  "10.0": 0.7715,
+  "100.0": 0.7955,
+  "1000.0": 0.763,
+  "10000.0": 0.708
+ },
+ "times": {
+  "fit_s": 7.250229120254517,
+  "transform_s": 15.697754621505737,
+  "ms_per_img": 0.5813983193150273,
+  "probe_s": 12.55273985862732
+ }
+}

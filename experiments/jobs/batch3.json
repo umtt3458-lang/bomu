@@ -1,0 +1,80 @@
+[
+ {
+  "plugin": "patchdict",
+  "params": {
+   "k": 1600,
+   "pool": 2
+  },
+  "tag": "base_k1600_p2",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1600,
+   "alpha": 0.25
+  },
+  "tag": "soft_k1600_a25",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1000,
+   "alpha": 0.5
+  },
+  "tag": "soft_k1000_a50",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1000,
+   "alpha": 0.1
+  },
+  "tag": "soft_k1000_a10",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1000,
+   "alpha": 0.25,
+   "pool": 3
+  },
+  "tag": "soft_k1000_a25_p3",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 2000,
+   "alpha": 0.25
+  },
+  "tag": "soft_k2000_a25",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_randproj",
+  "params": {
+   "k": 800,
+   "n_random": 6000
+  },
+  "tag": "nvidia_k800_rp6000",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

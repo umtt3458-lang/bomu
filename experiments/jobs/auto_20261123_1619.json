@@ -1,0 +1,18 @@
+[
+ {
+  "plugin": "pd_flip_grid",
+  "params": {},
+  "tag": "T-040",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ },
+ {
+  "plugin": "pd_featwhiten",
+  "params": {},
+  "tag": "T-042",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

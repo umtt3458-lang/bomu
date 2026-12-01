@@ -1,0 +1,5 @@
+deneme 1: groq-gpt-oss-120b/openai/gpt-oss-120b
+2 dosya yazıldı: src/understand/probe.py, tests/test_understand_probe.py
+pytest: .............................                                            [100%]
+29 passed in 1.42s
+KAPI: geçti

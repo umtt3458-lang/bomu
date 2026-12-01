@@ -1,0 +1,5 @@
+[
+ {"plugin": "mathfeat", "params": {}, "tag": "smoke_math", "n_train": 120, "n_val": 40, "n_test": 40},
+ {"plugin": "patchdict", "params": {"k": 8, "pool": 2, "n_patches": 500}, "tag": "smoke_patch", "n_train": 120, "n_val": 40, "n_test": 40},
+ {"plugin": "combo", "params": {"k": 8, "pool": 2, "n_patches": 500}, "tag": "smoke_combo", "n_train": 120, "n_val": 40, "n_test": 40}
+]

@@ -1,0 +1,6 @@
+{
+  "val_acc": 0.8922,
+  "test_acc": 0.8923,
+  "train_seconds": 434.0164361000061,
+  "peak_memory_mb": 850.537109375
+}

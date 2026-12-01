@@ -1,0 +1,13 @@
+[
+ {
+  "plugin": "pd_softthresh",
+  "params": {
+   "k": 1000,
+   "alpha": 0.25
+  },
+  "tag": "acct2_check_k1000",
+  "n_train": 15000,
+  "n_val": 2000,
+  "n_test": 10000
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "KULLANICI_ADI/agent-job",
+  "title": "agent-job",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
