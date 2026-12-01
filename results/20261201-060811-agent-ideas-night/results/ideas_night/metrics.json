@@ -1,0 +1,127 @@
+{
+ "config": {
+  "phases": "1,5,3,6",
+  "n_img": 50000,
+  "ae_min": 20.0,
+  "ae_w": 64,
+  "base": 96,
+  "steps_cls": 15000,
+  "steps_sel": 6000,
+  "steps_ml": 12000,
+  "steps_layout": 12000,
+  "layout_min": 35.0,
+  "n_cand": 8,
+  "targets": 60,
+  "w_cls": 3.0,
+  "w_layout": 2.0,
+  "k_clusters": 150,
+  "net_epochs": 15,
+  "n_eval": 1000,
+  "sample_steps": 20,
+  "budget_min": 300.0,
+  "out": "/kaggle/working/results/ideas_night",
+  "data_root": "/tmp/cifar",
+  "smoke": false
+ },
+ "data_source": "stl10",
+ "autoencoder": {
+  "steps": 4787,
+  "psnr_db": 26.63015365600586,
+  "sharpness_ratio": 0.9528043922345489
+ },
+ "pseudo_label_hist": [
+  5649,
+  4000,
+  6881,
+  5603,
+  5255,
+  4846,
+  3867,
+  4103,
+  5030,
+  4766
+ ],
+ "faz1_oz_denetim": {
+  "train": {
+   "steps": 15000,
+   "minutes": 20.333714536825816,
+   "flow_loss": 0.9401383399963379,
+   "params": 9019395
+  },
+  "targets": 600,
+  "n_cand": 8,
+  "teacher_acc_first": 0.8483333587646484,
+  "teacher_acc_best": 1.0,
+  "judge_ruler_acc_first": 0.871666669845581,
+  "judge_ruler_acc_best": 0.9633333086967468,
+  "quality_first": {
+   "fd_r9": 55.26386572597153,
+   "fd_ruler": 0.7859941859494679,
+   "confidence": 0.7132771015167236
+  },
+  "quality_best": {
+   "fd_r9": 74.20600975283253,
+   "fd_ruler": 0.9118546850917557,
+   "confidence": 0.8992197513580322
+  },
+  "judge_gain_pts": 9.166663885116577
+ },
+ "total_seconds": 10324.8923432827,
+ "faz5_veri_secimi": {
+  "all": {
+   "steps": 6000,
+   "minutes": 8.12917294104894,
+   "flow_loss": 0.9390736818313599,
+   "params": 9015171,
+   "n_data": 50000,
+   "fd_r9": 54.827194783330356,
+   "fd_ruler": 0.5284250371961452,
+   "confidence": 0.4811447262763977
+  },
+  "random30": {
+   "steps": 6000,
+   "minutes": 8.128361932436626,
+   "flow_loss": 0.9932844042778015,
+   "params": 9015171,
+   "n_data": 15000,
+   "fd_r9": 54.17199698198158,
+   "fd_ruler": 0.5279690421231074,
+   "confidence": 0.4809592366218567
+  },
+  "diverse30": {
+   "steps": 6000,
+   "minutes": 8.128470861911774,
+   "flow_loss": 0.9262197017669678,
+   "params": 9015171,
+   "n_data": 15000,
+   "fd_r9": 54.735416369298605,
+   "fd_ruler": 0.5479808293607533,
+   "confidence": 0.4783845543861389
+  }
+ },
+ "faz3_cok_katmanli_repa": {
+  "single": {
+   "steps": 12000,
+   "minutes": 16.263695406913758,
+   "flow_loss": 0.9294506907463074,
+   "params": 9015171,
+   "fd_r9": 49.24794725251468,
+   "fd_ruler": 0.4919653714566685,
+   "confidence": 0.49771246314048767
+  },
+  "multi": {
+   "steps": 12000,
+   "minutes": 16.243868879477183,
+   "flow_loss": 0.9295403361320496,
+   "params": 9015171,
+   "fd_r9": 47.661050622507446,
+   "fd_ruler": 0.531278285906005,
+   "confidence": 0.5089512467384338
+  },
+  "multi_gain_pct_vs_single_fd_r9": 3.222259441333775
+ },
+ "faz6_yerlesim": {
+  "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!"
+ },
+ "peak_mem_mb": 5558.43212890625
+}
