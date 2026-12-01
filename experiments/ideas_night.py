@@ -351,7 +351,8 @@ def phase6(a, dev, ctx):
     prompt = region16(ctx.heldout_f[:nq])
     cond = torch.cat([torch.zeros(nq, 1, device=dev), ctx.heldout_lab[:nq].float()[:, None].to(dev), prompt.reshape(nq, 48).to(dev)], 1)
     im = sample_decode(CFGLayout(ev, a.w_layout).eval(), nq, cond, ctx, a, dev)
-    got = region16(im)
+    got = region16(im.to(dev))
+    prompt = prompt.to(dev)
     mae = float((got - prompt).abs().mean())
     mae_shuf = float((got - prompt.roll(1, 0)).abs().mean())
     r = {"train": {"steps": step, "minutes": (time.time() - t0) / 60, "flow_loss": last, "params": count_params(model)},
