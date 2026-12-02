@@ -25,12 +25,17 @@ from src.diffusion.model import count_params  # noqa: E402
 from src.diffusion.train_utils import cosine_warmup_lr  # noqa: E402
 from src.understand.common import get_device, set_seed  # noqa: E402
 from src.video.model import NULL, VideoCFG, VideoUNet  # noqa: E402
-from src.video.synth import N_DIRS, make_clips, motion_metrics  # noqa: E402
+from src.video.synth import N_DIRS, load_photos, make_clips, motion_metrics  # noqa: E402
 
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--base", type=int, default=48)
+    ap.add_argument("--attn", choices=["mid", "all", "none"], default="mid", help="zamansal dikkat yeri")
+    ap.add_argument("--tconv", action="store_true", help="zamansal 3B evrişim ekle")
+    ap.add_argument("--image-frac", type=float, default=0.0, help="bütçenin bu oranında önce tek kare (görüntü) ön eğitimi")
+    ap.add_argument("--bg", choices=["black", "smooth", "photo"], default="black")
+    ap.add_argument("--photo-dir", default="/kaggle/input", help="pd12m_*.npy aranacak klasör (bg=photo)")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--size", type=int, default=32)
     ap.add_argument("--batch", type=int, default=32)
@@ -79,17 +84,21 @@ def main(argv=None):
     a = parse_args(argv)
     if a.smoke:
         a.base, a.frames, a.size, a.batch, a.train_min, a.evals, a.sample_steps, a.n_eval = 16, 4, 16, 8, 0.05, 2, 2, 16
+        if a.bg == "photo":
+            a.bg = "smooth"   # smoke testte fotoğraf dosyası yok
     set_seed(0)
     dev = get_device()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    model = VideoUNet(base=a.base).to(dev)
-    ev = VideoUNet(base=a.base).to(dev).eval()
+    model = VideoUNet(base=a.base, attn=a.attn, tconv=a.tconv).to(dev)
+    ev = VideoUNet(base=a.base, attn=a.attn, tconv=a.tconv).to(dev).eval()
     ema = EMA(model, decay=0.999)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
     scaler = torch.amp.GradScaler("cuda", enabled=dev.type == "cuda")
     g = torch.Generator(device=dev).manual_seed(123)
-    gt, gd, _ = make_clips(a.n_eval, a.frames, a.size, torch.Generator(device=dev).manual_seed(99), dev)
+    train_bg, eval_bg = (load_photos([a.photo_dir], a.size, dev) if a.bg == "photo" else (None, None))
+    kind = "black" if a.bg == "photo" else a.bg
+    gt, gd, _ = make_clips(a.n_eval, a.frames, a.size, torch.Generator(device=dev).manual_seed(99), dev, kind, eval_bg)
     eval_dirs = torch.arange(a.n_eval) % N_DIRS
     real = motion_metrics(gt, gd)
     m = {"params": count_params(model), "config": dict(vars(a)), "real_clips": real, "curve": []}
@@ -100,9 +109,14 @@ def main(argv=None):
     loss = torch.zeros(())
     while marks:
         model.train()
-        x1, d, _ = make_clips(a.batch, a.frames, a.size, g, dev)
-        d = torch.where(torch.rand(a.batch, device=dev) < 0.1, torch.full_like(d, NULL), d)
-        t = torch.rand(a.batch, device=dev)
+        img_phase = (trained + time.time() - tick) < a.image_frac * budget
+        if img_phase:   # görüntü ön eğitimi: tek kare klipler, koşulsuz (yön tek karede bilinemez)
+            x1, d, _ = make_clips(a.batch * a.frames, 1, a.size, g, dev, kind, train_bg)
+            d = torch.full_like(d, NULL)
+        else:
+            x1, d, _ = make_clips(a.batch, a.frames, a.size, g, dev, kind, train_bg)
+            d = torch.where(torch.rand(a.batch, device=dev) < 0.1, torch.full_like(d, NULL), d)
+        t = torch.rand(len(x1), device=dev)
         tv = t.view(-1, 1, 1, 1, 1)
         x0 = torch.randn_like(x1)
         xt = (1 - tv) * x0 + tv * x1
@@ -135,7 +149,7 @@ def main(argv=None):
             ema.copy_to(ev)
             vid = generate(ev, a, dev, eval_dirs)
             r = motion_metrics(vid, eval_dirs)
-            r.update(step=step, train_minutes=trained / 60, loss=float(loss))
+            r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))
             m["curve"].append(r)
             k = len(m["curve"])
             save_strips(vid[:N_DIRS], out / f"strips_eval{k}.png")
