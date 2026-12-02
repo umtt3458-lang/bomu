@@ -1,0 +1,19 @@
+{
+ "commit": "e755d9737b7b",
+ "request": "RUN_PD12M_PROBE.json",
+ "slug": "agent-pd12m-probe",
+ "script": "experiments/pd12m_probe.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/pd12m_probe",
+  "--n",
+  "20000"
+ ],
+ "inputs": [],
+ "python": "3.13.18",
+ "started_utc": "2026-12-02T05:42:13Z",
+ "files": {
+  "experiments/pd12m_probe.py": "f72ad39cae3f4c81"
+ },
+ "torch": "2.11.0+cpu"
+}
