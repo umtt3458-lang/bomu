@@ -5,7 +5,7 @@
  "items": [
   {
    "request": "RUN_VIDEO_V0.json",
-   "status": "running"
+   "status": "done"
   },
   {
    "request": "RUN_VIDEO_V1.json",
