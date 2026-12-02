@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUESTS = ["RUN_IDEAS_NIGHT", "RUN_LATENT_COND", "RUN_LATENT_TOK", "RUN_LATENT_LABEL", "RUN_DATA30", "RUN_DATA10", "RUN_AE_SHARED"]
+REQUESTS = ["RUN_IDEAS_NIGHT", "RUN_LATENT_COND", "RUN_LATENT_TOK", "RUN_LATENT_LABEL", "RUN_DATA30", "RUN_DATA10", "RUN_AE_SHARED", "RUN_VIDEO_TOY"]
 
 
 def local_imports(path):
