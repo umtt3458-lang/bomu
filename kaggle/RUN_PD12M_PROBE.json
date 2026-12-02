@@ -1,0 +1,10 @@
+{
+ "script": "experiments/pd12m_probe.py",
+ "args": ["--out", "/kaggle/working/results/pd12m_probe", "--n", "20000"],
+ "gpu": false,
+ "internet": true,
+ "timeout_minutes": 60,
+ "extra_files": [],
+ "slug": "agent-pd12m-probe",
+ "note": "PD12M deneme cekimi: hiz, hata orani, icerik ozeti (CPU)"
+}

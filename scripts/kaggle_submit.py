@@ -124,7 +124,7 @@ def main():
 
     prepare(req, kernel_ref, slug)
     push_cmd = ["kernels", "push", "-p", str(BUILD)]
-    if os.environ.get("KAGGLE_ACCELERATOR"):  # isteğe bağlı, test edilmedi (README'ye bak)
+    if os.environ.get("KAGGLE_ACCELERATOR") and req["gpu"]:  # CPU işi GPU kotası harcamasın  # isteğe bağlı, test edilmedi (README'ye bak)
         push_cmd += ["--accelerator", os.environ["KAGGLE_ACCELERATOR"]]
     code, out = kaggle(*push_cmd)
     print(out)
