@@ -1,0 +1,36 @@
+[{"stream_name":"stdout","time":17.691015489,"data":"gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.045752763748168945, 'visible_frac': 1.0, 'mean_speed': 1.742772065103054}\n"}
+,{"stream_name":"stdout","time":106.5116368,"data":"adım 500 kayıp 0.0550 dk 1.5\n"}
+,{"stream_name":"stdout","time":192.156292782,"data":"adım 1000 kayıp 0.0393 dk 2.9\n"}
+,{"stream_name":"stdout","time":277.751463145,"data":"adım 1500 kayıp 0.0364 dk 4.3\n"}
+,{"stream_name":"stdout","time":363.371698382,"data":"adım 2000 kayıp 0.0263 dk 5.8\n"}
+,{"stream_name":"stdout","time":437.361527419,"data":"/kaggle/working/job/experiments/video_toy.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stdout","time":437.361575496,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stdout","time":437.361580447,"data":"  r.update(step=step, train_minutes=trained / 60, loss=float(loss))\n"}
+,{"stream_name":"stdout","time":437.669977762,"data":"DEĞERLENDİRME {'direction_acc': 0.5625, 'jerk': 4.175057888031006, 'visible_frac': 1.0, 'mean_speed': 1.2445990052074194, 'step': 2317, 'train_minutes': 6.668295697371165, 'loss': 0.022578997537493706}\n"}
+,{"stream_name":"stdout","time":469.049057025,"data":"adım 2500 kayıp 0.0533 dk 7.2\n"}
+,{"stream_name":"stdout","time":554.701583917,"data":"adım 3000 kayıp 0.0197 dk 8.6\n"}
+,{"stream_name":"stdout","time":640.277437393,"data":"adım 3500 kayıp 0.0345 dk 10.0\n"}
+,{"stream_name":"stdout","time":725.877902528,"data":"adım 4000 kayıp 0.0204 dk 11.5\n"}
+,{"stream_name":"stdout","time":811.664026788,"data":"adım 4500 kayıp 0.0178 dk 12.9\n"}
+,{"stream_name":"stdout","time":857.292450083,"data":"DEĞERLENDİRME {'direction_acc': 0.5234375, 'jerk': 3.9239444732666016, 'visible_frac': 1.0, 'mean_speed': 1.351796577397181, 'step': 4651, 'train_minutes': 13.333638552824656, 'loss': 0.01498224027454853}\n"}
+,{"stream_name":"stdout","time":917.118557462,"data":"adım 5000 kayıp 0.0186 dk 14.3\n"}
+,{"stream_name":"stdout","time":1002.736698112,"data":"adım 5500 kayıp 0.0423 dk 15.8\n"}
+,{"stream_name":"stdout","time":1088.738183224,"data":"adım 6000 kayıp 0.0211 dk 17.2\n"}
+,{"stream_name":"stdout","time":1174.658477518,"data":"adım 6500 kayıp 0.0156 dk 18.6\n"}
+,{"stream_name":"stdout","time":1277.074846416,"data":"DEĞERLENDİRME {'direction_acc': 0.5625, 'jerk': 3.8878822326660156, 'visible_frac': 1.0, 'mean_speed': 1.430492472667538, 'step': 6981, 'train_minutes': 20.001377614339194, 'loss': 0.044592808932065964}\n"}
+,{"stream_name":"stdout","time":1277.086850439,"data":"{\n"}
+,{"stream_name":"stdout","time":1277.0868713,"data":" \"direction_acc\": 0.5625,\n"}
+,{"stream_name":"stdout","time":1277.08687628,"data":" \"jerk\": 3.8878822326660156,\n"}
+,{"stream_name":"stdout","time":1277.086880643,"data":" \"visible_frac\": 1.0,\n"}
+,{"stream_name":"stdout","time":1277.086884807,"data":" \"mean_speed\": 1.430492472667538,\n"}
+,{"stream_name":"stdout","time":1277.086889191,"data":" \"step\": 6981,\n"}
+,{"stream_name":"stdout","time":1277.086893358,"data":" \"train_minutes\": 20.001377614339194,\n"}
+,{"stream_name":"stdout","time":1277.086897913,"data":" \"loss\": 0.044592808932065964\n"}
+,{"stream_name":"stdout","time":1277.086902278,"data":"}\n"}
+,{"stream_name":"stderr","time":1284.858432354,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1284.85846014,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1285.153247421,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1285.153283891,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1286.072746689,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1287.135471218,"data":"[NbConvertApp] Writing 395529 bytes to __results__.html\n"}
+]
