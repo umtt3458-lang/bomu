@@ -1,10 +1,10 @@
 {
-  "run_id": "20261202-221350-agent-video-v6",
-  "kernel": "agent-video-v6",
+  "run_id": "20261202-213500-agent-video-v5",
+  "kernel": "agent-video-v5",
   "script": "experiments/video_toy.py",
   "gpu": true,
-  "status": "push_failed",
-  "output_dir": "results/20261202-221350-agent-video-v6",
-  "note": "Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.",
-  "duration_min": 0.0
+  "status": "complete",
+  "output_dir": "results/20261202-213500-agent-video-v5",
+  "note": "",
+  "duration_min": 39.6
 }
