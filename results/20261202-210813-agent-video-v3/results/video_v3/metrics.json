@@ -1,0 +1,81 @@
+{
+ "params": 4938099,
+ "config": {
+  "base": 48,
+  "attn": "none",
+  "tconv": true,
+  "image_frac": 0.0,
+  "bg": "black",
+  "photo_dir": "/kaggle/input",
+  "frames": 8,
+  "size": 32,
+  "batch": 32,
+  "lr": 0.0004,
+  "train_min": 22.0,
+  "evals": 4,
+  "cfg": 2.0,
+  "sample_steps": 20,
+  "n_eval": 128,
+  "out": "/kaggle/working/results/video_v3",
+  "smoke": false
+ },
+ "real_clips": {
+  "direction_acc": 1.0,
+  "jerk": 0.06615828722715378,
+  "visible_frac": 1.0,
+  "mean_speed": 1.7424030872061849
+ },
+ "curve": [
+  {
+   "direction_acc": 0.9609375,
+   "jerk": 0.30530744791030884,
+   "visible_frac": 1.0,
+   "mean_speed": 2.0031458493322134,
+   "step": 1230,
+   "train_minutes": 5.500753219922384,
+   "loss": 0.02412320300936699,
+   "image_phase": false
+  },
+  {
+   "direction_acc": 0.984375,
+   "jerk": 0.2502053380012512,
+   "visible_frac": 1.0,
+   "mean_speed": 1.9558341167867184,
+   "step": 2468,
+   "train_minutes": 11.002702263991038,
+   "loss": 0.027807388454675674,
+   "image_phase": false
+  },
+  {
+   "direction_acc": 0.9921875,
+   "jerk": 0.17990794777870178,
+   "visible_frac": 1.0,
+   "mean_speed": 1.9208200115244836,
+   "step": 3704,
+   "train_minutes": 16.500551573435466,
+   "loss": 0.02076263353228569,
+   "image_phase": false
+  },
+  {
+   "direction_acc": 1.0,
+   "jerk": 0.13394346833229065,
+   "visible_frac": 1.0,
+   "mean_speed": 1.9147677309811115,
+   "step": 4940,
+   "train_minutes": 22.003152358531953,
+   "loss": 0.011241438798606396,
+   "image_phase": false
+  }
+ ],
+ "summary": {
+  "direction_acc": 1.0,
+  "jerk": 0.13394346833229065,
+  "visible_frac": 1.0,
+  "mean_speed": 1.9147677309811115,
+  "step": 4940,
+  "train_minutes": 22.003152358531953,
+  "loss": 0.011241438798606396,
+  "image_phase": false
+ },
+ "total_seconds": 1445.9501254558563
+}
