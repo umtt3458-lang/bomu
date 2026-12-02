@@ -1,4 +1,4 @@
-Koşu: `20261202-074212-agent-video-toy`, durum: `complete`, süre: 22.4 dk
+Koşu: `20261202-204053-agent-video-v0`, durum: `complete`, süre: 24.4 dk
 
 # Son koşu
 
