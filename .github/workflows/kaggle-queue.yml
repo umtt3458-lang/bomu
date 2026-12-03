@@ -50,8 +50,8 @@ jobs:
           fi
       - name: Seçilen işleri gönder
         run: |
-          while read -r REQ; do
+          while read -r REQ ACC; do
             [[ -z "$REQ" ]] && continue
-            gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQ" -f "queue=true"
-            echo "başlatıldı: $REQ"
+            gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQ" -f "queue=true" -f "account=${ACC:-1}"
+            echo "başlatıldı: $REQ (hesap ${ACC:-1})"
           done < "$RUNNER_TEMP/picked.txt"

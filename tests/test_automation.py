@@ -142,3 +142,19 @@ def test_calibrate_zeroes_budget_after_quota_error(tmp_path):
     assert abs(jq.used_hours(jq.load_ledger(led)) - 30) < 0.01
     jq.calibrate(10.0, 30, led)                      # kullanıcı gerçek kalanı bildirir
     assert abs(jq.used_hours(jq.load_ledger(led)) - 20) < 0.01
+
+
+def test_two_accounts_split_quota_and_pause_independently(tmp_path):
+    (tmp_path / "kaggle").mkdir()
+    for n in "AB":
+        (tmp_path / "kaggle" / f"{n}.json").write_text('{"timeout_minutes": 60}')
+    q = {"weekly_cap_hours": 1.5, "slots": 4, "paused": False, "accounts": [1, 2], "paused_accounts": [],
+         "items": [{"request": "A.json", "status": "pending"}, {"request": "B.json", "status": "pending"}]}
+    names, _ = jq.pick(q, [], 0, root=tmp_path, at=NOW)
+    assert names == ["A.json", "B.json"] and [i["account"] for i in q["items"]] == [1, 2]     # 1,5 sa: ikisi tek hesaba sığmaz
+    jq.finish(q, "A.json", "quota")
+    assert q["paused_accounts"] == [1] and q["paused"] is False                            # hesap 2 hâlâ açık
+    jq.finish(q, "B.json", "quota")
+    assert q["paused"] is True
+    led = jq.record(30, "r1", tmp_path / "l.json", at=NOW, account=2)
+    assert jq.used_hours(led, NOW, account=2) == 0.5 and jq.used_hours(led, NOW, account=1) == 0

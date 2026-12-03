@@ -10,6 +10,10 @@ on:
         description: "Düzeltme sonrası yeniden gönderilecek istek dosyası (boşsa gönderilmez)"
         required: false
         default: ""
+      account:
+        description: "Kaggle hesap numarası"
+        required: false
+        default: "1"
       queue:
         description: "Kuyruktan geldi (true/false)"
         required: false
@@ -102,7 +106,8 @@ jobs:
           REQUEST: ${{ github.event.inputs.request }}
           BRANCH: ${{ github.ref_name }}
           QUEUE: ${{ github.event.inputs.queue }}
-        run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQUEST" -f "autofix=false" -f "queue=$QUEUE"
+          ACCOUNT: ${{ github.event.inputs.account }}
+        run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "request=$REQUEST" -f "autofix=false" -f "queue=$QUEUE" -f "account=${ACCOUNT:-1}"
 
   giveup:
     # Yama yok, test geçmedi veya commit başarısız: kuyruk işini 'failed' yap ve sıradakine geç.

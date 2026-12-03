@@ -16,6 +16,10 @@ on:
         description: "Kod hatasında Groq otomatik düzeltme (true/false)"
         required: false
         default: "true"
+      account:
+        description: "Kaggle hesap numarası (secrets: KAAGLE_USERNAME_<n>, KAAGLE_API_<n>)"
+        required: false
+        default: "1"
       queue:
         description: "Kuyruktan geldi (true/false): bitince kuyruk durumu güncellenir, sıradaki iş başlar"
         required: false
@@ -52,8 +56,8 @@ jobs:
         id: submit
         continue-on-error: true
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 || secrets.KAGGLE_USERNAME_1 }}
-          TOKEN: ${{ secrets.KAAGLE_API_1 || secrets.KAGGLE_API_1 }}
+          KAGGLE_USERNAME: ${{ secrets[format('KAAGLE_USERNAME_{0}', github.event.inputs.account || '1')] || secrets[format('KAGGLE_USERNAME_{0}', github.event.inputs.account || '1')] }}
+          TOKEN: ${{ secrets[format('KAAGLE_API_{0}', github.event.inputs.account || '1')] || secrets[format('KAGGLE_API_{0}', github.event.inputs.account || '1')] }}
           RUN_REQUEST_FILE: ${{ github.event.inputs.request }}
           KAGGLE_ACCELERATOR: NvidiaTeslaT4
         run: |
@@ -66,7 +70,7 @@ jobs:
       - name: Kullanıcı adını temizle ve sır taraması yap
         id: scan
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 || secrets.KAGGLE_USERNAME_1 }}
+          KAGGLE_USERNAME: ${{ secrets[format('KAAGLE_USERNAME_{0}', github.event.inputs.account || '1')] || secrets[format('KAGGLE_USERNAME_{0}', github.event.inputs.account || '1')] }}
         run: |
           python scripts/secret_scan.py scrub results
           python scripts/secret_scan.py scan results
@@ -93,6 +97,7 @@ jobs:
           LABEL: ${{ steps.cls.outputs.label }}
           RUN_ID: ${{ steps.cls.outputs.run_id }}
           MINUTES: ${{ steps.cls.outputs.minutes }}
+          ACCOUNT: ${{ github.event.inputs.account || '1' }}
         run: |
           git config user.name "agent-bot"
           git config user.email "agent-bot@users.noreply.github.com"
@@ -102,7 +107,7 @@ jobs:
           python scripts/report.py last --run-id "$RUN_ID" > "$RUNNER_TEMP/final.json" || echo '{}' > "$RUNNER_TEMP/final.json"
           for i in 1 2 3; do
             git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH"
-            [[ -n "$RUN_ID" && "${MINUTES:-0}" != "0" ]] && python scripts/jobqueue.py record --run-id "$RUN_ID" --minutes "$MINUTES"
+            [[ -n "$RUN_ID" && "${MINUTES:-0}" != "0" ]] && python scripts/jobqueue.py record --run-id "$RUN_ID" --minutes "$MINUTES" --account "$ACCOUNT"
             [[ "$QUEUE" == "true" ]] && python scripts/jobqueue.py finish --request "$REQUEST" --label "$L" --metrics "$RUNNER_TEMP/final.json"
             git add kaggle/QUEUE.json logs/gpu_ledger.json 2>/dev/null || true
             if git diff --cached --quiet; then break; fi
@@ -124,7 +129,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ steps.cls.outputs.run_id }}
-        run: gh workflow run auto-fix.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "result=$RESULT" -f "request=$REQUEST" -f "queue=$QUEUE"
+          ACCOUNT: ${{ github.event.inputs.account || '1' }}
+        run: gh workflow run auto-fix.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "result=$RESULT" -f "request=$REQUEST" -f "queue=$QUEUE" -f "account=$ACCOUNT"
       - name: Sıradaki isteği başlat (then)
         if: ${{ always() && github.event.inputs.then != '' }}
         env:
