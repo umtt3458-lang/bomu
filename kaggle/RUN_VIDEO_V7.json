@@ -15,7 +15,7 @@
  ],
  "gpu": true,
  "internet": false,
- "timeout_minutes": 50,
+ "timeout_minutes": 57,
  "extra_files": [
   "src/diffusion/__init__.py",
   "src/diffusion/fewstep.py",

@@ -4,6 +4,10 @@
  "paused": false,
  "items": [
   {
+   "request": "RUN_PD12M_PROBE.json",
+   "status": "pending"
+  },
+  {
    "request": "RUN_VIDEO_V0.json",
    "status": "done"
   },
@@ -43,15 +47,14 @@
   },
   {
    "request": "RUN_VIDEO_V6.json",
-   "status": "failed",
-   "note": "push_failed",
-   "account": 3
+   "status": "pending"
   },
   {
    "request": "RUN_VIDEO_V7.json",
-   "status": "failed",
-   "account": 2,
-   "note": "other"
+   "status": "pending",
+   "after": [
+    "RUN_PD12M_PROBE.json"
+   ]
   },
   {
    "request": "RUN_VIDEO_INIT.json",
@@ -62,9 +65,7 @@
   },
   {
    "request": "RUN_VIDEO_S64.json",
-   "status": "failed",
-   "account": 3,
-   "note": "push_failed"
+   "status": "pending"
   }
  ],
  "accounts": [

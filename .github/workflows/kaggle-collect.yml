@@ -7,6 +7,10 @@ on:
         description: "Kernel adı (ör. agent-ideas-night)"
         required: false
         default: "agent-ideas-night"
+      account:
+        description: "Kaggle hesap numarası"
+        required: false
+        default: "1"
 permissions:
   contents: write
 concurrency:
@@ -27,8 +31,8 @@ jobs:
       - name: Çıktıyı topla
         env:
           KERNEL_SLUG: ${{ github.event.inputs.slug }}
-          KAGGLE_USERNAME: ${{ secrets.KAAGLE_USERNAME_1 || secrets.KAGGLE_USERNAME_1 }}
-          TOKEN: ${{ secrets.KAAGLE_API_1 || secrets.KAGGLE_API_1 }}
+          KAGGLE_USERNAME: ${{ secrets[format('KAAGLE_USERNAME_{0}', github.event.inputs.account || '1')] || secrets[format('KAGGLE_USERNAME_{0}', github.event.inputs.account || '1')] }}
+          TOKEN: ${{ secrets[format('KAAGLE_API_{0}', github.event.inputs.account || '1')] || secrets[format('KAGGLE_API_{0}', github.event.inputs.account || '1')] }}
         run: |
           if [[ "$TOKEN" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$TOKEN"; else export KAGGLE_KEY="$TOKEN"; fi
           python scripts/kaggle_collect.py
