@@ -1,3 +1,8 @@
-Koşu: `20261203-204623-agent-video-base`, durum: `timeout`, süre: 30.5 dk
+Koşu: `20261203-205301-agent-video-v2`, durum: `complete`, süre: 36.4 dk
 
-Bu koşuda metrics.json yok (hata ya da erken durma).
+# Son koşu
+
+| koşu | kol | FD (R9) | FD (cetvel) | sınıf doğr. (cetvel) | keskinlik |
+|---|---|---|---|---|---|
+
+FD düşük = daha iyi. Rakamlar metrics.json dosyalarından olduğu gibi alınmıştır.

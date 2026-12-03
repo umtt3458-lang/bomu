@@ -1,10 +1,10 @@
 {
-  "run_id": "20261203-204623-agent-video-base",
-  "kernel": "agent-video-base",
+  "run_id": "20261203-205301-agent-video-v2",
+  "kernel": "agent-video-v2",
   "script": "experiments/video_toy.py",
   "gpu": true,
-  "status": "timeout",
-  "output_dir": "results/20261203-204623-agent-video-base",
-  "note": "30 dk üst sınır doldu; Kaggle'da kernel hâlâ çalışıyor olabilir",
-  "duration_min": 30.5
+  "status": "complete",
+  "output_dir": "results/20261203-205301-agent-video-v2",
+  "note": "",
+  "duration_min": 36.4
 }
