@@ -13,7 +13,8 @@
   },
   {
    "request": "RUN_VIDEO_V2.json",
-   "status": "running"
+   "status": "paused_quota",
+   "note": "kota"
   },
   {
    "request": "RUN_VIDEO_V3.json",
