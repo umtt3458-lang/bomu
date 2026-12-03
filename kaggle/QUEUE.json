@@ -79,7 +79,7 @@
   },
   {
    "request": "RUN_VIDEO_REAL_A.json",
-   "status": "running",
+   "status": "fixing",
    "after": [
     "RUN_PEXELS_A.json"
    ],
