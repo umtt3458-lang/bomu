@@ -58,10 +58,11 @@
   },
   {
    "request": "RUN_VIDEO_V7.json",
-   "status": "pending",
+   "status": "running",
    "after": [
     "RUN_PD12M_PROBE.json"
-   ]
+   ],
+   "account": 3
   },
   {
    "request": "RUN_VIDEO_INIT.json",
