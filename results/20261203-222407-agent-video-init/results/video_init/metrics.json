@@ -1,0 +1,89 @@
+{
+ "params": 4938099,
+ "config": {
+  "base": 48,
+  "attn": "none",
+  "tconv": true,
+  "image_frac": 0.0,
+  "bg": "smooth",
+  "photo_dir": "/kaggle/input",
+  "init_from": "ckpt_ema_fp16.pt",
+  "freeze_body": 0.2,
+  "real_dir": "",
+  "frames": 8,
+  "size": 32,
+  "batch": 32,
+  "lr": 0.0004,
+  "train_min": 20.0,
+  "evals": 4,
+  "cfg": 2.0,
+  "sample_steps": 20,
+  "n_eval": 128,
+  "out": "/kaggle/working/results/video_init",
+  "smoke": false
+ },
+ "real_clips": {
+  "direction_acc": 1.0,
+  "jerk": 0.1619902402162552,
+  "visible_frac": 1.0,
+  "mean_speed": 1.7653720784001052
+ },
+ "init": {
+  "from": "/kaggle/input/notebooks/kaggle-user/agent-video-img/results/video_img/ckpt_ema_fp16.pt",
+  "loaded": 105,
+  "total": 105
+ },
+ "curve": [
+  {
+   "direction_acc": 0.328125,
+   "jerk": 1.7782529592514038,
+   "visible_frac": 0.9486607313156128,
+   "mean_speed": 1.7896151053719223,
+   "step": 1376,
+   "train_minutes": 5.001678327719371,
+   "loss": 0.06804689019918442,
+   "image_phase": false
+  },
+  {
+   "direction_acc": 0.6484375,
+   "jerk": 0.8958140015602112,
+   "visible_frac": 0.981026828289032,
+   "mean_speed": 1.8948459022212774,
+   "step": 2556,
+   "train_minutes": 10.002251692612965,
+   "loss": 0.037399061024188995,
+   "image_phase": false
+  },
+  {
+   "direction_acc": 0.7734375,
+   "jerk": 0.6582226157188416,
+   "visible_frac": 0.9720982313156128,
+   "mean_speed": 2.0000424976423967,
+   "step": 3734,
+   "train_minutes": 15.001003563404083,
+   "loss": 0.05199923738837242,
+   "image_phase": false
+  },
+  {
+   "direction_acc": 0.765625,
+   "jerk": 0.661394476890564,
+   "visible_frac": 0.9854910969734192,
+   "mean_speed": 2.0693314583040774,
+   "step": 4912,
+   "train_minutes": 20.00126858949661,
+   "loss": 0.03928329050540924,
+   "image_phase": false
+  }
+ ],
+ "summary": {
+  "direction_acc": 0.765625,
+  "jerk": 0.661394476890564,
+  "visible_frac": 0.9854910969734192,
+  "mean_speed": 2.0693314583040774,
+  "step": 4912,
+  "train_minutes": 20.00126858949661,
+  "loss": 0.03928329050540924,
+  "image_phase": false
+ },
+ "total_seconds": 1316.8594455718994
+}

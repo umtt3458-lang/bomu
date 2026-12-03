@@ -1,0 +1,35 @@
+[{"stream_name":"stdout","time":21.124003511,"data":"gövde yüklendi: {'from': '/kaggle/input/notebooks/kaggle-user/agent-video-img/results/video_img/ckpt_ema_fp16.pt', 'loaded': 105, 'total': 105}\n"}
+,{"stream_name":"stdout","time":28.901718235,"data":"gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.1619902402162552, 'visible_frac': 1.0, 'mean_speed': 1.7653720784001052}\n"}
+,{"stream_name":"stdout","time":137.828936784,"data":"adım 500 kayıp 0.0856 dk 1.8\n"}
+,{"stream_name":"stdout","time":240.314726413,"data":"adım 1000 kayıp 0.0662 dk 3.5\n"}
+,{"stream_name":"stdout","time":357.951790087,"data":"/kaggle/working/job/experiments/video_toy.py:190: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stdout","time":357.951846957,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stdout","time":357.951851322,"data":"  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))\n"}
+,{"stream_name":"stdout","time":358.458825759,"data":"DEĞERLENDİRME {'direction_acc': 0.328125, 'jerk': 1.7782529592514038, 'visible_frac': 0.9486607313156128, 'mean_speed': 1.7896151053719223, 'step': 1376, 'train_minutes': 5.001678327719371, 'loss': 0.06804689019918442, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":390.023207094,"data":"adım 1500 kayıp 0.0757 dk 5.5\n"}
+,{"stream_name":"stdout","time":517.254388456,"data":"adım 2000 kayıp 0.0543 dk 7.6\n"}
+,{"stream_name":"stdout","time":644.278635956,"data":"adım 2500 kayıp 0.0734 dk 9.8\n"}
+,{"stream_name":"stdout","time":687.545895313,"data":"DEĞERLENDİRME {'direction_acc': 0.6484375, 'jerk': 0.8958140015602112, 'visible_frac': 0.981026828289032, 'mean_speed': 1.8948459022212774, 'step': 2556, 'train_minutes': 10.002251692612965, 'loss': 0.037399061024188995, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":800.583755695,"data":"adım 3000 kayıp 0.0377 dk 11.9\n"}
+,{"stream_name":"stdout","time":927.894248928,"data":"adım 3500 kayıp 0.0576 dk 14.0\n"}
+,{"stream_name":"stdout","time":1016.605436548,"data":"DEĞERLENDİRME {'direction_acc': 0.7734375, 'jerk': 0.6582226157188416, 'visible_frac': 0.9720982313156128, 'mean_speed': 2.0000424976423967, 'step': 3734, 'train_minutes': 15.001003563404083, 'loss': 0.05199923738837242, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":1084.332898218,"data":"adım 4000 kayıp 0.0455 dk 16.1\n"}
+,{"stream_name":"stdout","time":1211.700360419,"data":"adım 4500 kayıp 0.0417 dk 18.3\n"}
+,{"stream_name":"stdout","time":1345.761261893,"data":"DEĞERLENDİRME {'direction_acc': 0.765625, 'jerk': 0.661394476890564, 'visible_frac': 0.9854910969734192, 'mean_speed': 2.0693314583040774, 'step': 4912, 'train_minutes': 20.00126858949661, 'loss': 0.03928329050540924, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":1345.78101326,"data":"{\n"}
+,{"stream_name":"stdout","time":1345.781035135,"data":" \"direction_acc\": 0.765625,\n"}
+,{"stream_name":"stdout","time":1345.781040528,"data":" \"jerk\": 0.661394476890564,\n"}
+,{"stream_name":"stdout","time":1345.781045314,"data":" \"visible_frac\": 0.9854910969734192,\n"}
+,{"stream_name":"stdout","time":1345.781049991,"data":" \"mean_speed\": 2.0693314583040774,\n"}
+,{"stream_name":"stdout","time":1345.781063176,"data":" \"step\": 4912,\n"}
+,{"stream_name":"stdout","time":1345.781066949,"data":" \"train_minutes\": 20.00126858949661,\n"}
+,{"stream_name":"stdout","time":1345.781070065,"data":" \"loss\": 0.03928329050540924,\n"}
+,{"stream_name":"stdout","time":1345.781073719,"data":" \"image_phase\": false\n"}
+,{"stream_name":"stdout","time":1345.781091853,"data":"}\n"}
+,{"stream_name":"stderr","time":1358.294078715,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1358.294108843,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1358.782246194,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1358.782278583,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1359.938844401,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1361.446332504,"data":"[NbConvertApp] Writing 412793 bytes to __results__.html\n"}
+]

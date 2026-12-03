@@ -1,0 +1,28 @@
+gövde yüklendi: {'from': '/kaggle/input/notebooks/kaggle-user/agent-video-img/results/video_img/ckpt_ema_fp16.pt', 'loaded': 105, 'total': 105}
+gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.1619902402162552, 'visible_frac': 1.0, 'mean_speed': 1.7653720784001052}
+adım 500 kayıp 0.0856 dk 1.8
+adım 1000 kayıp 0.0662 dk 3.5
+/kaggle/working/job/experiments/video_toy.py:190: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))
+DEĞERLENDİRME {'direction_acc': 0.328125, 'jerk': 1.7782529592514038, 'visible_frac': 0.9486607313156128, 'mean_speed': 1.7896151053719223, 'step': 1376, 'train_minutes': 5.001678327719371, 'loss': 0.06804689019918442, 'image_phase': False}
+adım 1500 kayıp 0.0757 dk 5.5
+adım 2000 kayıp 0.0543 dk 7.6
+adım 2500 kayıp 0.0734 dk 9.8
+DEĞERLENDİRME {'direction_acc': 0.6484375, 'jerk': 0.8958140015602112, 'visible_frac': 0.981026828289032, 'mean_speed': 1.8948459022212774, 'step': 2556, 'train_minutes': 10.002251692612965, 'loss': 0.037399061024188995, 'image_phase': False}
+adım 3000 kayıp 0.0377 dk 11.9
+adım 3500 kayıp 0.0576 dk 14.0
+DEĞERLENDİRME {'direction_acc': 0.7734375, 'jerk': 0.6582226157188416, 'visible_frac': 0.9720982313156128, 'mean_speed': 2.0000424976423967, 'step': 3734, 'train_minutes': 15.001003563404083, 'loss': 0.05199923738837242, 'image_phase': False}
+adım 4000 kayıp 0.0455 dk 16.1
+adım 4500 kayıp 0.0417 dk 18.3
+DEĞERLENDİRME {'direction_acc': 0.765625, 'jerk': 0.661394476890564, 'visible_frac': 0.9854910969734192, 'mean_speed': 2.0693314583040774, 'step': 4912, 'train_minutes': 20.00126858949661, 'loss': 0.03928329050540924, 'image_phase': False}
+{
+ "direction_acc": 0.765625,
+ "jerk": 0.661394476890564,
+ "visible_frac": 0.9854910969734192,
+ "mean_speed": 2.0693314583040774,
+ "step": 4912,
+ "train_minutes": 20.00126858949661,
+ "loss": 0.03928329050540924,
+ "image_phase": false
+}
