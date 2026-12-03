@@ -181,3 +181,16 @@ def test_per_account_slot_limit(tmp_path):
          "items": [{"request": f"{n}.json", "status": "pending"} for n in "ABC"]}
     jq.pick(q, [], 0, root=tmp_path, at=NOW)
     assert [i["account"] for i in q["items"]] == [3, 3, 2]                     # hesap başına en çok 2 eşzamanlı oturum
+
+
+def test_full_pinned_account_does_not_block_queue(tmp_path):
+    (tmp_path / "kaggle").mkdir()
+    for n in "ABCD":
+        (tmp_path / "kaggle" / f"{n}.json").write_text('{"timeout_minutes": 30}')
+    q = {"weekly_cap_hours": 30, "slots": 4, "paused": False, "accounts": [3, 2], "paused_accounts": [],
+         "items": [{"request": "A.json", "status": "running", "account": 3}, {"request": "B.json", "status": "running", "account": 3},
+                   {"request": "C.json", "status": "done", "account": 3},
+                   {"request": "D.json", "status": "pending", "after": ["C.json"]}, {"request": "E.json", "status": "pending"}]}
+    (tmp_path / "kaggle" / "E.json").write_text('{"timeout_minutes": 30}')
+    names, _ = jq.pick(q, [], 2, root=tmp_path, at=NOW)
+    assert names == ["E.json"] and q["items"][-1]["account"] == 2             # D (hesap 3 dolu) E'yi engellemez

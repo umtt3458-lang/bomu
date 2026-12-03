@@ -119,6 +119,8 @@ def pick(q, ledger, running, root=ROOT, at=None):
         pin = next((i.get("account") for i in q["items"] if i["request"] in it.get("after", []) and i.get("account")), None)
         cands = [pin] if pin in live else ([] if pin else live)   # önkoşulun hesabı: çıktısı yalnız o hesapta görünür
         acc = next((a for a in cands if budget[a] >= h and busy[a] < per), None)
+        if acc is None and any(budget[a] >= h for a in cands):
+            continue                                   # kota var ama hesabın oturumları dolu: sıradakine bak
         if acc is None:
             best = max(budget.values())
             why = f"kota yetmiyor ({it['request']} için {h:.1f} sa gerekli, en çok {max(best, 0):.1f} sa kaldı)"
