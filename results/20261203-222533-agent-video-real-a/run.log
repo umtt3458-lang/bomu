@@ -1,0 +1,65 @@
+gerçek klipler: eğitim 2105, bekletilen 100
+gerçek klipler: {'mean_change': 0.030988674610853195, 'flicker': 1.2586398124694824}
+adım 500 kayıp 0.1992 dk 3.7
+adım 1000 kayıp 0.1659 dk 7.3
+adım 1500 kayıp 0.1071 dk 11.2
+Traceback (most recent call last):
+  File "/kaggle/working/job/experiments/video_toy.py", line 208, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/kaggle/working/job/experiments/video_toy.py", line 188, in main
+    vid = generate(ev, a, dev, eval_dirs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/job/experiments/video_toy.py", line 87, in generate
+    x = sample_heun(VideoCFG(ev, a.cfg).eval(), (len(dirs), a.frames, 3, a.size, a.size), steps=a.sample_steps,
+                    cond=dirs.to(dev), device=str(dev), generator=gen)
+  File "/kaggle/working/job/src/diffusion/flow.py", line 87, in sample_heun
+    v_k = model(x, t_k, cond)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/kaggle/working/job/src/video/model.py", line 113, in forward
+    both = self.model(torch.cat([x, x]), torch.cat([t, t]), torch.cat([c, torch.full_like(c, NULL)]))
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/kaggle/working/job/src/video/model.py", line 101, in forward
+    out = self.spatial(x.flatten(0, 1), t.repeat_interleave(T), c)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/kaggle/working/job/src/diffusion/model.py", line 179, in forward
+    h = block(h, t_emb)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+  File "/kaggle/working/job/src/diffusion/model.py", line 38, in forward
+    h = F.silu(self.norm1(x))
+               ~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/normalization.py", line 327, in forward
+    return F.group_norm(input, self.num_groups, self.weight, self.bias, self.eps)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py", line 2990, in group_norm
+    return torch.group_norm(
+           ~~~~~~~~~~~~~~~~^
+        input, num_groups, weight, bias, eps, torch.backends.cudnn.enabled
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.69 GiB. GPU 0 has a total capacity of 14.56 GiB of which 2.81 GiB is free. Including non-PyTorch memory, this process has 11.75 GiB memory in use. Of the allocated memory 10.22 GiB is allocated by PyTorch, and 1.38 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

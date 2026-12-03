@@ -1,0 +1,72 @@
+[{"stream_name":"stdout","time":18.277742242,"data":"gerçek klipler: eğitim 2105, bekletilen 100\n"}
+,{"stream_name":"stdout","time":18.278254564,"data":"gerçek klipler: {'mean_change': 0.030988674610853195, 'flicker': 1.2586398124694824}\n"}
+,{"stream_name":"stdout","time":237.858338374,"data":"adım 500 kayıp 0.1992 dk 3.7\n"}
+,{"stream_name":"stdout","time":457.35164,"data":"adım 1000 kayıp 0.1659 dk 7.3\n"}
+,{"stream_name":"stdout","time":690.171489562,"data":"adım 1500 kayıp 0.1071 dk 11.2\n"}
+,{"stream_name":"stdout","time":696.311137504,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":696.313480425,"data":"  File \"/kaggle/working/job/experiments/video_toy.py\", line 208, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":696.313501498,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stdout","time":696.313506778,"data":"             ~~~~^^\n"}
+,{"stream_name":"stdout","time":696.313511219,"data":"  File \"/kaggle/working/job/experiments/video_toy.py\", line 188, in main\n"}
+,{"stream_name":"stdout","time":696.313515239,"data":"    vid = generate(ev, a, dev, eval_dirs)\n"}
+,{"stream_name":"stdout","time":696.313519974,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stdout","time":696.313524187,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313528305,"data":"  File \"/kaggle/working/job/experiments/video_toy.py\", line 87, in generate\n"}
+,{"stream_name":"stdout","time":696.313532965,"data":"    x = sample_heun(VideoCFG(ev, a.cfg).eval(), (len(dirs), a.frames, 3, a.size, a.size), steps=a.sample_steps,\n"}
+,{"stream_name":"stdout","time":696.313537266,"data":"                    cond=dirs.to(dev), device=str(dev), generator=gen)\n"}
+,{"stream_name":"stdout","time":696.31354152,"data":"  File \"/kaggle/working/job/src/diffusion/flow.py\", line 87, in sample_heun\n"}
+,{"stream_name":"stdout","time":696.313545638,"data":"    v_k = model(x, t_k, cond)\n"}
+,{"stream_name":"stdout","time":696.313550062,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":696.313554378,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313558363,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":696.313562691,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stdout","time":696.313566906,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313571495,"data":"  File \"/kaggle/working/job/src/video/model.py\", line 113, in forward\n"}
+,{"stream_name":"stdout","time":696.313575815,"data":"    both = self.model(torch.cat([x, x]), torch.cat([t, t]), torch.cat([c, torch.full_like(c, NULL)]))\n"}
+,{"stream_name":"stdout","time":696.313580744,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":696.313585068,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313589065,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":696.313593097,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stdout","time":696.313597994,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.31360256,"data":"  File \"/kaggle/working/job/src/video/model.py\", line 101, in forward\n"}
+,{"stream_name":"stdout","time":696.313618716,"data":"    out = self.spatial(x.flatten(0, 1), t.repeat_interleave(T), c)\n"}
+,{"stream_name":"stdout","time":696.313622201,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":696.313625428,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313628567,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":696.313631712,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stdout","time":696.313636893,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313640366,"data":"  File \"/kaggle/working/job/src/diffusion/model.py\", line 179, in forward\n"}
+,{"stream_name":"stdout","time":696.313643858,"data":"    h = block(h, t_emb)\n"}
+,{"stream_name":"stdout","time":696.313647018,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":696.313650516,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313653988,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":696.313657062,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stdout","time":696.3136605,"data":"    return inner()\n"}
+,{"stream_name":"stdout","time":696.313683639,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stdout","time":696.313687424,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313690886,"data":"  File \"/kaggle/working/job/src/diffusion/model.py\", line 38, in forward\n"}
+,{"stream_name":"stdout","time":696.313694056,"data":"    h = F.silu(self.norm1(x))\n"}
+,{"stream_name":"stdout","time":696.313697274,"data":"               ~~~~~~~~~~^^^\n"}
+,{"stream_name":"stdout","time":696.313700277,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":696.313703746,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313706806,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":696.313710321,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stdout","time":696.313713825,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":696.313717109,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/normalization.py\", line 327, in forward\n"}
+,{"stream_name":"stdout","time":696.313720586,"data":"    return F.group_norm(input, self.num_groups, self.weight, self.bias, self.eps)\n"}
+,{"stream_name":"stdout","time":696.31372374,"data":"           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":696.313727221,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 2990, in group_norm\n"}
+,{"stream_name":"stdout","time":696.313730753,"data":"    return torch.group_norm(\n"}
+,{"stream_name":"stdout","time":696.313733935,"data":"           ~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stdout","time":696.313737432,"data":"        input, num_groups, weight, bias, eps, torch.backends.cudnn.enabled\n"}
+,{"stream_name":"stdout","time":696.313741081,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":696.313767402,"data":"    )\n"}
+,{"stream_name":"stdout","time":696.31377133,"data":"    ^\n"}
+,{"stream_name":"stdout","time":696.313778856,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.69 GiB. GPU 0 has a total capacity of 14.56 GiB of which 2.81 GiB is free. Including non-PyTorch memory, this process has 11.75 GiB memory in use. Of the allocated memory 10.22 GiB is allocated by PyTorch, and 1.38 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":703.454592077,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":703.454615074,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":703.720750806,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":703.720774548,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":704.580507429,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":705.577179057,"data":"[NbConvertApp] Writing 412837 bytes to __results__.html\n"}
+]

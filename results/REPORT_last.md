@@ -1,8 +1,3 @@
-Koşu: `20261203-214756-agent-video-v7`, durum: `complete`, süre: 36.5 dk
+Koşu: `20261203-222533-agent-video-real-a`, durum: `error`, süre: 12.3 dk
 
-# Son koşu
-
-| koşu | kol | FD (R9) | FD (cetvel) | sınıf doğr. (cetvel) | keskinlik |
-|---|---|---|---|---|---|
-
-FD düşük = daha iyi. Rakamlar metrics.json dosyalarından olduğu gibi alınmıştır.
+Bu koşuda metrics.json yok (hata ya da erken durma).
