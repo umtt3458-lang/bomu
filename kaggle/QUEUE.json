@@ -36,8 +36,9 @@
   },
   {
    "request": "RUN_VIDEO_V2.json",
-   "status": "pending",
-   "note": "kota"
+   "status": "running",
+   "note": "kota",
+   "account": 2
   },
   {
    "request": "RUN_VIDEO_V6.json",
