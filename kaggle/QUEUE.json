@@ -58,7 +58,7 @@
   },
   {
    "request": "RUN_VIDEO_V7.json",
-   "status": "running",
+   "status": "done",
    "after": [
     "RUN_PD12M_PROBE.json"
    ],
