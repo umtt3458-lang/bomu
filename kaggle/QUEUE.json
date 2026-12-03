@@ -72,7 +72,8 @@
   },
   {
    "request": "RUN_VIDEO_S64.json",
-   "status": "pending"
+   "status": "running",
+   "account": 2
   },
   {
    "request": "RUN_VIDEO_REAL_A.json",
