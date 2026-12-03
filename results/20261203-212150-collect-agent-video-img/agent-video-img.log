@@ -1,0 +1,32 @@
+[{"stream_name":"stdout","time":17.353488865,"data":"gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.1619902402162552, 'visible_frac': 1.0, 'mean_speed': 1.7653720784001052}\n"}
+,{"stream_name":"stdout","time":134.348802039,"data":"adım 500 kayıp 0.1181 dk 1.9\n"}
+,{"stream_name":"stdout","time":271.78929946,"data":"/kaggle/working/job/experiments/video_toy.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stdout","time":271.789342661,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stdout","time":271.789363528,"data":"  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))\n"}
+,{"stream_name":"stdout","time":272.18476448,"data":"DEĞERLENDİRME {'direction_acc': 0.1171875, 'jerk': 1.6536781787872314, 'visible_frac': 1.0, 'mean_speed': 0.3010817497270182, 'step': 961, 'train_minutes': 3.7532773931821186, 'loss': 0.11288472265005112, 'image_phase': True}\n"}
+,{"stream_name":"stdout","time":281.528530874,"data":"adım 1000 kayıp 0.1057 dk 3.9\n"}
+,{"stream_name":"stdout","time":401.612644878,"data":"adım 1500 kayıp 0.1057 dk 5.9\n"}
+,{"stream_name":"stdout","time":526.66882796,"data":"DEĞERLENDİRME {'direction_acc': 0.15625, 'jerk': 1.7984650135040283, 'visible_frac': 1.0, 'mean_speed': 0.3224401329207467, 'step': 1898, 'train_minutes': 7.501284925142924, 'loss': 0.09733489155769348, 'image_phase': True}\n"}
+,{"stream_name":"stdout","time":551.113558249,"data":"adım 2000 kayıp 0.0957 dk 7.9\n"}
+,{"stream_name":"stdout","time":671.269790084,"data":"adım 2500 kayıp 0.0977 dk 9.9\n"}
+,{"stream_name":"stdout","time":781.306911044,"data":"DEĞERLENDİRME {'direction_acc': 0.140625, 'jerk': 1.8245071172714233, 'visible_frac': 1.0, 'mean_speed': 0.3433784127118997, 'step': 2835, 'train_minutes': 11.250890703996022, 'loss': 0.09256064891815186, 'image_phase': True}\n"}
+,{"stream_name":"stdout","time":820.844682181,"data":"adım 3000 kayıp 0.0995 dk 11.9\n"}
+,{"stream_name":"stdout","time":940.719959441,"data":"adım 3500 kayıp 0.1010 dk 13.9\n"}
+,{"stream_name":"stdout","time":1035.973150266,"data":"DEĞERLENDİRME {'direction_acc': 0.1484375, 'jerk': 1.8159992694854736, 'visible_frac': 1.0, 'mean_speed': 0.3560962448209466, 'step': 3774, 'train_minutes': 15.00220984617869, 'loss': 0.09241630882024765, 'image_phase': True}\n"}
+,{"stream_name":"stdout","time":1035.993289602,"data":"{\n"}
+,{"stream_name":"stdout","time":1035.993313802,"data":" \"direction_acc\": 0.1484375,\n"}
+,{"stream_name":"stdout","time":1035.993319146,"data":" \"jerk\": 1.8159992694854736,\n"}
+,{"stream_name":"stdout","time":1035.993323857,"data":" \"visible_frac\": 1.0,\n"}
+,{"stream_name":"stdout","time":1035.993328613,"data":" \"mean_speed\": 0.3560962448209466,\n"}
+,{"stream_name":"stdout","time":1035.993333603,"data":" \"step\": 3774,\n"}
+,{"stream_name":"stdout","time":1035.993338253,"data":" \"train_minutes\": 15.00220984617869,\n"}
+,{"stream_name":"stdout","time":1035.993342816,"data":" \"loss\": 0.09241630882024765,\n"}
+,{"stream_name":"stdout","time":1035.993347218,"data":" \"image_phase\": true\n"}
+,{"stream_name":"stdout","time":1035.993351676,"data":"}\n"}
+,{"stream_name":"stderr","time":1043.569611838,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1043.569651664,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1043.855181192,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1043.855222789,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1044.794681246,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1045.845714781,"data":"[NbConvertApp] Writing 408757 bytes to __results__.html\n"}
+]
