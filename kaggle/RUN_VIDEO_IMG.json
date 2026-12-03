@@ -1,0 +1,40 @@
+{
+ "script": "experiments/video_toy.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/video_img",
+  "--train-min",
+  "15",
+  "--evals",
+  "4",
+  "--attn",
+  "none",
+  "--tconv",
+  "--bg",
+  "smooth",
+  "--image-frac",
+  "1.0"
+ ],
+ "gpu": true,
+ "internet": false,
+ "timeout_minutes": 25,
+ "extra_files": [
+  "src/diffusion/__init__.py",
+  "src/diffusion/fewstep.py",
+  "src/diffusion/flow.py",
+  "src/diffusion/memory.py",
+  "src/diffusion/model.py",
+  "src/diffusion/quant.py",
+  "src/diffusion/train_utils.py",
+  "src/understand/__init__.py",
+  "src/understand/common.py",
+  "src/understand/features_math.py",
+  "src/understand/patch_dict.py",
+  "src/understand/probe.py",
+  "src/video/__init__.py",
+  "src/video/model.py",
+  "src/video/synth.py"
+ ],
+ "slug": "agent-video-img",
+ "note": "S1 asama A: yalniz tek kare (goruntu) egitimi, g\u00f6vde ckpt uretir"
+}

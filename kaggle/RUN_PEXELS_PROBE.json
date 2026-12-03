@@ -1,0 +1,15 @@
+{
+ "script": "experiments/pexels_probe.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/pexels_probe",
+  "--n",
+  "2000"
+ ],
+ "gpu": false,
+ "internet": true,
+ "timeout_minutes": 60,
+ "extra_files": [],
+ "slug": "agent-pexels-probe",
+ "note": "Pexels-400k deneme cekimi (video URL, hiz, hata orani, ornek klipler); lisans: Pexels License, sadece arastirma"
+}

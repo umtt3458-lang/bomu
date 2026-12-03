@@ -5,7 +5,7 @@
   jobqueue.py finish --request X --label ok|quota|timeout|code_error|retry|... [--metrics dosya.json]
   jobqueue.py add RUN_X.json [--goal-metric fd_r9 --goal-max 45]
   jobqueue.py record --run-id ID --minutes M     GPU süresini deftere yazar
-  jobqueue.py resume | status
+  jobqueue.py resume | status | calibrate --left-hours X
 
 Kota defteri kendi kaydımızdır (Kaggle'dan kalan süre okunamıyor); haftalık sınır QUEUE.json'daki
 weekly_cap_hours değeridir ve son 7 günün toplamıyla karşılaştırılır. Bir kayıt eksikse kota fazla görünür.
@@ -52,6 +52,18 @@ def record(minutes, run_id, path=LEDGER, at=None):
     led.append({"run_id": run_id, "ts": (at or now()).isoformat(), "hours": round(minutes / 60, 2)})
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(led, indent=1) + "\n", encoding="utf-8")
+    return led
+
+
+def calibrate(left_hours, cap, path=LEDGER, at=None):
+    """Defter gerçek kalan kotayla uyuşmuyorsa düzeltme kaydı ekler: sonrasında kullanılan = cap - left."""
+    led = load_ledger(path)
+    delta = round(cap - left_hours - used_hours(led, at), 2)
+    if delta:
+        t = at or now()
+        led.append({"run_id": f"kalibre-{t:%Y%m%d-%H%M%S}", "ts": t.isoformat(), "hours": delta, "kalibre": True})
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(json.dumps(led, indent=1) + "\n", encoding="utf-8")
     return led
 
 
@@ -138,7 +150,7 @@ def add(q, request, goal=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("cmd", choices=["start", "finish", "add", "record", "resume", "status"])
+    ap.add_argument("cmd", choices=["start", "finish", "add", "record", "resume", "status", "calibrate"])
     ap.add_argument("request", nargs="?", default="")
     ap.add_argument("--request", dest="req2", default="")
     ap.add_argument("--running", type=int, default=0)
@@ -146,6 +158,7 @@ def main(argv=None):
     ap.add_argument("--metrics", default="")
     ap.add_argument("--run-id", default="")
     ap.add_argument("--minutes", type=float, default=0)
+    ap.add_argument("--left-hours", type=float, default=0.0, help="calibrate: Kaggle'da gerçek kalan GPU saati")
     ap.add_argument("--goal-metric", default="")
     ap.add_argument("--goal-max", type=float, default=None)
     ap.add_argument("--goal-min", type=float, default=None)
@@ -164,11 +177,16 @@ def main(argv=None):
     if a.cmd == "finish":
         m = json.loads(Path(a.metrics).read_text(encoding="utf-8")) if a.metrics and Path(a.metrics).exists() else None
         print(finish(q, req, a.label, m) or "kuyrukta yok")
+        if a.label == "quota":                 # Kaggle kota hatası verdi: defter fazla iyimserdi, kalan 0 kabul edilir
+            calibrate(0.0, q["weekly_cap_hours"])
     elif a.cmd == "add":
         goal = None
         if a.goal_metric:
             goal = {"metric": a.goal_metric, **({"max": a.goal_max} if a.goal_max is not None else {"min": a.goal_min})}
         print(add(q, req, goal) or "zaten kuyrukta")
+    elif a.cmd == "calibrate":
+        calibrate(a.left_hours, q["weekly_cap_hours"])
+        print(f"defter düzeltildi: kalan {a.left_hours:g} sa")
     elif a.cmd == "resume":
         q["paused"] = False
         for it in q["items"]:

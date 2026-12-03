@@ -20,3 +20,10 @@ zamana genişletip, gerçek videoya geçmeden önce her katmanı ucuz ve ölçü
 - Tek nesne, sabit hız, siyah zemin: gerçek videonun zorluğunu (arka plan, çoklu nesne, kamera) temsil etmez.
 - Zamansal dikkat yalnız darboğazda; yüksek çözünürlükte hareket ayrıntısı için yetersiz olabilir. S1'de ölçülecek.
 - FVD gibi gerçek video metrikleri yok; S1'de eklenecek.
+
+## S1 (görüntü gövdesinden video): kurulum
+- `--init-from ckpt_ema_fp16.pt`: görüntü modeli gövdesini (`spatial.*`) VideoUNet'e yükler; zamansal katmanlar sıfır başlatılı kalır.
+- `--freeze-body F`: bütçenin ilk F oranında gövde dondurulur, yalnız zamansal katmanlar öğrenir.
+- Sıra: `RUN_VIDEO_IMG` (aşama A, yalnız tek kare) bittikten SONRA `RUN_VIDEO_INIT` (aşama B, `inputs: agent-video-img`); kıyas tabanı `RUN_VIDEO_BASE`. INIT, IMG ile aynı anda başlatılmamalı (ckpt bulunamaz, koşu hata verir).
+- Gerçek veri: `experiments/pexels_probe.py` (Pexels-400k metadata + video URL, Pexels License, CC0 değil). Probe hız/hata oranını ölçer; eğitim yükleyicisi probe sonucuna göre yazılır.
+- Kota: `jobqueue.py calibrate --left-hours X` defteri Kaggle'daki gerçek kalan saate çeker; kota hatası alan koşu defteri otomatik "kalan 0"a çeker.

@@ -133,3 +133,12 @@ def test_sweep_expands(tmp_path):
     assert len(out) == 2 and out[0][1]["args"] == ["--a", "2", "--b", "9"] and out[1][1]["slug"] == "agent-sw-cfg-1"
     with pytest.raises(SystemExit):
         make_sweep.expand({"base": "BASE.json", "name": "x", "grid": {"--a": list(range(13))}}, root=tmp_path)
+
+
+def test_calibrate_zeroes_budget_after_quota_error(tmp_path):
+    led = tmp_path / "l.json"
+    jq.record(60, "a", led)
+    jq.calibrate(0.0, 30, led)
+    assert abs(jq.used_hours(jq.load_ledger(led)) - 30) < 0.01
+    jq.calibrate(10.0, 30, led)                      # kullanıcı gerçek kalanı bildirir
+    assert abs(jq.used_hours(jq.load_ledger(led)) - 20) < 0.01

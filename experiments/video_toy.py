@@ -24,7 +24,7 @@ from src.diffusion.memory import EMA, autocast_ctx  # noqa: E402
 from src.diffusion.model import count_params  # noqa: E402
 from src.diffusion.train_utils import cosine_warmup_lr  # noqa: E402
 from src.understand.common import get_device, set_seed  # noqa: E402
-from src.video.model import NULL, VideoCFG, VideoUNet  # noqa: E402
+from src.video.model import NULL, VideoCFG, VideoUNet, load_body  # noqa: E402
 from src.video.synth import N_DIRS, load_photos, make_clips, motion_metrics  # noqa: E402
 
 
@@ -36,6 +36,8 @@ def parse_args(argv=None):
     ap.add_argument("--image-frac", type=float, default=0.0, help="bütçenin bu oranında önce tek kare (görüntü) ön eğitimi")
     ap.add_argument("--bg", choices=["black", "smooth", "photo"], default="black")
     ap.add_argument("--photo-dir", default="/kaggle/input", help="pd12m_*.npy aranacak klasör (bg=photo)")
+    ap.add_argument("--init-from", default="", help="görüntü modeli ckpt'si (dosya adı; /kaggle/input altında da aranır)")
+    ap.add_argument("--freeze-body", type=float, default=0.0, help="bütçenin bu oranında gövde dondurulur, yalnız zamansal katmanlar eğitilir")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--size", type=int, default=32)
     ap.add_argument("--batch", type=int, default=32)
@@ -58,6 +60,12 @@ def save_strips(videos, path, rows=8):
     g = v.permute(0, 3, 1, 4, 2).reshape(R * H, T * W, C)
     arr = (g * 255).byte().numpy()
     Image.fromarray(arr).resize((arr.shape[1] * 2, arr.shape[0] * 2), Image.NEAREST).save(path)
+
+
+def _find(fname, out):
+    """Çıktı klasöründe, sonra /kaggle/input altında (önceki kernel bağlıysa) dosya ara."""
+    cands = [Path(out) / fname] + list(Path("/kaggle/input").glob(f"**/{fname}"))
+    return next((c for c in cands if c.is_file()), None)
 
 
 def save_gif(videos, path, n=4):
@@ -92,6 +100,17 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     model = VideoUNet(base=a.base, attn=a.attn, tconv=a.tconv).to(dev)
     ev = VideoUNet(base=a.base, attn=a.attn, tconv=a.tconv).to(dev).eval()
+    init_info = None
+    if a.init_from:
+        src = Path(a.init_from) if Path(a.init_from).is_file() else _find(Path(a.init_from).name, out)
+        if src is None:
+            raise SystemExit(f"--init-from bulunamadı: {a.init_from}")
+        loaded, total = load_body(model, torch.load(src, map_location="cpu", weights_only=True))
+        if loaded < 0.9 * total:
+            raise SystemExit(f"gövde ağırlıkları uyuşmuyor: {loaded}/{total}")
+        ev.load_state_dict(model.state_dict())
+        init_info = {"from": str(src), "loaded": loaded, "total": total}
+        print("gövde yüklendi:", init_info, flush=True)
     ema = EMA(model, decay=0.999)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
     scaler = torch.amp.GradScaler("cuda", enabled=dev.type == "cuda")
@@ -101,7 +120,7 @@ def main(argv=None):
     gt, gd, _ = make_clips(a.n_eval, a.frames, a.size, torch.Generator(device=dev).manual_seed(99), dev, kind, eval_bg)
     eval_dirs = torch.arange(a.n_eval) % N_DIRS
     real = motion_metrics(gt, gd)
-    m = {"params": count_params(model), "config": dict(vars(a)), "real_clips": real, "curve": []}
+    m = {"params": count_params(model), "config": dict(vars(a)), "real_clips": real, "init": init_info, "curve": []}
     print("gerçek klipler:", real, flush=True)
     t_all, budget = time.time(), a.train_min * 60
     marks = [budget * (i + 1) / a.evals for i in range(a.evals)]
@@ -109,6 +128,9 @@ def main(argv=None):
     loss = torch.zeros(())
     while marks:
         model.train()
+        frozen = (trained + time.time() - tick) < a.freeze_body * budget
+        for p_ in model.spatial.parameters():
+            p_.requires_grad_(not frozen)
         img_phase = (trained + time.time() - tick) < a.image_frac * budget
         if img_phase:   # görüntü ön eğitimi: tek kare klipler, koşulsuz (yön tek karede bilinemez)
             x1, d, _ = make_clips(a.batch * a.frames, 1, a.size, g, dev, kind, train_bg)

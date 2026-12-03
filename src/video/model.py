@@ -113,3 +113,17 @@ class VideoCFG(nn.Module):
         both = self.model(torch.cat([x, x]), torch.cat([t, t]), torch.cat([c, torch.full_like(c, NULL)]))
         cond, uncond = both.chunk(2)
         return uncond + self.w * (cond - uncond)
+
+
+def load_body(net, blob, prefix="spatial."):
+    """Görüntü modelinin (TinyUNet) ağırlıklarını VideoUNet'in kare-başı gövdesine yükler.
+
+    blob: durum sözlüğü. "spatial." önekli (video ckpt) ya da öneksiz (düz TinyUNet) anahtarlar kabul edilir.
+    Yalnız adı VE şekli uyan ağırlıklar yüklenir; (yüklenen, toplam gövde parametresi sayısı) döner.
+    Zamansal katmanlar dokunulmadan, yani sıfır başlatılı kalır.
+    """
+    own = net.spatial.state_dict()
+    src = {(k[len(prefix):] if k.startswith(prefix) else k): v for k, v in blob.items() if not k.startswith("temporal.")}
+    ok = {k: v.to(own[k].dtype) for k, v in src.items() if k in own and own[k].shape == v.shape}
+    net.spatial.load_state_dict(ok, strict=False)
+    return len(ok), len(own)

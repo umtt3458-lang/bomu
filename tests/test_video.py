@@ -79,3 +79,29 @@ def test_smoke(tmp_path, extra):
     assert (tmp_path / "strips_eval2.png").is_file() and (tmp_path / "samples_eval1.gif").is_file()
     if extra:
         assert m["curve"][0]["image_phase"] is True and m["curve"][1]["image_phase"] is False
+
+
+def test_load_body_copies_image_weights_and_keeps_temporal_zero():
+    from src.video.model import load_body
+    torch.manual_seed(0)
+    a = VideoUNet(base=16, attn="none", tconv=True)
+    b = VideoUNet(base=16, attn="none", tconv=True)
+    n, tot = load_body(b, a.state_dict())                      # video ckpt (spatial. önekli)
+    assert n == tot and all(torch.equal(p, q) for p, q in zip(a.spatial.parameters(), b.spatial.parameters()))
+    c = VideoUNet(base=16, attn="none", tconv=True)
+    assert load_body(c, a.spatial.state_dict())[0] == tot       # düz TinyUNet durum sözlüğü
+    x, t, k = torch.randn(1, 3, 3, 16, 16), torch.rand(1), torch.tensor([1])
+    assert (b.eval()(x, t, k) - a.eval()(x, t, k)).abs().max() < 1e-6   # zamansal katman sıfır: çıktı aynı
+    d = VideoUNet(base=24, attn="none", tconv=True)
+    assert load_body(d, a.state_dict())[0] == 0                 # şekil uyuşmazsa hiçbiri yüklenmez
+
+
+def test_init_from_and_freeze_body(tmp_path):
+    a_dir, b_dir = tmp_path / "a", tmp_path / "b"
+    assert main(["--smoke", "--attn", "none", "--tconv", "--image-frac", "1.0", "--out", str(a_dir)]) == 0
+    ck = a_dir / "ckpt_ema_fp16.pt"
+    assert ck.is_file()
+    assert main(["--smoke", "--attn", "none", "--tconv", "--init-from", str(ck), "--freeze-body", "0.5",
+                 "--out", str(b_dir)]) == 0
+    m = json.loads((b_dir / "metrics.json").read_text(encoding="utf-8"))
+    assert m["init"]["loaded"] == m["init"]["total"] > 0
