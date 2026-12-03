@@ -66,10 +66,11 @@
   },
   {
    "request": "RUN_VIDEO_INIT.json",
-   "status": "pending",
+   "status": "running",
    "after": [
     "RUN_VIDEO_IMG.json"
-   ]
+   ],
+   "account": 3
   },
   {
    "request": "RUN_VIDEO_S64.json",
