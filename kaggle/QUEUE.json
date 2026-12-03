@@ -4,6 +4,10 @@
  "paused": false,
  "items": [
   {
+   "request": "RUN_PEXELS_A.json",
+   "status": "pending"
+  },
+  {
    "request": "RUN_PD12M_PROBE.json",
    "status": "pending"
   },
@@ -66,6 +70,13 @@
   {
    "request": "RUN_VIDEO_S64.json",
    "status": "pending"
+  },
+  {
+   "request": "RUN_VIDEO_REAL_A.json",
+   "status": "pending",
+   "after": [
+    "RUN_PEXELS_A.json"
+   ]
   }
  ],
  "accounts": [
