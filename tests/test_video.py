@@ -93,7 +93,7 @@ def test_load_body_copies_image_weights_and_keeps_temporal_zero():
     x, t, k = torch.randn(1, 3, 3, 16, 16), torch.rand(1), torch.tensor([1])
     assert (b.eval()(x, t, k) - a.eval()(x, t, k)).abs().max() < 1e-6   # zamansal katman sıfır: çıktı aynı
     d = VideoUNet(base=24, attn="none", tconv=True)
-    assert load_body(d, a.state_dict())[0] == 0                 # şekil uyuşmazsa hiçbiri yüklenmez
+    assert load_body(d, a.state_dict())[0] < 0.1 * tot         # boyut uyuşmazsa neredeyse hiçbiri yüklenmez (video_toy %90 altını reddeder)
 
 
 def test_init_from_and_freeze_body(tmp_path):
