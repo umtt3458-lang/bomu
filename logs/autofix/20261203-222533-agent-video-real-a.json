@@ -1,0 +1,16 @@
+{
+ "run_id": "20261203-222533-agent-video-real-a",
+ "diagnosis": "The OOM occurs because VideoCFG.forward concatenates the inputs (x, t, c) to run conditional and unconditional passes in a single forward call, doubling the batch size and memory usage. This leads to CUDA out‑of‑memory when the model processes large tensors. The fix is to run the model twice with the original inputs and the unconditional conditioning separately, avoiding the concatenation.",
+ "edits": [
+  {
+   "path": "src/video/model.py",
+   "old": "    def forward(self, x, t, c):\n        both = self.model(torch.cat([x, x]), torch.cat([t, t]), torch.cat([c, torch.full_like(c, NULL)]))\n        cond, uncond = both.chunk(2)\n        return uncond + self.w * (cond - uncond)",
+   "new": "    def forward(self, x, t, c):\n        # Run conditional and unconditional passes separately to avoid duplicating tensors and blowing up memory.\n        cond = self.model(x, t, c)\n        uncond = self.model(x, t, torch.full_like(c, NULL))\n        return uncond + self.w * (cond - uncond)"
+  }
+ ],
+ "paths": [
+  "src/diffusion/model.py",
+  "src/video/model.py"
+ ],
+ "model": "openai/gpt-oss-120b"
+}

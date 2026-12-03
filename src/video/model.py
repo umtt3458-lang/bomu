@@ -110,8 +110,9 @@ class VideoCFG(nn.Module):
         self.model, self.w = model, w
 
     def forward(self, x, t, c):
-        both = self.model(torch.cat([x, x]), torch.cat([t, t]), torch.cat([c, torch.full_like(c, NULL)]))
-        cond, uncond = both.chunk(2)
+        # Run conditional and unconditional passes separately to avoid duplicating tensors and blowing up memory.
+        cond = self.model(x, t, c)
+        uncond = self.model(x, t, torch.full_like(c, NULL))
         return uncond + self.w * (cond - uncond)
 
 
