@@ -48,8 +48,9 @@
   },
   {
    "request": "RUN_VIDEO_V7.json",
-   "status": "running",
-   "account": 2
+   "status": "failed",
+   "account": 2,
+   "note": "other"
   },
   {
    "request": "RUN_VIDEO_INIT.json",
