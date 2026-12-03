@@ -60,8 +60,9 @@
   },
   {
    "request": "RUN_VIDEO_S64.json",
-   "status": "running",
-   "account": 3
+   "status": "failed",
+   "account": 3,
+   "note": "push_failed"
   }
  ],
  "accounts": [
