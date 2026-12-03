@@ -1,0 +1,23 @@
+gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.06615828722715378, 'visible_frac': 1.0, 'mean_speed': 1.7424030872061849}
+adım 500 kayıp 0.0468 dk 4.9
+/kaggle/working/job/experiments/video_toy.py:190: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))
+DEĞERLENDİRME {'direction_acc': 0.1171875, 'jerk': 2.4067771434783936, 'visible_frac': 1.0, 'mean_speed': 0.6295256781813805, 'step': 558, 'train_minutes': 5.500659771760305, 'loss': 0.05835958942770958, 'image_phase': True}
+adım 1000 kayıp 0.0455 dk 9.2
+DEĞERLENDİRME {'direction_acc': 0.9140625, 'jerk': 0.44662413001060486, 'visible_frac': 1.0, 'mean_speed': 1.9750402010977268, 'step': 1229, 'train_minutes': 11.006116044521331, 'loss': 0.02238798700273037, 'image_phase': False}
+adım 1500 kayıp 0.0191 dk 13.1
+DEĞERLENDİRME {'direction_acc': 1.0, 'jerk': 0.26489686965942383, 'visible_frac': 0.9977679252624512, 'mean_speed': 1.8799165049567819, 'step': 1927, 'train_minutes': 16.50027061700821, 'loss': 0.019498232752084732, 'image_phase': False}
+adım 2000 kayıp 0.0282 dk 17.1
+adım 2500 kayıp 0.0259 dk 21.0
+DEĞERLENDİRME {'direction_acc': 1.0, 'jerk': 0.20526790618896484, 'visible_frac': 1.0, 'mean_speed': 1.8992748893797398, 'step': 2626, 'train_minutes': 22.002212981383007, 'loss': 0.016271326690912247, 'image_phase': False}
+{
+ "direction_acc": 1.0,
+ "jerk": 0.20526790618896484,
+ "visible_frac": 1.0,
+ "mean_speed": 1.8992748893797398,
+ "step": 2626,
+ "train_minutes": 22.002212981383007,
+ "loss": 0.016271326690912247,
+ "image_phase": false
+}

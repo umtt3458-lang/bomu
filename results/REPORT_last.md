@@ -1,4 +1,4 @@
-Koşu: `20261203-212737-agent-pd12m-probe`, durum: `complete`, süre: 19.3 dk
+Koşu: `20261203-212740-agent-video-v6`, durum: `complete`, süre: 27.5 dk
 
 # Son koşu
 
