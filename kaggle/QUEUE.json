@@ -5,11 +5,13 @@
  "items": [
   {
    "request": "RUN_PEXELS_A.json",
-   "status": "pending"
+   "status": "running",
+   "account": 3
   },
   {
    "request": "RUN_PD12M_PROBE.json",
-   "status": "pending"
+   "status": "running",
+   "account": 3
   },
   {
    "request": "RUN_VIDEO_V0.json",
@@ -51,7 +53,8 @@
   },
   {
    "request": "RUN_VIDEO_V6.json",
-   "status": "pending"
+   "status": "running",
+   "account": 2
   },
   {
    "request": "RUN_VIDEO_V7.json",
