@@ -25,7 +25,7 @@
   },
   {
    "request": "RUN_VIDEO_IMG.json",
-   "status": "pending"
+   "status": "running"
   },
   {
    "request": "RUN_VIDEO_BASE.json",
