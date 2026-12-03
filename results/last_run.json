@@ -1,10 +1,10 @@
 {
-  "run_id": "20261203-203207-agent-video-img",
-  "kernel": "agent-video-img",
-  "script": "experiments/video_toy.py",
-  "gpu": true,
-  "status": "push_failed",
-  "output_dir": "results/20261203-203207-agent-video-img",
-  "note": "Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.",
-  "duration_min": 0.0
+  "run_id": "20261203-203133-agent-pexels-probe",
+  "kernel": "agent-pexels-probe",
+  "script": "experiments/pexels_probe.py",
+  "gpu": false,
+  "status": "complete",
+  "output_dir": "results/20261203-203133-agent-pexels-probe",
+  "note": " | 50MB üstü silindi: pexels_1348.npy",
+  "duration_min": 39.5
 }

@@ -1,0 +1,19 @@
+{
+ "commit": "54686c8fa0a6",
+ "request": "RUN_PEXELS_PROBE.json",
+ "slug": "agent-pexels-probe",
+ "script": "experiments/pexels_probe.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/pexels_probe",
+  "--n",
+  "2000"
+ ],
+ "inputs": [],
+ "python": "3.13.18",
+ "started_utc": "2026-12-03T20:31:39Z",
+ "files": {
+  "experiments/pexels_probe.py": "914258ead35bd2f2"
+ },
+ "torch": "2.11.0+cpu"
+}
