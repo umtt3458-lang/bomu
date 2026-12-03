@@ -25,12 +25,14 @@
   },
   {
    "request": "RUN_VIDEO_IMG.json",
-   "status": "pending",
-   "note": "kota"
+   "status": "running",
+   "note": "kota",
+   "account": 3
   },
   {
    "request": "RUN_VIDEO_BASE.json",
-   "status": "pending"
+   "status": "running",
+   "account": 3
   },
   {
    "request": "RUN_VIDEO_V2.json",
