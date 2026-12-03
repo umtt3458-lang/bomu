@@ -1,3 +1,3 @@
-Koşu: `20261202-213500-agent-video-v5`, durum: `complete`, süre: 39.6 dk
+Koşu: `20261203-111241-agent-video-v6`, durum: `push_failed`, süre: 0.0 dk
 
 Bu koşuda metrics.json yok (hata ya da erken durma).
