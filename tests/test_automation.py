@@ -158,3 +158,26 @@ def test_two_accounts_split_quota_and_pause_independently(tmp_path):
     assert q["paused"] is True
     led = jq.record(30, "r1", tmp_path / "l.json", at=NOW, account=2)
     assert jq.used_hours(led, NOW, account=2) == 0.5 and jq.used_hours(led, NOW, account=1) == 0
+
+
+def test_after_waits_and_pins_account(tmp_path):
+    (tmp_path / "kaggle").mkdir()
+    for n in ("A", "B"):
+        (tmp_path / "kaggle" / f"{n}.json").write_text('{"timeout_minutes": 30}')
+    q = {"weekly_cap_hours": 30, "slots": 4, "paused": False, "accounts": [3, 2], "paused_accounts": [],
+         "items": [{"request": "A.json", "status": "pending"}, {"request": "B.json", "status": "pending", "after": ["A.json"]}]}
+    names, _ = jq.pick(q, [], 0, root=tmp_path, at=NOW)
+    assert names == ["A.json"] and q["items"][0]["account"] == 3
+    jq.finish(q, "A.json", "ok")
+    names, _ = jq.pick(q, [], 0, root=tmp_path, at=NOW)
+    assert names == ["B.json"] and q["items"][1]["account"] == 3                # önkoşulla aynı hesap
+
+
+def test_per_account_slot_limit(tmp_path):
+    (tmp_path / "kaggle").mkdir()
+    for n in "ABC":
+        (tmp_path / "kaggle" / f"{n}.json").write_text('{"timeout_minutes": 30}')
+    q = {"weekly_cap_hours": 30, "slots": 4, "paused": False, "accounts": [3, 2], "paused_accounts": [],
+         "items": [{"request": f"{n}.json", "status": "pending"} for n in "ABC"]}
+    jq.pick(q, [], 0, root=tmp_path, at=NOW)
+    assert [i["account"] for i in q["items"]] == [3, 3, 2]                     # hesap başına en çok 2 eşzamanlı oturum

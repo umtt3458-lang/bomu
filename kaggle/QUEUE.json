@@ -1,6 +1,6 @@
 {
  "weekly_cap_hours": 30,
- "slots": 3,
+ "slots": 4,
  "paused": false,
  "items": [
   {
@@ -47,11 +47,23 @@
   {
    "request": "RUN_VIDEO_V7.json",
    "status": "pending"
+  },
+  {
+   "request": "RUN_VIDEO_INIT.json",
+   "status": "pending",
+   "after": [
+    "RUN_VIDEO_IMG.json"
+   ]
+  },
+  {
+   "request": "RUN_VIDEO_S64.json",
+   "status": "pending"
   }
  ],
  "accounts": [
-  1,
-  3
+  3,
+  2,
+  1
  ],
  "paused_accounts": [
   1

@@ -106,17 +106,25 @@ def pick(q, ledger, running, root=ROOT, at=None):
     budget = {a: cap - used_hours(ledger, at, account=a) - sum(
         timeout_hours(i["request"], root) for i in q["items"] if i["status"] in HOLD and i.get("account", 1) == a)
         for a in live}
+    per = q.get("slots_per_account", 2)
+    busy = {a: sum(1 for i in q["items"] if i["status"] in HOLD and i.get("account", 1) == a) for a in live}
+    done = {i["request"] for i in q["items"] if i["status"] == "done"}
     chosen, why = [], ""
     for it in q["items"]:
         if it["status"] != "pending" or len(chosen) >= free:
             continue
+        if not set(it.get("after", [])) <= done:      # önkoşul işler (ör. önceki kernel'in çıktısı) bitmeden başlamaz
+            continue
         h = timeout_hours(it["request"], root)
-        acc = next((a for a in live if budget[a] >= h), None)
+        pin = next((i.get("account") for i in q["items"] if i["request"] in it.get("after", []) and i.get("account")), None)
+        cands = [pin] if pin in live else ([] if pin else live)   # önkoşulun hesabı: çıktısı yalnız o hesapta görünür
+        acc = next((a for a in cands if budget[a] >= h and busy[a] < per), None)
         if acc is None:
             best = max(budget.values())
             why = f"kota yetmiyor ({it['request']} için {h:.1f} sa gerekli, en çok {max(best, 0):.1f} sa kaldı)"
             break
         budget[acc] -= h
+        busy[acc] += 1
         it["status"] = "running"
         it["account"] = acc
         chosen.append(it["request"])
@@ -163,12 +171,14 @@ def finish(q, request, label, metrics=None):
     return None
 
 
-def add(q, request, goal=None):
+def add(q, request, goal=None, after=None):
     if any(i["request"] == request and i["status"] in ("pending",) + HOLD for i in q["items"]):
         return None
     it = {"request": request, "status": "pending"}
     if goal:
         it["goal"] = goal
+    if after:
+        it["after"] = after
     q["items"].append(it)
     return it
 
@@ -185,6 +195,7 @@ def main(argv=None):
     ap.add_argument("--minutes", type=float, default=0)
     ap.add_argument("--left-hours", type=float, default=0.0, help="calibrate: Kaggle'da gerçek kalan GPU saati")
     ap.add_argument("--account", type=int, default=0, help="Kaggle hesap numarası (secrets ..._<n>); 0 = hepsi/varsayılan")
+    ap.add_argument("--after", default="", help="add: virgülle ayrılmış önkoşul istekleri (hesap ve çıktı aynı olur)")
     ap.add_argument("--goal-metric", default="")
     ap.add_argument("--goal-max", type=float, default=None)
     ap.add_argument("--goal-min", type=float, default=None)
@@ -211,7 +222,7 @@ def main(argv=None):
         goal = None
         if a.goal_metric:
             goal = {"metric": a.goal_metric, **({"max": a.goal_max} if a.goal_max is not None else {"min": a.goal_min})}
-        print(add(q, req, goal) or "zaten kuyrukta")
+        print(add(q, req, goal, [x for x in a.after.split(",") if x]) or "zaten kuyrukta")
     elif a.cmd == "calibrate":
         calibrate(a.left_hours, q["weekly_cap_hours"], account=a.account or 1)
         print(f"defter düzeltildi: hesap {a.account or 1}, kalan {a.left_hours:g} sa")
