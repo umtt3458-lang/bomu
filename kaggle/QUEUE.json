@@ -1,7 +1,7 @@
 {
  "weekly_cap_hours": 30,
  "slots": 2,
- "paused": true,
+ "paused": false,
  "items": [
   {
    "request": "RUN_VIDEO_V0.json",
@@ -10,11 +10,6 @@
   {
    "request": "RUN_VIDEO_V1.json",
    "status": "done"
-  },
-  {
-   "request": "RUN_VIDEO_V2.json",
-   "status": "paused_quota",
-   "note": "kota"
   },
   {
    "request": "RUN_VIDEO_V3.json",
@@ -29,8 +24,21 @@
    "status": "done"
   },
   {
+   "request": "RUN_VIDEO_IMG.json",
+   "status": "pending"
+  },
+  {
+   "request": "RUN_VIDEO_BASE.json",
+   "status": "pending"
+  },
+  {
+   "request": "RUN_VIDEO_V2.json",
+   "status": "pending",
+   "note": "kota"
+  },
+  {
    "request": "RUN_VIDEO_V6.json",
-   "status": "paused_quota",
+   "status": "pending",
    "note": "kota"
   },
   {
