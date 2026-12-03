@@ -1,10 +1,10 @@
 {
-  "run_id": "20261203-203133-agent-pexels-probe",
-  "kernel": "agent-pexels-probe",
-  "script": "experiments/pexels_probe.py",
-  "gpu": false,
-  "status": "complete",
-  "output_dir": "results/20261203-203133-agent-pexels-probe",
-  "note": " | 50MB üstü silindi: pexels_1348.npy",
-  "duration_min": 39.5
+  "run_id": "20261203-204621-agent-video-img",
+  "kernel": "agent-video-img",
+  "script": "experiments/video_toy.py",
+  "gpu": true,
+  "status": "timeout",
+  "output_dir": "results/20261203-204621-agent-video-img",
+  "note": "25 dk üst sınır doldu; Kaggle'da kernel hâlâ çalışıyor olabilir",
+  "duration_min": 25.2
 }
