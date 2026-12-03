@@ -27,3 +27,18 @@ zamana genişletip, gerçek videoya geçmeden önce her katmanı ucuz ve ölçü
 - Sıra: `RUN_VIDEO_IMG` (aşama A, yalnız tek kare) bittikten SONRA `RUN_VIDEO_INIT` (aşama B, `inputs: agent-video-img`); kıyas tabanı `RUN_VIDEO_BASE`. INIT, IMG ile aynı anda başlatılmamalı (ckpt bulunamaz, koşu hata verir).
 - Gerçek veri: `experiments/pexels_probe.py` (Pexels-400k metadata + video URL, Pexels License, CC0 değil). Probe hız/hata oranını ölçer; eğitim yükleyicisi probe sonucuna göre yazılır.
 - Kota: `jobqueue.py calibrate --left-hours X` defteri Kaggle'daki gerçek kalan saate çeker; kota hatası alan koşu defteri otomatik "kalan 0"a çeker.
+
+## Sonuçlar (sentetik hareket, 32px, 8 kare; yön doğruluğu şans=0.125, gerçek=1.0)
+| Deney | Yapı | Yön doğr. | Jerk (gerçek 0.07) |
+|---|---|---|---|
+| V0 | yalnız orta dikkat | 0.67 | 0.76 |
+| V1 | her seviyede dikkat | 0.52 | 1.74 |
+| V2 | dikkat + 3B evrişim | 1.00 | 0.17 |
+| V3 | yalnız 3B evrişim | 1.00 | 0.13 |
+| V4 | dikkat+evrişim, base 64 | 1.00 | 0.15 |
+| V5 | 16 kare | 1.00 | 0.19 |
+| BASE (düz arka plan) | 3B evrişim, sıfırdan | 0.81 | 0.56 |
+| IMG | yalnız tek kare | 0.15 | (zaman yok) |
+Çıkarım: zamansal 3B evrişim zamanı çözüyor, dikkat tek başına çözmüyor; büyük model fayda etmedi. Düz arka plan siyahtan daha zor (BASE 0.81).
+Gerçek veri: Pexels probe 2000 videonun 1348'ini çekti (%67; 612 decode, 40 http404), 0.88 video/s, ~11 GB indirildi.
+Sıradaki: INIT (IMG gövdesiyle başlatma) BASE'e karşı; REAL_A (ilk gerçek video eğitimi, Pexels 64px 16 kare).
