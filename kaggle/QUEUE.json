@@ -66,7 +66,7 @@
   },
   {
    "request": "RUN_VIDEO_INIT.json",
-   "status": "running",
+   "status": "done",
    "after": [
     "RUN_VIDEO_IMG.json"
    ],
