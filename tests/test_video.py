@@ -105,3 +105,29 @@ def test_init_from_and_freeze_body(tmp_path):
                  "--out", str(b_dir)]) == 0
     m = json.loads((b_dir / "metrics.json").read_text(encoding="utf-8"))
     assert m["init"]["loaded"] == m["init"]["total"] > 0
+
+
+def test_real_clips_loader_and_stats(tmp_path):
+    from src.video.synth import load_real_clips, temporal_stats
+    arr = (np.random.rand(30, 6, 16, 16, 3) * 255).astype(np.uint8)
+    np.save(tmp_path / "pexels_30.npy", arr)
+    train, held = load_real_clips(str(tmp_path), 4, 16, "cpu")
+    assert train.dtype == torch.uint8 and train.shape[1:] == (4, 3, 16, 16) and len(train) + len(held) == 30
+    assert -1.0 <= held.min() and held.max() <= 1.0
+    s = temporal_stats(held)
+    assert s["mean_change"] > 0 and s["flicker"] > 0
+    still = torch.zeros(2, 5, 3, 8, 8)
+    assert temporal_stats(still)["mean_change"] == 0
+    with pytest.raises(SystemExit):
+        load_real_clips(str(tmp_path), 4, 32, "cpu")                 # boyut uyuşmuyor
+    with pytest.raises(SystemExit):
+        load_real_clips(str(tmp_path / "yok"), 4, 16, "cpu")
+
+
+def test_smoke_real_clips(tmp_path):
+    arr = (np.random.rand(40, 4, 16, 16, 3) * 255).astype(np.uint8)
+    np.save(tmp_path / "pexels_40.npy", arr)
+    out = tmp_path / "o"
+    assert main(["--smoke", "--attn", "none", "--tconv", "--real-dir", str(tmp_path), "--out", str(out)]) == 0
+    m = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
+    assert "flicker" in m["summary"] and "mean_change" in m["real_clips"]

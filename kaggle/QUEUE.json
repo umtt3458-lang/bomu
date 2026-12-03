@@ -29,15 +29,15 @@
   },
   {
    "request": "RUN_VIDEO_IMG.json",
-   "status": "failed",
-   "note": "timeout",
+   "status": "done",
+   "note": "zaman asimi; cikti kaggle-collect ile alindi",
    "account": 3
   },
   {
    "request": "RUN_VIDEO_BASE.json",
-   "status": "failed",
+   "status": "done",
    "account": 3,
-   "note": "timeout"
+   "note": "zaman asimi; cikti kaggle-collect ile alindi"
   },
   {
    "request": "RUN_VIDEO_V2.json",

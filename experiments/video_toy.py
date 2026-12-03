@@ -25,7 +25,7 @@ from src.diffusion.model import count_params  # noqa: E402
 from src.diffusion.train_utils import cosine_warmup_lr  # noqa: E402
 from src.understand.common import get_device, set_seed  # noqa: E402
 from src.video.model import NULL, VideoCFG, VideoUNet, load_body  # noqa: E402
-from src.video.synth import N_DIRS, load_photos, make_clips, motion_metrics  # noqa: E402
+from src.video.synth import N_DIRS, load_photos, load_real_clips, make_clips, motion_metrics, temporal_stats  # noqa: E402
 
 
 def parse_args(argv=None):
@@ -38,6 +38,7 @@ def parse_args(argv=None):
     ap.add_argument("--photo-dir", default="/kaggle/input", help="pd12m_*.npy aranacak klasör (bg=photo)")
     ap.add_argument("--init-from", default="", help="görüntü modeli ckpt'si (dosya adı; /kaggle/input altında da aranır)")
     ap.add_argument("--freeze-body", type=float, default=0.0, help="bütçenin bu oranında gövde dondurulur, yalnız zamansal katmanlar eğitilir")
+    ap.add_argument("--real-dir", default="", help="gerçek klipler (pexels_*.npy) bu klasörde aranır; verilirse koşulsuz gerçek video eğitimi")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--size", type=int, default=32)
     ap.add_argument("--batch", type=int, default=32)
@@ -117,9 +118,17 @@ def main(argv=None):
     g = torch.Generator(device=dev).manual_seed(123)
     train_bg, eval_bg = (load_photos([a.photo_dir], a.size, dev) if a.bg == "photo" else (None, None))
     kind = "black" if a.bg == "photo" else a.bg
-    gt, gd, _ = make_clips(a.n_eval, a.frames, a.size, torch.Generator(device=dev).manual_seed(99), dev, kind, eval_bg)
-    eval_dirs = torch.arange(a.n_eval) % N_DIRS
-    real = motion_metrics(gt, gd)
+    real_train = None
+    if a.real_dir:
+        real_train, held = load_real_clips(a.real_dir, a.frames, a.size, dev)
+        gt = held[:a.n_eval]
+        eval_dirs = torch.full((len(gt),), NULL)
+        real = temporal_stats(gt)
+        print(f"gerçek klipler: eğitim {len(real_train)}, bekletilen {len(held)}", flush=True)
+    else:
+        gt, gd, _ = make_clips(a.n_eval, a.frames, a.size, torch.Generator(device=dev).manual_seed(99), dev, kind, eval_bg)
+        eval_dirs = torch.arange(a.n_eval) % N_DIRS
+        real = motion_metrics(gt, gd)
     m = {"params": count_params(model), "config": dict(vars(a)), "real_clips": real, "init": init_info, "curve": []}
     print("gerçek klipler:", real, flush=True)
     t_all, budget = time.time(), a.train_min * 60
@@ -132,7 +141,14 @@ def main(argv=None):
         for p_ in model.spatial.parameters():
             p_.requires_grad_(not frozen)
         img_phase = (trained + time.time() - tick) < a.image_frac * budget
-        if img_phase:   # görüntü ön eğitimi: tek kare klipler, koşulsuz (yön tek karede bilinemez)
+        if real_train is not None:
+            idx = torch.randint(0, len(real_train), (a.batch,), device=dev)
+            x1 = real_train[idx].float() / 127.5 - 1
+            x1 = torch.where(torch.rand(a.batch, 1, 1, 1, 1, device=dev) < 0.5, x1.flip(-1), x1)
+            if img_phase:
+                x1 = x1.flatten(0, 1).unsqueeze(1)
+            d = torch.full((len(x1),), NULL, device=dev)
+        elif img_phase:   # görüntü ön eğitimi: tek kare klipler, koşulsuz (yön tek karede bilinemez)
             x1, d, _ = make_clips(a.batch * a.frames, 1, a.size, g, dev, kind, train_bg)
             d = torch.full_like(d, NULL)
         else:
@@ -170,7 +186,7 @@ def main(argv=None):
             marks.pop(0)
             ema.copy_to(ev)
             vid = generate(ev, a, dev, eval_dirs)
-            r = motion_metrics(vid, eval_dirs)
+            r = temporal_stats(vid) if real_train is not None else motion_metrics(vid, eval_dirs)
             r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))
             m["curve"].append(r)
             k = len(m["curve"])

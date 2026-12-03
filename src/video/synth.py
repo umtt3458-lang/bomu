@@ -108,3 +108,26 @@ def motion_metrics(videos, dirs):
     return {"direction_acc": sum(acc) / max(1, len(acc)),
             "jerk": float(jerk[~torch.isnan(jerk)].mean()) if (~torch.isnan(jerk)).any() else float("nan"),
             "visible_frac": float(ok.float().mean()), "mean_speed": sum(speeds) / max(1, len(speeds))}
+
+
+def load_real_clips(root, frames, size, device, hold_out=100):
+    """pexels_probe çıktıları (pexels_<n>.npy: N,T,S,S,3 uint8) -> (eğitim uint8 (N,T,3,S,S), bekletilen float [-1,1])."""
+    import numpy as np
+    from pathlib import Path
+    files = sorted(Path(root).glob("**/pexels_*.npy"))
+    if not files:
+        raise SystemExit(f"gerçek klip bulunamadı: {root}/**/pexels_*.npy (isteğe inputs ile pexels probe kernel'i ekle)")
+    arr = np.concatenate([np.load(f) for f in files])
+    if arr.shape[1] < frames or arr.shape[2] != size:
+        raise SystemExit(f"klip şekli uyuşmuyor: {arr.shape}, istenen frames>={frames}, size={size}")
+    x = torch.from_numpy(arr[:, :frames]).permute(0, 1, 4, 2, 3).contiguous()
+    h = min(hold_out, max(1, len(x) // 5))
+    held = (x[-h:].float() / 127.5 - 1).to(device)
+    return x[:-h].to(device), held
+
+
+def temporal_stats(videos):
+    """Gerçek video için hareket ölçüleri: ortalama kare farkı ve titreme (ikinci fark / birinci fark)."""
+    d1 = (videos[:, 1:] - videos[:, :-1]).abs().mean()
+    d2 = (videos[:, 2:] - 2 * videos[:, 1:-1] + videos[:, :-2]).abs().mean() if videos.shape[1] > 2 else d1 * 0
+    return {"mean_change": float(d1), "flicker": float(d2 / (d1 + 1e-8))}

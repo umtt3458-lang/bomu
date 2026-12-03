@@ -84,6 +84,7 @@ def main(argv=None):
     ap.add_argument("--stride", type=int, default=2)
     ap.add_argument("--size", type=int, default=64)
     ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--seed", type=int, default=0, help="farklı koşular farklı videolar seçsin")
     ap.add_argument("--out", default="out_pexels_probe")
     a = ap.parse_args(argv)
     import pandas as pd
@@ -94,7 +95,7 @@ def main(argv=None):
     sess.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=a.workers * 2))
     meta = out / "meta.parquet"
     meta.write_bytes(sess.get(HF, timeout=120).content)
-    df = pick_rows(pd.read_parquet(meta), a.n)
+    df = pick_rows(pd.read_parquet(meta), a.n, seed=a.seed)
     print(f"metadata: {len(df)} satır seçildi; ilk URL: {df['video'].iloc[0]}", flush=True)
     t0, clips, caps, errs, nbytes = time.time(), [], [], Counter(), 0
     with ThreadPoolExecutor(a.workers) as ex:
