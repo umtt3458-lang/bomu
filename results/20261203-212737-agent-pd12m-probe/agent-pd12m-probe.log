@@ -1,0 +1,123 @@
+[{"stream_name":"stdout","time":17.691602837,"data":"shard 0: 99836 uygun satır\n"}
+,{"stream_name":"stdout","time":19.124609991,"data":"shard 31: 99807 uygun satır\n"}
+,{"stream_name":"stdout","time":20.498757286,"data":"shard 62: 99835 uygun satır\n"}
+,{"stream_name":"stdout","time":21.645932873,"data":"shard 93: 99832 uygun satır\n"}
+,{"stream_name":"stdout","time":109.518431189,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (118053378 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":109.51849168,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":129.513045498,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (153541486 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":129.513116188,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":141.386502972,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (153601400 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":141.386553142,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":141.769165612,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (178206336 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":141.769209012,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":179.510966094,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (141830400 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":179.511026283,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":186.333572286,"data":"2000/20000 12.1 görüntü/sn\n"}
+,{"stream_name":"stdout","time":274.481208612,"data":"4000/20000 15.8 görüntü/sn\n"}
+,{"stream_name":"stdout","time":299.305051088,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (144754274 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":299.305257796,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":392.984369864,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (106919232 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":392.984428354,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":448.187107514,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (98629813 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":448.187167156,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":459.708494146,"data":"6000/20000 13.7 görüntü/sn\n"}
+,{"stream_name":"stdout","time":482.621935498,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":482.622006683,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":492.168959913,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (99512691 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":492.169024778,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":498.46165066,"data":"8000/20000 16.8 görüntü/sn\n"}
+,{"stream_name":"stdout","time":512.439216273,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (132989184 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":512.439272918,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":548.024662387,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (142388832 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":548.024754789,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":581.147878988,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (141898293 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":581.148445084,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":589.940871929,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (105062120 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":589.940943696,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":622.042405659,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (93130408 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":622.042461522,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":662.172691077,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (133584525 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":662.172773639,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":662.981507804,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (103527360 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":662.981847389,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":683.551675716,"data":"10000/20000 15.1 görüntü/sn\n"}
+,{"stream_name":"stdout","time":713.462097123,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (96114752 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":713.46218105,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":722.012631706,"data":"12000/20000 17.1 görüntü/sn\n"}
+,{"stream_name":"stdout","time":768.166500731,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (123234436 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":768.166583124,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":769.738554037,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (89532415 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":769.738618379,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":783.273598939,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (106207030 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":783.273666835,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":787.862734538,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (90345380 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":787.862778679,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":818.436103292,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (121633772 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":818.436165852,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":838.57750046,"data":"14000/20000 17.1 görüntü/sn\n"}
+,{"stream_name":"stdout","time":868.446838436,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (125068800 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":868.446905075,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":879.46443527,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (112069586 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":879.464485567,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":906.501436733,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (133472179 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":906.501491935,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":972.231049131,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (114414650 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":972.231126897,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":972.481300309,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (153272992 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":972.481396317,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":993.929928985,"data":"16000/20000 16.5 görüntü/sn\n"}
+,{"stream_name":"stdout","time":994.357284785,"data":"18000/20000 18.5 görüntü/sn\n"}
+,{"stream_name":"stdout","time":1001.891946087,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101875380 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":1001.89199852,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1005.835919376,"data":"/usr/local/lib/python3.13/dist-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (97413120 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n"}
+,{"stream_name":"stdout","time":1005.835998737,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1063.247691405,"data":"20000/20000 19.2 görüntü/sn\n"}
+,{"stream_name":"stdout","time":1065.839390847,"data":"{\n"}
+,{"stream_name":"stdout","time":1065.83947121,"data":" \"requested\": 20000,\n"}
+,{"stream_name":"stdout","time":1065.83947975,"data":" \"attempted\": 20000,\n"}
+,{"stream_name":"stdout","time":1065.839484588,"data":" \"ok\": 19995,\n"}
+,{"stream_name":"stdout","time":1065.839489786,"data":" \"fail_rate\": 0.0002,\n"}
+,{"stream_name":"stdout","time":1065.839495112,"data":" \"errors\": {\n"}
+,{"stream_name":"stdout","time":1065.839524078,"data":"  \"ConnectionError\": 5\n"}
+,{"stream_name":"stdout","time":1065.839528141,"data":" },\n"}
+,{"stream_name":"stdout","time":1065.839533457,"data":" \"seconds_meta\": 5.6,\n"}
+,{"stream_name":"stdout","time":1065.83953751,"data":" \"seconds_fetch\": 1041.9,\n"}
+,{"stream_name":"stdout","time":1065.839541298,"data":" \"images_per_sec\": 19.2,\n"}
+,{"stream_name":"stdout","time":1065.83954503,"data":" \"mb_downloaded\": 48540.4,\n"}
+,{"stream_name":"stdout","time":1065.839548673,"data":" \"sources\": {\n"}
+,{"stream_name":"stdout","time":1065.839552908,"data":"  \"Wikimedia Commons\": 11202,\n"}
+,{"stream_name":"stdout","time":1065.839556731,"data":"  \"iNaturalist\": 4182,\n"}
+,{"stream_name":"stdout","time":1065.839560852,"data":"  \"Rijksmuseum\": 291,\n"}
+,{"stream_name":"stdout","time":1065.839564636,"data":"  \"Metropolitan Museum of Art\": 241,\n"}
+,{"stream_name":"stdout","time":1065.839568901,"data":"  \"Swedish National Heritage Board\": 224,\n"}
+,{"stream_name":"stdout","time":1065.839572971,"data":"  \"Swedish Railway Museum\": 199,\n"}
+,{"stream_name":"stdout","time":1065.839576896,"data":"  \"Bohuslän Museum\": 179,\n"}
+,{"stream_name":"stdout","time":1065.839582079,"data":"  \"The Norwegian Museum of Cultural History\": 124,\n"}
+,{"stream_name":"stdout","time":1065.839585895,"data":"  \"Deutsche Fotothek\": 121,\n"}
+,{"stream_name":"stdout","time":1065.839595473,"data":"  \"National Museum in Warsaw\": 108,\n"}
+,{"stream_name":"stdout","time":1065.8395996039999,"data":"  \"Wellcome Collection\": 105,\n"}
+,{"stream_name":"stdout","time":1065.83960349,"data":"  \"Albertina\": 98\n"}
+,{"stream_name":"stdout","time":1065.839607177,"data":" },\n"}
+,{"stream_name":"stdout","time":1065.839611101,"data":" \"caption_keywords\": {\n"}
+,{"stream_name":"stdout","time":1065.839614878,"data":"  \"uçak\": 0.009,\n"}
+,{"stream_name":"stdout","time":1065.839618638,"data":"  \"araba\": 0.0252,\n"}
+,{"stream_name":"stdout","time":1065.839622826,"data":"  \"kuş\": 0.0342,\n"}
+,{"stream_name":"stdout","time":1065.839626786,"data":"  \"kedi\": 0.001,\n"}
+,{"stream_name":"stdout","time":1065.839630847,"data":"  \"geyik\": 0.0013,\n"}
+,{"stream_name":"stdout","time":1065.839634501,"data":"  \"köpek\": 0.0067,\n"}
+,{"stream_name":"stdout","time":1065.839638328,"data":"  \"at\": 0.0172,\n"}
+,{"stream_name":"stdout","time":1065.839642138,"data":"  \"gemi\": 0.0378,\n"}
+,{"stream_name":"stdout","time":1065.83964597,"data":"  \"kamyon\": 0.0038,\n"}
+,{"stream_name":"stdout","time":1065.839649673,"data":"  \"kurbağa\": 0.0017,\n"}
+,{"stream_name":"stdout","time":1065.839653602,"data":"  \"insan\": 0.3192,\n"}
+,{"stream_name":"stdout","time":1065.83966277,"data":"  \"manzara\": 0.0533\n"}
+,{"stream_name":"stdout","time":1065.839666705,"data":" },\n"}
+,{"stream_name":"stdout","time":1065.839670539,"data":" \"mean_pixel\": 130.99\n"}
+,{"stream_name":"stdout","time":1065.839674407,"data":"}\n"}
+,{"stream_name":"stderr","time":1070.898742288,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1070.898811786,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1071.461193745,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1071.461268271,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1072.71848591,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1074.547935564,"data":"[NbConvertApp] Writing 294677 bytes to __results__.html\n"}
+]

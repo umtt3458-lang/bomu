@@ -1,0 +1,42 @@
+{
+ "requested": 20000,
+ "attempted": 20000,
+ "ok": 19995,
+ "fail_rate": 0.0002,
+ "errors": {
+  "ConnectionError": 5
+ },
+ "seconds_meta": 5.6,
+ "seconds_fetch": 1041.9,
+ "images_per_sec": 19.2,
+ "mb_downloaded": 48540.4,
+ "sources": {
+  "Wikimedia Commons": 11202,
+  "iNaturalist": 4182,
+  "Rijksmuseum": 291,
+  "Metropolitan Museum of Art": 241,
+  "Swedish National Heritage Board": 224,
+  "Swedish Railway Museum": 199,
+  "Bohuslän Museum": 179,
+  "The Norwegian Museum of Cultural History": 124,
+  "Deutsche Fotothek": 121,
+  "National Museum in Warsaw": 108,
+  "Wellcome Collection": 105,
+  "Albertina": 98
+ },
+ "caption_keywords": {
+  "uçak": 0.009,
+  "araba": 0.0252,
+  "kuş": 0.0342,
+  "kedi": 0.001,
+  "geyik": 0.0013,
+  "köpek": 0.0067,
+  "at": 0.0172,
+  "gemi": 0.0378,
+  "kamyon": 0.0038,
+  "kurbağa": 0.0017,
+  "insan": 0.3192,
+  "manzara": 0.0533
+ },
+ "mean_pixel": 130.99
+}
