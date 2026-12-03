@@ -36,7 +36,7 @@ def test_pick_respects_slots_and_quota(tmp_path):
     names, _ = jq.pick(qq, ledger, running=1, root=tmp_path, at=NOW)
     assert names == ["A.json"] and qq["items"][0]["status"] == "running"   # tek boş yuva
     names, _ = jq.pick(qq, ledger, running=0, root=tmp_path, at=NOW)
-    assert names == ["B.json", "C.json"]                              # 12 + 5 (A) + 5 + 5 = 27 <= 30
+    assert names == ["B.json"]                                        # kota yeter (12+5+5+5=27), ama hesap başına 2 oturum: A çalışıyor
 
 
 def test_pick_blocks_when_quota_short_or_paused(tmp_path):
