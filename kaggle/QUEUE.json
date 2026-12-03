@@ -42,8 +42,8 @@
   },
   {
    "request": "RUN_VIDEO_V6.json",
-   "status": "running",
-   "note": "kota",
+   "status": "failed",
+   "note": "push_failed",
    "account": 3
   },
   {
