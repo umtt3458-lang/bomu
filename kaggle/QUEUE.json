@@ -1,7 +1,7 @@
 {
  "weekly_cap_hours": 30,
  "slots": 2,
- "paused": true,
+ "paused": false,
  "items": [
   {
    "request": "RUN_VIDEO_V0.json",
@@ -13,7 +13,7 @@
   },
   {
    "request": "RUN_VIDEO_V2.json",
-   "status": "done"
+   "status": "pending"
   },
   {
    "request": "RUN_VIDEO_V3.json",
@@ -29,7 +29,7 @@
   },
   {
    "request": "RUN_VIDEO_V6.json",
-   "status": "paused_quota",
+   "status": "pending",
    "note": "kota"
   },
   {
