@@ -87,11 +87,13 @@
   },
   {
    "request": "RUN_VIDEO_S64B.json",
-   "status": "pending"
+   "status": "running",
+   "account": 3
   },
   {
    "request": "RUN_VIDEO_BASE2.json",
-   "status": "pending"
+   "status": "running",
+   "account": 2
   }
  ],
  "accounts": [
