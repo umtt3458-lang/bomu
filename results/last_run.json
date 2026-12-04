@@ -1,10 +1,10 @@
 {
-  "run_id": "20261204-202931-agent-video-bl002",
-  "kernel": "agent-video-bl002",
+  "run_id": "20261204-202929-agent-video-bl001",
+  "kernel": "agent-video-bl001",
   "script": "experiments/video_toy.py",
   "gpu": true,
   "status": "complete",
-  "output_dir": "results/20261204-202931-agent-video-bl002",
+  "output_dir": "results/20261204-202929-agent-video-bl001",
   "note": "",
-  "duration_min": 22.3
+  "duration_min": 23.3
 }
