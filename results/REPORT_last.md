@@ -1,4 +1,4 @@
-Koşu: `20261204-195808-agent-pexels-d2`, durum: `complete`, süre: 55.8 dk
+Koşu: `20261204-205253-agent-video-bl003`, durum: `complete`, süre: 23.4 dk
 
 # Son koşu
 
