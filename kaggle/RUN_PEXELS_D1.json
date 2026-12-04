@@ -1,0 +1,19 @@
+{
+ "script": "experiments/pexels_probe.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/pexels_d1",
+  "--n",
+  "3200",
+  "--workers",
+  "32",
+  "--seed",
+  "1"
+ ],
+ "gpu": false,
+ "internet": true,
+ "timeout_minutes": 120,
+ "extra_files": [],
+ "slug": "agent-pexels-d1",
+ "note": "Pexels toplama D1 (seed 1); hesap 4"
+}
