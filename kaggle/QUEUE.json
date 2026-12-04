@@ -1,6 +1,6 @@
 {
  "weekly_cap_hours": 30,
- "slots": 4,
+ "slots": 6,
  "paused": false,
  "items": [
   {
@@ -119,6 +119,7 @@
  ],
  "accounts": [
   3,
+  4,
   2,
   1
  ],
