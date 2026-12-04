@@ -93,8 +93,9 @@
   },
   {
    "request": "RUN_VIDEO_BASE2.json",
-   "status": "running",
-   "account": 2
+   "status": "failed",
+   "account": 2,
+   "note": "timeout"
   }
  ],
  "accounts": [
