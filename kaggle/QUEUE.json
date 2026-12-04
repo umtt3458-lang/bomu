@@ -100,10 +100,11 @@
   },
   {
    "request": "RUN_PEXELS_C.json",
-   "status": "pending",
+   "status": "running",
    "after": [
     "RUN_PEXELS_A.json"
-   ]
+   ],
+   "account": 3
   },
   {
    "request": "RUN_VIDEO_REAL_C.json",
