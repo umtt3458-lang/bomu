@@ -1,0 +1,15 @@
+{
+ "istenen": 3200,
+ "basarili": 2212,
+ "hatalar": {
+  "decode": 937,
+  "ProtocolError": 1,
+  "http404": 50
+ },
+ "saniye": 3500.8,
+ "video_per_s": 0.91,
+ "MB_indirilen": 18199.2,
+ "frames": 16,
+ "stride": 2,
+ "size": 64
+}
