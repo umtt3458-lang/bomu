@@ -79,12 +79,12 @@
   },
   {
    "request": "RUN_VIDEO_REAL_A.json",
-   "status": "failed",
+   "status": "done",
    "after": [
     "RUN_PEXELS_A.json"
    ],
    "account": 3,
-   "note": "timeout"
+   "note": "zaman asimi; cikti kaggle-collect ile alindi"
   },
   {
    "request": "RUN_VIDEO_S64B.json",
@@ -94,9 +94,24 @@
   },
   {
    "request": "RUN_VIDEO_BASE2.json",
-   "status": "failed",
+   "status": "done",
    "account": 2,
-   "note": "timeout"
+   "note": "zaman asimi; cikti kaggle-collect ile alindi"
+  },
+  {
+   "request": "RUN_PEXELS_C.json",
+   "status": "pending",
+   "after": [
+    "RUN_PEXELS_A.json"
+   ]
+  },
+  {
+   "request": "RUN_VIDEO_REAL_C.json",
+   "status": "pending",
+   "after": [
+    "RUN_PEXELS_A.json",
+    "RUN_PEXELS_C.json"
+   ]
   }
  ],
  "accounts": [
