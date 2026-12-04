@@ -118,11 +118,13 @@
   },
   {
    "request": "RUN_PEXELS_D1.json",
-   "status": "pending"
+   "status": "running",
+   "account": 4
   },
   {
    "request": "RUN_PEXELS_D2.json",
-   "status": "pending"
+   "status": "running",
+   "account": 4
   },
   {
    "request": "RUN_VIDEO_REAL_D.json",
