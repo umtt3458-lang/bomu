@@ -79,7 +79,7 @@
   },
   {
    "request": "RUN_VIDEO_REAL_A.json",
-   "status": "pending",
+   "status": "running",
    "after": [
     "RUN_PEXELS_A.json"
    ],
