@@ -1,0 +1,33 @@
+[{"stream_name":"stdout","time":27.593528728,"data":"gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.06615828722715378, 'visible_frac': 1.0, 'mean_speed': 1.7424030872061849}\n"}
+,{"stream_name":"stdout","time":148.237778238,"data":"adım 500 kayıp 0.0465 dk 2.0\n"}
+,{"stream_name":"stdout","time":264.662746869,"data":"adım 1000 kayıp 0.0386 dk 4.0\n"}
+,{"stream_name":"stdout","time":393.036068934,"data":"adım 1500 kayıp 0.0311 dk 6.1\n"}
+,{"stream_name":"stdout","time":460.123827702,"data":"/kaggle/working/job/experiments/video_toy.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stdout","time":460.123896153,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stdout","time":460.123905529,"data":"  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))\n"}
+,{"stream_name":"stdout","time":460.522995357,"data":"DEĞERLENDİRME {'direction_acc': 0.8515625, 'jerk': 0.4516828656196594, 'visible_frac': 1.0, 'mean_speed': 1.9910135604441166, 'step': 1635, 'train_minutes': 6.670393590132395, 'loss': 0.02458987943828106, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":554.461318609,"data":"adım 2000 kayıp 0.0390 dk 8.2\n"}
+,{"stream_name":"stdout","time":683.256162442,"data":"adım 2500 kayıp 0.0153 dk 10.4\n"}
+,{"stream_name":"stdout","time":812.017874388,"data":"adım 3000 kayıp 0.0207 dk 12.5\n"}
+,{"stream_name":"stdout","time":892.689979008,"data":"DEĞERLENDİRME {'direction_acc': 1.0, 'jerk': 0.21398721635341644, 'visible_frac': 1.0, 'mean_speed': 1.9065149538218975, 'step': 3188, 'train_minutes': 13.334366035461425, 'loss': 0.023786183446645737, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":972.891191758,"data":"adım 3500 kayıp 0.0175 dk 14.7\n"}
+,{"stream_name":"stdout","time":1101.573559645,"data":"adım 4000 kayıp 0.0148 dk 16.8\n"}
+,{"stream_name":"stdout","time":1230.178412473,"data":"adım 4500 kayıp 0.0386 dk 19.0\n"}
+,{"stream_name":"stdout","time":1325.106052804,"data":"DEĞERLENDİRME {'direction_acc': 1.0, 'jerk': 0.1460571587085724, 'visible_frac': 1.0, 'mean_speed': 1.8792768754065037, 'step': 4743, 'train_minutes': 20.001968161265054, 'loss': 0.009428034536540508, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":1325.117400037,"data":"{\n"}
+,{"stream_name":"stdout","time":1325.117420284,"data":" \"direction_acc\": 1.0,\n"}
+,{"stream_name":"stdout","time":1325.117425386,"data":" \"jerk\": 0.1460571587085724,\n"}
+,{"stream_name":"stdout","time":1325.117429562,"data":" \"visible_frac\": 1.0,\n"}
+,{"stream_name":"stdout","time":1325.117433801,"data":" \"mean_speed\": 1.8792768754065037,\n"}
+,{"stream_name":"stdout","time":1325.117438222,"data":" \"step\": 4743,\n"}
+,{"stream_name":"stdout","time":1325.117442792,"data":" \"train_minutes\": 20.001968161265054,\n"}
+,{"stream_name":"stdout","time":1325.117446922,"data":" \"loss\": 0.009428034536540508,\n"}
+,{"stream_name":"stdout","time":1325.117451252,"data":" \"image_phase\": false\n"}
+,{"stream_name":"stdout","time":1325.117455331,"data":"}\n"}
+,{"stream_name":"stderr","time":1337.377124468,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1337.377152376,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1337.861994788,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1337.862019526,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1338.971459626,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1340.373444321,"data":"[NbConvertApp] Writing 413385 bytes to __results__.html\n"}
+]
