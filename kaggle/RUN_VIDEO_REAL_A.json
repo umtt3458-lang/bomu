@@ -2,7 +2,7 @@
  "script": "experiments/video_toy.py",
  "args": [
   "--out",
-  "/kaggle/working/results/video_real_a",
+  "/kaggle/working/results/video_real_b",
   "--train-min",
   "45",
   "--evals",
@@ -41,7 +41,7 @@
   "src/video/model.py",
   "src/video/synth.py"
  ],
- "slug": "agent-video-real-a",
+ "slug": "agent-video-real-b",
  "note": "ILK GERCEK VIDEO: Pexels klipleri uzerinde kosulsuz egitim, 64px 16 kare",
  "inputs": [
   "agent-pexels-a"

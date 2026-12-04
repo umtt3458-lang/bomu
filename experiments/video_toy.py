@@ -81,12 +81,16 @@ def save_gif(videos, path, n=4):
 
 
 @torch.no_grad()
-def generate(ev, a, dev, dirs):
+def generate(ev, a, dev, dirs, chunk=4):
+    """Klipleri küçük gruplar halinde örnekler (64px 16 kare tek seferde belleğe sığmaz)."""
     gen = torch.Generator(device=dev).manual_seed(7)
-    with autocast_ctx(dev.type, "fp16"):
-        x = sample_heun(VideoCFG(ev, a.cfg).eval(), (len(dirs), a.frames, 3, a.size, a.size), steps=a.sample_steps,
-                        cond=dirs.to(dev), device=str(dev), generator=gen)
-    return x.float().clamp(-1, 1)
+    outs = []
+    for i in range(0, len(dirs), chunk):
+        with autocast_ctx(dev.type, "fp16"):
+            x = sample_heun(VideoCFG(ev, a.cfg).eval(), (len(dirs[i:i + chunk]), a.frames, 3, a.size, a.size),
+                            steps=a.sample_steps, cond=dirs[i:i + chunk].to(dev), device=str(dev), generator=gen)
+        outs.append(x.float().clamp(-1, 1))
+    return torch.cat(outs)
 
 
 def main(argv=None):
