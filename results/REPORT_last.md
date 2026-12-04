@@ -1,3 +1,3 @@
-Koşu: `20261203-222407-agent-video-init`, durum: `complete`, süre: 23.3 dk
+Koşu: `20261204-073959-agent-video-s64b`, durum: `timeout`, süre: 65.5 dk
 
 Bu koşuda metrics.json yok (hata ya da erken durma).

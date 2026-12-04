@@ -1,10 +1,10 @@
 {
-  "run_id": "20261203-222407-agent-video-init",
-  "kernel": "agent-video-init",
+  "run_id": "20261204-073959-agent-video-s64b",
+  "kernel": "agent-video-s64b",
   "script": "experiments/video_toy.py",
   "gpu": true,
-  "status": "complete",
-  "output_dir": "results/20261203-222407-agent-video-init",
-  "note": "",
-  "duration_min": 23.3
+  "status": "timeout",
+  "output_dir": "results/20261204-073959-agent-video-s64b",
+  "note": "65 dk üst sınır doldu; Kaggle'da kernel hâlâ çalışıyor olabilir",
+  "duration_min": 65.5
 }
