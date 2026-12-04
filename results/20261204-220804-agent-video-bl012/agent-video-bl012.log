@@ -1,0 +1,33 @@
+[{"stream_name":"stdout","time":17.537793067,"data":"gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.06615828722715378, 'visible_frac': 1.0, 'mean_speed': 1.7424030872061849}\n"}
+,{"stream_name":"stdout","time":142.581385368,"data":"adım 500 kayıp 0.0467 dk 2.1\n"}
+,{"stream_name":"stdout","time":266.238745144,"data":"adım 1000 kayıp 0.0371 dk 4.1\n"}
+,{"stream_name":"stdout","time":390.333584595,"data":"adım 1500 kayıp 0.0391 dk 6.2\n"}
+,{"stream_name":"stdout","time":451.052548359,"data":"/kaggle/working/job/experiments/video_toy.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stdout","time":451.052583763,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stdout","time":451.052589758,"data":"  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))\n"}
+,{"stream_name":"stdout","time":451.433322125,"data":"DEĞERLENDİRME {'direction_acc': 0.1171875, 'jerk': 5.145567893981934, 'visible_frac': 0.9843750596046448, 'mean_speed': 1.3492746054835152, 'step': 1610, 'train_minutes': 6.668861691157023, 'loss': 0.026220519095659256, 'image_phase': True}\n"}
+,{"stream_name":"stdout","time":549.400203644,"data":"adım 2000 kayıp 0.0427 dk 8.3\n"}
+,{"stream_name":"stdout","time":683.514898313,"data":"adım 2500 kayıp 0.0379 dk 10.5\n"}
+,{"stream_name":"stdout","time":818.044350306,"data":"adım 3000 kayıp 0.0165 dk 12.8\n"}
+,{"stream_name":"stdout","time":885.345954077,"data":"DEĞERLENDİRME {'direction_acc': 0.9296875, 'jerk': 0.3811892867088318, 'visible_frac': 1.0, 'mean_speed': 2.0450016227550805, 'step': 3124, 'train_minutes': 13.334732965628307, 'loss': 0.02705647610127926, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":986.330009598,"data":"adım 3500 kayıp 0.0185 dk 15.0\n"}
+,{"stream_name":"stdout","time":1120.553532196,"data":"adım 4000 kayıp 0.0173 dk 17.3\n"}
+,{"stream_name":"stdout","time":1254.802721549,"data":"adım 4500 kayıp 0.0194 dk 19.5\n"}
+,{"stream_name":"stdout","time":1319.443331172,"data":"DEĞERLENDİRME {'direction_acc': 0.9921875, 'jerk': 0.21828019618988037, 'visible_frac': 1.0, 'mean_speed': 1.976454054005444, 'step': 4614, 'train_minutes': 20.00382884343465, 'loss': 0.012907336466014385, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":1319.454556624,"data":"{\n"}
+,{"stream_name":"stdout","time":1319.454576106,"data":" \"direction_acc\": 0.9921875,\n"}
+,{"stream_name":"stdout","time":1319.454581298,"data":" \"jerk\": 0.21828019618988037,\n"}
+,{"stream_name":"stdout","time":1319.45458557,"data":" \"visible_frac\": 1.0,\n"}
+,{"stream_name":"stdout","time":1319.454589834,"data":" \"mean_speed\": 1.976454054005444,\n"}
+,{"stream_name":"stdout","time":1319.454594055,"data":" \"step\": 4614,\n"}
+,{"stream_name":"stdout","time":1319.454598508,"data":" \"train_minutes\": 20.00382884343465,\n"}
+,{"stream_name":"stdout","time":1319.454602529,"data":" \"loss\": 0.012907336466014385,\n"}
+,{"stream_name":"stdout","time":1319.454606561,"data":" \"image_phase\": false\n"}
+,{"stream_name":"stdout","time":1319.454610645,"data":"}\n"}
+,{"stream_name":"stderr","time":1327.25787201,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1327.257900925,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1327.552461531,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1327.552504924,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1328.463113728,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1329.489890211,"data":"[NbConvertApp] Writing 413385 bytes to __results__.html\n"}
+]
