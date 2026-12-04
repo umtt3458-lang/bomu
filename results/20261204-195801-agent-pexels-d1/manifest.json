@@ -1,0 +1,23 @@
+{
+ "commit": "cd661fce1fb0",
+ "request": "RUN_PEXELS_D1.json",
+ "slug": "agent-pexels-d1",
+ "script": "experiments/pexels_probe.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/pexels_d1",
+  "--n",
+  "3200",
+  "--workers",
+  "32",
+  "--seed",
+  "1"
+ ],
+ "inputs": [],
+ "python": "3.13.18",
+ "started_utc": "2026-12-04T19:58:07Z",
+ "files": {
+  "experiments/pexels_probe.py": "855e5d8c5e01a477"
+ },
+ "torch": "2.11.0+cpu"
+}
