@@ -24,7 +24,7 @@
     "3"
    ],
    "minutes": 20,
-   "added": false
+   "added": true
   },
   {
    "id": "bl002",
@@ -50,7 +50,7 @@
     "3"
    ],
    "minutes": 20,
-   "added": false
+   "added": true
   },
   {
    "id": "bl003",
@@ -76,7 +76,7 @@
     "3"
    ],
    "minutes": 20,
-   "added": false
+   "added": true
   },
   {
    "id": "bl004",
@@ -102,7 +102,7 @@
     "3"
    ],
    "minutes": 20,
-   "added": false
+   "added": true
   },
   {
    "id": "bl005",
@@ -128,7 +128,7 @@
     "3"
    ],
    "minutes": 28,
-   "added": false
+   "added": true
   },
   {
    "id": "bl006",
@@ -154,7 +154,7 @@
     "3"
    ],
    "minutes": 28,
-   "added": false
+   "added": true
   },
   {
    "id": "bl007",
