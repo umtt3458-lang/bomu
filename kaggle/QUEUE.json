@@ -84,6 +84,14 @@
     "RUN_PEXELS_A.json"
    ],
    "account": 3
+  },
+  {
+   "request": "RUN_VIDEO_S64B.json",
+   "status": "pending"
+  },
+  {
+   "request": "RUN_VIDEO_BASE2.json",
+   "status": "pending"
   }
  ],
  "accounts": [
