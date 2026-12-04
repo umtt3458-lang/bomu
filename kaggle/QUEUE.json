@@ -100,7 +100,7 @@
   },
   {
    "request": "RUN_PEXELS_C.json",
-   "status": "running",
+   "status": "done",
    "after": [
     "RUN_PEXELS_A.json"
    ],
