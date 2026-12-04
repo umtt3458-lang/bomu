@@ -192,7 +192,7 @@
   },
   {
    "request": "RUN_BL_BL012.json",
-   "status": "running",
+   "status": "done",
    "account": 2
   }
  ],
