@@ -1,0 +1,52 @@
+name: kaggle-auto
+# Her 4 saatte bir: birikimden kuyruğa azar azar deney ekler, zaman aşımına düşen biten koşuların çıktısını toplatır.
+# Kod yazmaz; yalnız sabit şablon + parametre ızgarası. Gizli anahtara dokunmaz (toplama/kuyruk iş akışları kendi anahtarlarını kullanır).
+on:
+  workflow_dispatch:
+    inputs:
+      add:
+        description: "Bu turda eklenecek deney sayısı"
+        required: false
+        default: "6"
+  schedule:
+    - cron: "23 */4 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: kaggle-auto
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Birikimi doldur ve toplanacakları bul
+        run: |
+          python scripts/autorun.py backlog-init
+          python scripts/autorun.py tick --add "${{ github.event.inputs.add || '6' }}" --collect-out "$RUNNER_TEMP/collect.txt"
+          git config user.name "agent-bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add kaggle
+          git diff --cached --quiet || { git commit -q -m "otomatik: birikimden kuyruğa deney eklendi"; git pull -q --rebase origin "$BRANCH"; git push -q origin "HEAD:$BRANCH"; }
+      - name: Kuyruğu başlat
+        run: gh workflow run kaggle-queue.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH"
+      - name: Biten ama toplanmamış koşuların çıktısını topla
+        run: |
+          while read -r SLUG ACC; do
+            [[ -z "$SLUG" ]] && continue
+            gh workflow run kaggle-collect.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f "slug=$SLUG" -f "account=$ACC"
+            echo "toplama istendi: $SLUG (hesap $ACC)"
+          done < "$RUNNER_TEMP/collect.txt"
