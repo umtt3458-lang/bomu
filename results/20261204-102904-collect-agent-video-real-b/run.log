@@ -1,0 +1,27 @@
+gerçek klipler: eğitim 2105, bekletilen 100
+gerçek klipler: {'mean_change': 0.030988674610853195, 'flicker': 1.2586398124694824}
+adım 500 kayıp 0.2007 dk 3.8
+adım 1000 kayıp 0.1650 dk 7.6
+/kaggle/working/job/experiments/video_toy.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))
+DEĞERLENDİRME {'mean_change': 0.11777973175048828, 'flicker': 1.1178984642028809, 'step': 1456, 'train_minutes': 11.251745295524596, 'loss': 0.22069618105888367, 'image_phase': False}
+adım 1500 kayıp 0.1114 dk 11.6
+adım 2000 kayıp 0.1156 dk 15.8
+adım 2500 kayıp 0.1785 dk 20.1
+DEĞERLENDİRME {'mean_change': 0.07064847648143768, 'flicker': 1.235355019569397, 'step': 2790, 'train_minutes': 22.504080386956534, 'loss': 0.09227534383535385, 'image_phase': False}
+adım 3000 kayıp 0.0814 dk 24.3
+adım 3500 kayıp 0.1061 dk 28.5
+adım 4000 kayıp 0.0988 dk 32.7
+DEĞERLENDİRME {'mean_change': 0.07755329459905624, 'flicker': 1.3640472888946533, 'step': 4124, 'train_minutes': 33.75782226721446, 'loss': 0.09324526786804199, 'image_phase': False}
+adım 4500 kayıp 0.0816 dk 36.9
+adım 5000 kayıp 0.1128 dk 41.1
+DEĞERLENDİRME {'mean_change': 0.0793628916144371, 'flicker': 1.3925859928131104, 'step': 5457, 'train_minutes': 45.005583854516345, 'loss': 0.05472850799560547, 'image_phase': False}
+{
+ "mean_change": 0.0793628916144371,
+ "flicker": 1.3925859928131104,
+ "step": 5457,
+ "train_minutes": 45.005583854516345,
+ "loss": 0.05472850799560547,
+ "image_phase": false
+}
