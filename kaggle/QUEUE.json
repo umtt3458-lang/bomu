@@ -79,11 +79,12 @@
   },
   {
    "request": "RUN_VIDEO_REAL_A.json",
-   "status": "running",
+   "status": "failed",
    "after": [
     "RUN_PEXELS_A.json"
    ],
-   "account": 3
+   "account": 3,
+   "note": "timeout"
   },
   {
    "request": "RUN_VIDEO_S64B.json",
