@@ -1,0 +1,33 @@
+[{"stream_name":"stdout","time":16.225410499,"data":"gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.06615828722715378, 'visible_frac': 1.0, 'mean_speed': 1.7424030872061849}\n"}
+,{"stream_name":"stdout","time":177.274518303,"data":"adım 500 kayıp 0.0354 dk 2.7\n"}
+,{"stream_name":"stdout","time":336.50577767,"data":"adım 1000 kayıp 0.0274 dk 5.3\n"}
+,{"stream_name":"stdout","time":495.883572118,"data":"adım 1500 kayıp 0.0306 dk 8.0\n"}
+,{"stream_name":"stdout","time":580.077839783,"data":"/kaggle/working/job/experiments/video_toy.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stdout","time":580.077887715,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stdout","time":580.077894012,"data":"  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))\n"}
+,{"stream_name":"stdout","time":580.424369212,"data":"DEĞERLENDİRME {'direction_acc': 0.9921875, 'jerk': 0.2386385053396225, 'visible_frac': 0.9988839626312256, 'mean_speed': 1.9477866105735302, 'step': 1627, 'train_minutes': 8.66893438498179, 'loss': 0.018961958587169647, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":699.281016322,"data":"adım 2000 kayıp 0.0182 dk 10.6\n"}
+,{"stream_name":"stdout","time":859.068201389,"data":"adım 2500 kayıp 0.0364 dk 13.3\n"}
+,{"stream_name":"stdout","time":1018.33858019,"data":"adım 3000 kayıp 0.0128 dk 16.0\n"}
+,{"stream_name":"stdout","time":1144.156119445,"data":"DEĞERLENDİRME {'direction_acc': 0.9921875, 'jerk': 0.17184703052043915, 'visible_frac': 1.0, 'mean_speed': 1.9291482050903141, 'step': 3258, 'train_minutes': 17.335405147075654, 'loss': 0.0258607417345047, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":1221.160918532,"data":"adım 3500 kayıp 0.0204 dk 18.6\n"}
+,{"stream_name":"stdout","time":1380.084614081,"data":"adım 4000 kayıp 0.0150 dk 21.3\n"}
+,{"stream_name":"stdout","time":1539.348183423,"data":"adım 4500 kayıp 0.0137 dk 23.9\n"}
+,{"stream_name":"stdout","time":1707.943229399,"data":"DEĞERLENDİRME {'direction_acc': 1.0, 'jerk': 0.12623946368694305, 'visible_frac': 1.0, 'mean_speed': 1.9044410325586796, 'step': 4892, 'train_minutes': 26.004062378406523, 'loss': 0.02692832052707672, 'image_phase': False}\n"}
+,{"stream_name":"stdout","time":1707.955135804,"data":"{\n"}
+,{"stream_name":"stdout","time":1707.955154567,"data":" \"direction_acc\": 1.0,\n"}
+,{"stream_name":"stdout","time":1707.955159375,"data":" \"jerk\": 0.12623946368694305,\n"}
+,{"stream_name":"stdout","time":1707.955163579,"data":" \"visible_frac\": 1.0,\n"}
+,{"stream_name":"stdout","time":1707.9551677,"data":" \"mean_speed\": 1.9044410325586796,\n"}
+,{"stream_name":"stdout","time":1707.955171749,"data":" \"step\": 4892,\n"}
+,{"stream_name":"stdout","time":1707.955175806,"data":" \"train_minutes\": 26.004062378406523,\n"}
+,{"stream_name":"stdout","time":1707.955180143,"data":" \"loss\": 0.02692832052707672,\n"}
+,{"stream_name":"stdout","time":1707.955184373,"data":" \"image_phase\": false\n"}
+,{"stream_name":"stdout","time":1707.955188372,"data":"}\n"}
+,{"stream_name":"stderr","time":1714.911357692,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1714.911390917,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1715.175487898,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1715.175514924,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1716.038626953,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1717.019695745,"data":"[NbConvertApp] Writing 413385 bytes to __results__.html\n"}
+]
