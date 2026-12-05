@@ -312,8 +312,9 @@
   },
   {
    "request": "RUN_VIDEOUFO_PROBE.json",
-   "status": "running",
-   "account": 2
+   "status": "failed",
+   "account": 2,
+   "note": "other"
   }
  ],
  "accounts": [
