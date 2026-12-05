@@ -1,0 +1,57 @@
+[{"stream_name":"stdout","time":41.298043318,"data":"HTTP 502, yeniden deneme 1\n"}
+,{"stream_name":"stdout","time":92.688708462,"data":"HTTP 502, yeniden deneme 2\n"}
+,{"stream_name":"stdout","time":164.826830784,"data":"HTTP 502, yeniden deneme 3\n"}
+,{"stream_name":"stdout","time":257.169430977,"data":"HTTP 502, yeniden deneme 4\n"}
+,{"stream_name":"stdout","time":370.628491189,"data":"HTTP 502, yeniden deneme 5\n"}
+,{"stream_name":"stdout","time":501.781144395,"data":"HTTP 502, yeniden deneme 6\n"}
+,{"stream_name":"stdout","time":677.039959092,"data":"{'tar': 2, 'csv_head': 'ID,Topic,Detailed Caption,Brief Caption,Start Time,End Time,Aesthetic Quality,Background Consistency,Dynamic Degree,Imaging Quality,Motion Smoothness,Subject Consistency\\n---MaV1RQGE.0,digital,\"The video opens with a scene of a young woman sitting at a desk in a dimly lit room. She is wearing a denim jacket and appears to be working on a computer. The room is decorated with various items, including a bookshelf filled with books and a small desk lamp. The lighting is primarily blue and red, creating a vibrant atmosphere.  As the video progresses, the camera zooms in on the woman, who is now looking at her computer screen with a concerned expression. She rubs her face with her hand, indicating frustration or confusion. The camera then focuses on her face, capturing her emotions more closely.  The background remains consistent throughout the video, with the same blue and red lighting and the same items on the desk. The woman\\'s actions and expressions are the main focus of the video, with no significant changes in the environment or objects.\",A young woman is sitting at a desk in a dark room with neon lights she is wearing a denim jacket and appears to be working on a computer.,0:00:00.000,0:00:04.040,0.4617408514022827,0.896630859375,1,0.4082986922311311,0.987255229098584,0.762655952423811\\n---MaV1RQGE.1,digital,\"The video begins with a person sitting at a desk, working on a computer. The person is wearing a denim jacket and appears to be focused on their task. The room is dimly l', 'http': 502}\n"}
+,{"stream_name":"stdout","time":677.047545849,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":677.048183648,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/response.py\", line 929, in _error_catcher\n"}
+,{"stream_name":"stdout","time":677.048215676,"data":"    yield\n"}
+,{"stream_name":"stdout","time":677.048222267,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/response.py\", line 1067, in _raw_read\n"}
+,{"stream_name":"stdout","time":677.048227812,"data":"    raise IncompleteRead(self._fp_bytes_read, self.length_remaining)\n"}
+,{"stream_name":"stdout","time":677.048233535,"data":"urllib3.exceptions.IncompleteRead: IncompleteRead(110776529 bytes read, 4017141551 more expected)\n"}
+,{"stream_name":"stdout","time":677.048238731,"data":"\n"}
+,{"stream_name":"stdout","time":677.048243795,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stdout","time":677.048249179,"data":"\n"}
+,{"stream_name":"stdout","time":677.048254249,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":677.050186934,"data":"  File \"/kaggle/working/job/experiments/videoufo_probe.py\", line 145, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":677.050215898,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stdout","time":677.050221637,"data":"             ~~~~^^\n"}
+,{"stream_name":"stdout","time":677.050226511,"data":"  File \"/kaggle/working/job/experiments/videoufo_probe.py\", line 93, in main\n"}
+,{"stream_name":"stdout","time":677.050231613,"data":"    rc |= main(_strip(sub) + [\"--tar\", str(n), \"--out\", str(Path(a.out) / f\"tar{n}\")])\n"}
+,{"stream_name":"stdout","time":677.050237255,"data":"          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":677.05027339,"data":"  File \"/kaggle/working/job/experiments/videoufo_probe.py\", line 118, in main\n"}
+,{"stream_name":"stdout","time":677.050278504,"data":"    for i, (name, clip, nb) in enumerate(stream_clips(resp.raw, a.frames, a.stride, a.size, a.workers, a.max_clips,\n"}
+,{"stream_name":"stdout","time":677.050282701,"data":"                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":677.05028654,"data":"                                                      t0 + a.max_minutes * 60)):\n"}
+,{"stream_name":"stdout","time":677.050290427,"data":"                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":677.050294484,"data":"  File \"/kaggle/working/job/experiments/videoufo_probe.py\", line 52, in stream_clips\n"}
+,{"stream_name":"stdout","time":677.050298623,"data":"    data = tf.extractfile(m).read()\n"}
+,{"stream_name":"stdout","time":677.050302495,"data":"  File \"/usr/lib/python3.13/tarfile.py\", line 722, in read\n"}
+,{"stream_name":"stdout","time":677.050306406,"data":"    b = self.fileobj.read(length)\n"}
+,{"stream_name":"stdout","time":677.050310401,"data":"  File \"/usr/lib/python3.13/tarfile.py\", line 555, in read\n"}
+,{"stream_name":"stdout","time":677.050314834,"data":"    buf = self._read(size)\n"}
+,{"stream_name":"stdout","time":677.050318714,"data":"  File \"/usr/lib/python3.13/tarfile.py\", line 563, in _read\n"}
+,{"stream_name":"stdout","time":677.050322748,"data":"    return self.__read(size)\n"}
+,{"stream_name":"stdout","time":677.050326741,"data":"           ~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stdout","time":677.050330503,"data":"  File \"/usr/lib/python3.13/tarfile.py\", line 593, in __read\n"}
+,{"stream_name":"stdout","time":677.050334379,"data":"    buf = self.fileobj.read(self.bufsize)\n"}
+,{"stream_name":"stdout","time":677.050338254,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/response.py\", line 1134, in read\n"}
+,{"stream_name":"stdout","time":677.050342137,"data":"    data = self._raw_read(amt)\n"}
+,{"stream_name":"stdout","time":677.050346087,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/response.py\", line 1045, in _raw_read\n"}
+,{"stream_name":"stdout","time":677.050350074,"data":"    with self._error_catcher():\n"}
+,{"stream_name":"stdout","time":677.050353996,"data":"         ~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":677.050357975,"data":"  File \"/usr/lib/python3.13/contextlib.py\", line 162, in __exit__\n"}
+,{"stream_name":"stdout","time":677.050361838,"data":"    self.gen.throw(value)\n"}
+,{"stream_name":"stdout","time":677.050365807,"data":"    ~~~~~~~~~~~~~~^^^^^^^\n"}
+,{"stream_name":"stdout","time":677.050370382,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/response.py\", line 949, in _error_catcher\n"}
+,{"stream_name":"stdout","time":677.050374818,"data":"    raise ProtocolError(arg, e) from e\n"}
+,{"stream_name":"stdout","time":677.050385633,"data":"urllib3.exceptions.ProtocolError: ('Connection broken: IncompleteRead(110776529 bytes read, 4017141551 more expected)', IncompleteRead(110776529 bytes read, 4017141551 more expected))\n"}
+,{"stream_name":"stderr","time":680.680599866,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":680.680668894,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":681.093859135,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":681.093973897,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":682.204508835,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":683.562675139,"data":"[NbConvertApp] Writing 306361 bytes to __results__.html\n"}
+]
