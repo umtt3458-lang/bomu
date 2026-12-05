@@ -232,8 +232,9 @@
   },
   {
    "request": "RUN_BL_BL020.json",
-   "status": "running",
-   "account": 4
+   "status": "failed",
+   "account": 4,
+   "note": "timeout"
   },
   {
    "request": "RUN_BL_BL021.json",
