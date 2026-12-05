@@ -114,9 +114,9 @@ def load_real_clips(root, frames, size, device, hold_out=100):
     """pexels_probe çıktıları (pexels_<n>.npy: N,T,S,S,3 uint8) -> (eğitim uint8 (N,T,3,S,S), bekletilen float [-1,1])."""
     import numpy as np
     from pathlib import Path
-    files = sorted(Path(root).glob("**/pexels_*.npy"))
+    files = sorted(set(Path(root).glob("**/pexels_*.npy")) | set(Path(root).glob("**/ufo_*.npy")))
     if not files:
-        raise SystemExit(f"gerçek klip bulunamadı: {root}/**/pexels_*.npy (isteğe inputs ile pexels probe kernel'i ekle)")
+        raise SystemExit(f"gerçek klip bulunamadı: {root}/**/pexels_*.npy veya ufo_*.npy (isteğe inputs ile pexels probe kernel'i ekle)")
     arr = np.concatenate([np.load(f) for f in files])
     if arr.shape[1] < frames or arr.shape[2] != size:
         raise SystemExit(f"klip şekli uyuşmuyor: {arr.shape}, istenen frames>={frames}, size={size}")
