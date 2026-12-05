@@ -334,19 +334,21 @@
   },
   {
    "request": "RUN_VIDEO_REAL_U1.json",
-   "status": "pending",
+   "status": "running",
    "after": [
     "RUN_UFO_B.json",
     "RUN_UFO_C.json"
-   ]
+   ],
+   "account": 2
   },
   {
    "request": "RUN_VIDEO_REAL_U2.json",
-   "status": "pending",
+   "status": "running",
    "after": [
     "RUN_UFO_B.json",
     "RUN_UFO_C.json"
-   ]
+   ],
+   "account": 2
   }
  ],
  "accounts": [
