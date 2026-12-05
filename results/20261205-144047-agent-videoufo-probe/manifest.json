@@ -1,0 +1,24 @@
+{
+ "commit": "72eaa5434ec2",
+ "request": "RUN_VIDEOUFO_PROBE.json",
+ "slug": "agent-videoufo-probe",
+ "script": "experiments/videoufo_probe.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/videoufo_probe",
+  "--tar",
+  "1",
+  "--max-clips",
+  "6000",
+  "--max-minutes",
+  "35"
+ ],
+ "inputs": [],
+ "python": "3.13.18",
+ "started_utc": "2026-12-05T14:40:53Z",
+ "files": {
+  "experiments/videoufo_probe.py": "803f4e07ff4af5c6",
+  "experiments/pexels_probe.py": "855e5d8c5e01a477"
+ },
+ "torch": "2.11.0+cpu"
+}
