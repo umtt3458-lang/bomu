@@ -83,8 +83,13 @@ def main(argv=None):
         info["csv_head"] = f"okunamadı: {type(exc).__name__}"
     url = BASE + f"VideoUFO_tar/VideoUFO_{a.tar}.tar"
     t0 = time.time()
-    resp = requests.get(url, stream=True, timeout=120)
-    info["http"] = resp.status_code
+    for attempt in range(6):   # HF/LFS 5xx geçici olabilir
+        resp = requests.get(url, stream=True, timeout=120)
+        info["http"] = resp.status_code
+        if resp.status_code < 500:
+            break
+        print(f"HTTP {resp.status_code}, yeniden deneme {attempt + 1}", flush=True)
+        time.sleep(20 * (attempt + 1))
     if resp.status_code != 200:
         (out / "probe.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
         print(info)
