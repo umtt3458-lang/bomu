@@ -1,0 +1,21 @@
+{
+ "script": "experiments/videoufo_probe.py",
+ "args": [
+  "--out",
+  "/kaggle/working/results/ufo_A",
+  "--tars",
+  "2,3,4",
+  "--max-clips",
+  "6000",
+  "--max-minutes",
+  "14"
+ ],
+ "gpu": false,
+ "internet": true,
+ "timeout_minutes": 75,
+ "extra_files": [
+  "experiments/pexels_probe.py"
+ ],
+ "slug": "agent-ufo-a",
+ "note": "VideoUFO tar 2,3,4 -> ufo_*.npy (64px, 16 kare), e\u011fitim verisi"
+}

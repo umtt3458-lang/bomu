@@ -61,9 +61,23 @@ def stream_clips(fileobj, frames=16, stride=2, size=64, workers=8, max_clips=Non
             yield n, f.result(), nb
 
 
+def _strip(argv):
+    """--tars ve --out değerlerini argv'den çıkarır (alt çağrılar kendi değerini ekler)."""
+    res, skip = [], False
+    for x in argv:
+        if skip:
+            skip = False
+        elif x in ("--tars", "--out", "--tar"):
+            skip = True
+        else:
+            res.append(x)
+    return res
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tar", type=int, default=1, help="VideoUFO_tar/VideoUFO_<n>.tar (1..200)")
+    ap.add_argument("--tars", default="", help="virgülle çoklu tar, ör. 2,3,4 (verilirse --tar yok sayılır)")
     ap.add_argument("--max-clips", type=int, default=6000)
     ap.add_argument("--max-minutes", type=float, default=30.0)
     ap.add_argument("--frames", type=int, default=16)
@@ -72,6 +86,12 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", default="out_videoufo_probe")
     a = ap.parse_args(argv)
+    if a.tars:
+        rc = 0
+        for n in [int(x) for x in a.tars.split(",") if x.strip()]:
+            sub = [x for x in (argv if argv is not None else sys.argv[1:])]
+            rc |= main(_strip(sub) + ["--tar", str(n), "--out", str(Path(a.out) / f"tar{n}")])
+        return rc
     import requests
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

@@ -315,6 +315,18 @@
    "request": "RUN_VIDEOUFO_PROBE.json",
    "status": "done",
    "account": 4
+  },
+  {
+   "request": "RUN_UFO_A.json",
+   "status": "pending"
+  },
+  {
+   "request": "RUN_UFO_B.json",
+   "status": "pending"
+  },
+  {
+   "request": "RUN_UFO_C.json",
+   "status": "pending"
   }
  ],
  "accounts": [
