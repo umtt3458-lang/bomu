@@ -1,3 +1,3 @@
-Koşu: `20261205-052724-agent-video-bl019`, durum: `timeout`, süre: 58.3 dk
+Koşu: `20261205-061536-agent-video-bl024`, durum: `timeout`, süre: 50.4 dk
 
 Bu koşuda metrics.json yok (hata ya da erken durma).
