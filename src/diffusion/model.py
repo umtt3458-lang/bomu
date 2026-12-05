@@ -78,7 +78,7 @@ class TinyUNet(nn.Module):
     """Küçük, VRAM dostu U-Net. Few-step + düşük base için optimize."""
 
     def __init__(self, base=32, mults=(1, 2, 4), n_classes=0, attn_res=8,
-                 use_sdpa=True, checkpoint=False, feat_dim=0):
+                 use_sdpa=True, checkpoint=False, feat_dim=0, io_ch=3):
         super().__init__()
         self.base = base
         self.mults = mults
@@ -106,7 +106,7 @@ class TinyUNet(nn.Module):
             nn.Linear(time_dim, time_dim),
         ) if feat_dim > 0 else None)
 
-        self.input_conv = nn.Conv2d(3, base, 3, padding=1)
+        self.input_conv = nn.Conv2d(io_ch, base, 3, padding=1)
 
         self.down_blocks = nn.ModuleList()
         self.down_convs = nn.ModuleList()
@@ -134,7 +134,7 @@ class TinyUNet(nn.Module):
             self.up_blocks.append(ResBlock(out_ch * 2, out_ch, time_dim))
 
         self.out_norm = nn.GroupNorm(8, base)
-        self.out_conv = nn.Conv2d(base, 3, 3, padding=1)
+        self.out_conv = nn.Conv2d(base, io_ch, 3, padding=1)
 
     def forward(self, x, t, cond=None):
         if t.dim() == 0:
