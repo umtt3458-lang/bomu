@@ -1,0 +1,37 @@
+gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.06615828722715378, 'visible_frac': 1.0, 'mean_speed': 1.7424030872061849}
+adım 500 kayıp 0.0699 dk 1.1
+adım 1000 kayıp 0.0461 dk 2.1
+adım 1500 kayıp 0.0522 dk 3.1
+adım 2000 kayıp 0.0285 dk 4.1
+adım 2500 kayıp 0.0537 dk 5.0
+adım 3000 kayıp 0.0242 dk 6.0
+/kaggle/working/job/experiments/video_toy.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))
+DEĞERLENDİRME {'direction_acc': 0.96875, 'jerk': 0.2737024426460266, 'visible_frac': 1.0, 'mean_speed': 1.9819539901800454, 'step': 3317, 'train_minutes': 6.667706986268361, 'loss': 0.02400885336101055, 'image_phase': False}
+adım 3500 kayıp 0.0340 dk 7.0
+adım 4000 kayıp 0.0232 dk 8.0
+adım 4500 kayıp 0.0201 dk 9.0
+adım 5000 kayıp 0.0198 dk 10.0
+adım 5500 kayıp 0.0481 dk 11.0
+adım 6000 kayıp 0.0215 dk 12.0
+adım 6500 kayıp 0.0160 dk 13.0
+DEĞERLENDİRME {'direction_acc': 0.984375, 'jerk': 0.17610035836696625, 'visible_frac': 1.0, 'mean_speed': 1.9108953503891826, 'step': 6677, 'train_minutes': 13.334842344125112, 'loss': 0.018499746918678284, 'image_phase': False}
+adım 7000 kayıp 0.0240 dk 14.0
+adım 7500 kayıp 0.0233 dk 15.0
+adım 8000 kayıp 0.0220 dk 16.0
+adım 8500 kayıp 0.0183 dk 17.0
+adım 9000 kayıp 0.0164 dk 18.0
+adım 9500 kayıp 0.0127 dk 18.9
+adım 10000 kayıp 0.0469 dk 19.9
+DEĞERLENDİRME {'direction_acc': 1.0, 'jerk': 0.14020176231861115, 'visible_frac': 1.0, 'mean_speed': 1.8893674314022064, 'step': 10031, 'train_minutes': 20.001287766297658, 'loss': 0.016452163457870483, 'image_phase': False}
+{
+ "direction_acc": 1.0,
+ "jerk": 0.14020176231861115,
+ "visible_frac": 1.0,
+ "mean_speed": 1.8893674314022064,
+ "step": 10031,
+ "train_minutes": 20.001287766297658,
+ "loss": 0.016452163457870483,
+ "image_phase": false
+}
