@@ -1,0 +1,36 @@
+gerçek klipler: {'direction_acc': 1.0, 'jerk': 0.06615828722715378, 'visible_frac': 1.0, 'mean_speed': 1.7424030872061849}
+adım 500 kayıp 0.0698 dk 1.0
+adım 1000 kayıp 0.0448 dk 2.0
+adım 1500 kayıp 0.0492 dk 3.0
+adım 2000 kayıp 0.0293 dk 4.1
+adım 2500 kayıp 0.0571 dk 5.1
+adım 3000 kayıp 0.0229 dk 6.1
+/kaggle/working/job/experiments/video_toy.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  r.update(step=step, train_minutes=trained / 60, loss=float(loss), image_phase=bool(img_phase))
+DEĞERLENDİRME {'direction_acc': 0.9609375, 'jerk': 0.3209072947502136, 'visible_frac': 0.9977679252624512, 'mean_speed': 1.8550793477334082, 'step': 3280, 'train_minutes': 6.668159035841624, 'loss': 0.019364645704627037, 'image_phase': False}
+adım 3500 kayıp 0.0365 dk 7.1
+adım 4000 kayıp 0.0231 dk 8.1
+adım 4500 kayıp 0.0202 dk 9.1
+adım 5000 kayıp 0.0198 dk 10.2
+adım 5500 kayıp 0.0491 dk 11.2
+adım 6000 kayıp 0.0217 dk 12.2
+adım 6500 kayıp 0.0158 dk 13.2
+DEĞERLENDİRME {'direction_acc': 0.9765625, 'jerk': 0.22046945989131927, 'visible_frac': 0.9944196939468384, 'mean_speed': 1.7826081016100943, 'step': 6560, 'train_minutes': 13.335323838392894, 'loss': 0.01665956899523735, 'image_phase': False}
+adım 7000 kayıp 0.0239 dk 14.2
+adım 7500 kayıp 0.0234 dk 15.2
+adım 8000 kayıp 0.0218 dk 16.3
+adım 8500 kayıp 0.0183 dk 17.3
+adım 9000 kayıp 0.0163 dk 18.3
+adım 9500 kayıp 0.0125 dk 19.3
+DEĞERLENDİRME {'direction_acc': 0.96875, 'jerk': 0.21016545593738556, 'visible_frac': 0.9877232313156128, 'mean_speed': 1.8210266598566311, 'step': 9835, 'train_minutes': 20.000179767608643, 'loss': 0.01932254247367382, 'image_phase': False}
+{
+ "direction_acc": 0.96875,
+ "jerk": 0.21016545593738556,
+ "visible_frac": 0.9877232313156128,
+ "mean_speed": 1.8210266598566311,
+ "step": 9835,
+ "train_minutes": 20.000179767608643,
+ "loss": 0.01932254247367382,
+ "image_phase": false
+}

@@ -1,4 +1,4 @@
-Koşu: `20261205-015455-agent-video-bl016`, durum: `complete`, süre: 29.4 dk
+Koşu: `20261205-021920-agent-video-bl017`, durum: `complete`, süre: 32.4 dk
 
 # Son koşu
 
