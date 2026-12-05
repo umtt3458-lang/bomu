@@ -1,5 +1,5 @@
 name: kaggle-auto
-# Her 4 saatte bir: birikimden kuyruğa azar azar deney ekler, zaman aşımına düşen biten koşuların çıktısını toplatır.
+# (Zamanlama kapalı, elle çalışır.) birikimden kuyruğa azar azar deney ekler, zaman aşımına düşen biten koşuların çıktısını toplatır.
 # Kod yazmaz; yalnız sabit şablon + parametre ızgarası. Gizli anahtara dokunmaz (toplama/kuyruk iş akışları kendi anahtarlarını kullanır).
 on:
   workflow_dispatch:
@@ -8,8 +8,7 @@ on:
         description: "Bu turda eklenecek deney sayısı"
         required: false
         default: "6"
-  schedule:
-    - cron: "23 */4 * * *"
+  # schedule kapatıldı (5 Ara): ayar taramaları oyuncak görevde hep ~1.0 çıktı, bilgi vermiyor. Elle çalıştırılabilir.
 
 permissions:
   contents: write

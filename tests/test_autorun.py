@@ -50,7 +50,7 @@ def test_uncollected_lists_timeouts_without_results(tmp_path):
 
 def test_workflow_yaml_is_valid():
     d = yaml.safe_load((ROOT / ".github/workflows/kaggle-auto.yml").read_text(encoding="utf-8"))
-    assert "schedule" in d[True] and "tick" in d["jobs"]
+    assert "tick" in d["jobs"]
 
 
 @pytest.mark.parametrize("i", [0, 40, 99])
