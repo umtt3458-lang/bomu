@@ -331,6 +331,22 @@
    "request": "RUN_UFO_C.json",
    "status": "done",
    "account": 2
+  },
+  {
+   "request": "RUN_VIDEO_REAL_U1.json",
+   "status": "pending",
+   "after": [
+    "RUN_UFO_B.json",
+    "RUN_UFO_C.json"
+   ]
+  },
+  {
+   "request": "RUN_VIDEO_REAL_U2.json",
+   "status": "pending",
+   "after": [
+    "RUN_UFO_B.json",
+    "RUN_UFO_C.json"
+   ]
   }
  ],
  "accounts": [
