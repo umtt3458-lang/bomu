@@ -318,8 +318,9 @@
   },
   {
    "request": "RUN_UFO_A.json",
-   "status": "fixing",
-   "account": 4
+   "status": "failed",
+   "account": 4,
+   "note": "code_error"
   },
   {
    "request": "RUN_UFO_B.json",
