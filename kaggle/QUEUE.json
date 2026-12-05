@@ -290,8 +290,9 @@
   },
   {
    "request": "RUN_BL_BL030.json",
-   "status": "running",
-   "account": 2
+   "status": "failed",
+   "account": 2,
+   "note": "push_failed"
   }
  ],
  "accounts": [
